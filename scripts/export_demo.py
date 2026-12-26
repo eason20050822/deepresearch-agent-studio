@@ -6,6 +6,7 @@ import argparse
 import asyncio
 import json
 import re
+from collections import Counter
 from contextlib import closing
 from pathlib import Path
 
@@ -52,6 +53,72 @@ def _catalog(index: HybridIndex) -> dict[str, dict]:
     }
 
 
+async def _record(index: HybridIndex, question: str) -> dict:
+    # 每题使用全新的内存库，不读用户历史、偏好或模型环境变量。
+    with closing(Repository(":memory:")) as repo:
+        request = RunRequest(question=question, mode="offline", web=False, context_budget=760)
+        run = await ResearchEngine(repo, index).run(request, raise_errors=True)
+        return {"run": run.model_dump(mode="json"), "events": repo.events(run.trace_id)}
+
+
+def _signature(record: dict) -> tuple:
+    """比较可复现的研究结果与各分支动作。保留排名，忽略浮点分值末位、调度时序与随机 ID。"""
+    run = Run.model_validate(record["run"])
+    result = run.model_dump(
+        exclude={
+            "trace_id": True,
+            "created_at": True,
+            "updated_at": True,
+            "duration_ms": True,
+            "citations": {"__all__": {"score", "vector", "rrf", "bm25"}},
+        }
+    )
+    events = record["events"]
+    ordered = [
+        (e["kind"], {k: v for k, v in e["data"].items() if k != "span_id"})
+        for e in events
+        if e["kind"] in {"state", "batch", "context", "compression", "review", "refine"}
+    ]
+    # 每个分支内的步骤必须一致，不同分支之间的到达顺序可以不同。
+    actions: dict[str, list] = {}
+    for event in events:
+        if event["kind"] in {"thought", "observation"}:
+            data = event["data"]
+            payload = {k: v for k, v in data.items() if k != "span_id"}
+            actions.setdefault(data["task_id"], []).append((event["kind"], payload))
+    return result, ordered, actions, Counter(e["kind"] for e in events)
+
+
+def _check_spans(events: list[dict], key: str) -> None:
+    # 并行区间会重叠，不能用单个全局栈验证父子关系。
+    active = {}
+    seen = set()
+    for event in events:
+        data = event["data"]
+        span_id = data.get("span_id")
+        if event["kind"] == "span_start":
+            parent = active.get(data["parent_id"])
+            root = data["kind"] == "run" and data["parent_id"] is None and not seen
+            if not span_id or span_id in seen or (not parent and not root):
+                raise ValueError(f"{key} 的调用树含重复或孤立节点")
+            if data["kind"] in {"tool", "llm"} and data["agent"] != parent["agent"]:
+                raise ValueError(f"{key} 的调用树角色归属错误")
+            seen.add(span_id)
+            active[span_id] = data
+        elif event["kind"] == "span_end":
+            start = active.pop(span_id, None)
+            if not start or any(
+                start[k] != data[k] for k in ("parent_id", "name", "agent", "kind")
+            ):
+                raise ValueError(f"{key} 的调用树起止记录不匹配")
+            if any(child["parent_id"] == span_id for child in active.values()):
+                raise ValueError(f"{key} 的调用树父节点提前关闭")
+        elif span_id and span_id not in active:
+            raise ValueError(f"{key} 的事件引用了未开启的调用节点")
+    if active or not seen:
+        raise ValueError(f"{key} 的调用树缺失或没有闭合")
+
+
 def _validate(records: dict[str, dict], index: HybridIndex) -> None:
     kinds: set[str] = set()
     chunks = {c.chunk_id: c for c in index.chunks}
@@ -77,6 +144,7 @@ def _validate(records: dict[str, dict], index: HybridIndex) -> None:
             )
         ):
             raise ValueError(f"{key} 的轨迹缺失或序号不连续")
+        _check_spans(events, key)
         text = "".join(e["data"]["text"] for e in events if e["kind"] == "report_delta")
         if text != run.report:
             raise ValueError(f"{key} 的流式正文与最终报告不一致")
@@ -113,21 +181,16 @@ async def export_demo(output: Path = DEFAULT, *, check: bool = False) -> None:
     else:
         records.update(catalog)
         for key, _, question in EXAMPLES:
-            # 每题使用全新的内存库，不读用户历史、偏好或模型环境变量。
-            with closing(Repository(":memory:")) as repo:
-                request = RunRequest(
-                    question=question, mode="offline", web=False, context_budget=760
-                )
-                run = await ResearchEngine(repo, index).run(request, raise_errors=True)
-                records[key] = {
-                    "run": run.model_dump(mode="json"),
-                    "events": repo.events(run.trace_id),
-                }
+            records[key] = await _record(index, question)
 
     _validate(records, index)
     # 所有样例验收后再写盘。只更新录制器负责的文件，评测数据归基准脚本管理。
     bundle = {key: _encode(data) for key, data in records.items()}
-    if not check:
+    if check:
+        for key, _, question in EXAMPLES:
+            if _signature(records[key]) != _signature(await _record(index, question)):
+                raise ValueError(f"{key} 的离线研究结果或执行轨迹已过期，请重新录制")
+    else:
         await asyncio.to_thread(_write_bundle, output, bundle)
 
 

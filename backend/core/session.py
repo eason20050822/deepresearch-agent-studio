@@ -36,6 +36,7 @@ class Session:
     preference: str = ""
     failed_tasks: set[str] = field(default_factory=set)
     calculations: list[dict] = field(default_factory=list)
+    _pending: dict[str, list[list[Hit]]] = field(default_factory=dict, init=False)
 
     def save(self) -> None:
         """只持久化公开的 Run。连接配置和临时 API Key 不属于任务历史。"""
@@ -62,29 +63,45 @@ class Session:
             self.trace.emit("usage", **usage.model_dump(), estimated=reply.estimated)
         return reply.data
 
-    def observe(self, hits: list[Hit], *, task_id: str) -> None:
-        """原始证据另存到字典，摘要压缩不会破坏引用定位或后面的事实核验。"""
+    def observe(self, hits: list[Hit], *, task_id: str, deferred: bool = False) -> None:
+        """先实时记录每个分支看到了什么。并行时暂存结果，不让快慢决定摘要取舍。"""
+        batches = self._pending.setdefault(task_id, [])
+        seen = {hit.chunk_id for batch in batches for hit in batch}
+        fresh = [h for h in hits if h.chunk_id not in seen and h.chunk_id not in self.evidence]
+        batches.append(fresh)
+        self.trace.emit(
+            "observation",
+            task_id=task_id,
+            chunk_ids=[hit.chunk_id for hit in hits],
+            new_count=len(fresh),
+        )
+        if not deferred:
+            self.merge_observations(task_id)
+
+    def merge_observations(self, task_id: str) -> None:
+        """层内按调度顺序、分支内按动作顺序合并。共享窗口只接纳未归档的片段。"""
+        for batch in self._pending.pop(task_id, []):
+            self._archive(batch, task_id)
+
+    def _archive(self, hits: list[Hit], task_id: str) -> None:
+        """摘要压缩不会破坏原文定位或后续的事实核验。"""
         new = []
         for hit in hits:
             if hit.chunk_id not in self.evidence:
                 self.evidence[hit.chunk_id] = hit
                 new.append(hit)
+        if not new:
+            return
         before = self.window.tokens
         count = self.window.compressions
         self.window.add(new)
         usage = self.run.usage
         usage.context_tokens = self.window.tokens
         usage.compressions = self.window.compressions
-        self.trace.emit(
-            "observation",
-            task_id=task_id,
-            chunk_ids=[hit.chunk_id for hit in hits],
-            new_count=len(new),
-            context_tokens=usage.context_tokens,
-        )
         if usage.compressions > count:
             self.trace.emit(
                 "compression",
+                task_id=task_id,
                 before_tokens=before,
                 added=len(new),
                 after_tokens=usage.context_tokens,
@@ -93,3 +110,5 @@ class Session:
                 retained_ids=self.window.retained_ids,
                 archived=len(self.evidence),
             )
+        else:
+            self.trace.emit("context", task_id=task_id, context_tokens=usage.context_tokens)

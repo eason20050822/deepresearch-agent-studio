@@ -2,11 +2,13 @@
 
 from unittest.mock import AsyncMock
 
+import httpx
 import pytest
 
 from backend.observability import TraceRecorder
 from backend.rag import HybridIndex
 from backend.storage import Repository
+from backend.tools import web
 from backend.tools.catalog import build_registry
 
 
@@ -73,6 +75,44 @@ async def test_web_disabled_uses_local_bm25(index, store, monkeypatch):
     live.assert_not_called()
     assert result.ok and result.data["via"] == "local_fallback"
     assert result.data["hits"] == [h.model_dump() for h in index.search("MI325X", 2, "bm25")]
+
+
+@pytest.mark.parametrize("status", [202, 401, 403, 429])
+async def test_web_denied_falls_back_without_retries(index, store, monkeypatch, tmp_path, status):
+    """拒绝响应即使含有形似搜索结果的 HTML 也不会被解析、重试或写入证据。"""
+    monkeypatch.setattr(web, "_ENV", tmp_path / ".env")
+    monkeypatch.delenv("TAVILY_API_KEY", raising=False)
+    requests = []
+
+    def reply(request):
+        requests.append(request)
+        return httpx.Response(
+            status,
+            text='<a class="result__a" href="https://example.org/">未核验</a>'
+            '<a class="result__snippet">请先验证</a>',
+        )
+
+    async def search(query, top_k):
+        return await web.live_search(query, top_k, transport=httpx.MockTransport(reply))
+
+    monkeypatch.setattr("backend.tools.catalog.live_search", search)
+    registry = build_registry(index, store, TraceRecorder("denied", store), web_enabled=True)
+    registry.cooldown_s = 0  # 区分整次任务禁用与普通超时后的半开探测
+    args = {"query": "RRF 倒数排名融合", "top_k": 2}
+    first = await registry.call("web_search_mock_or_live", args)
+    second = await registry.call("web_search_mock_or_live", args)
+    assert len(requests) == 1
+    assert first.error == "unavailable" and first.attempts == 1
+    assert second.error == "circuit_open" and second.attempts == 0
+    for result in (first, second):
+        assert result.ok and result.degraded and result.retries == 0
+        assert result.data["via"] == "local_fallback"
+        assert result.data["hits"] == [
+            h.model_dump() for h in index.search(args["query"], 2, "bm25")
+        ]
+    events = store.events("denied")
+    assert [e["data"]["state"] for e in events if e["kind"] == "circuit"] == ["open"]
+    assert all(e["kind"] != "retry" for e in events)
 
 
 @pytest.mark.parametrize("failures,via", [(1, "hybrid"), (3, "local_fallback")])

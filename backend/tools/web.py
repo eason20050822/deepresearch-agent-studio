@@ -16,6 +16,7 @@ import httpx
 from dotenv import dotenv_values
 
 from backend.models import Hit
+from backend.tools.registry import ToolUnavailable
 
 _ENV = Path(__file__).resolve().parents[2] / ".env"
 _TAVILY = "https://api.tavily.com/search"
@@ -164,6 +165,9 @@ async def _request(query: str, top_k: int, key: str, transport) -> list[Hit]:
         headers={"Accept-Encoding": "identity"},
     ) as client:
         async with client.stream("POST", endpoint, **kwargs) as response:
+            # 授权失败、限流或验证页都不是可用的检索结果，立即停止本任务的联网尝试。
+            if response.status_code in {202, 401, 403, 429}:
+                raise ToolUnavailable("联网检索不可用")
             response.raise_for_status()
             if response.headers.get("content-encoding", "identity").lower() != "identity":
                 raise ConnectionError("不接受未经协商的压缩响应")
@@ -195,6 +199,8 @@ async def live_search(
             or ""
         ).strip()
         return await asyncio.wait_for(_request(query, min(top_k, 8), key, transport), timeout=4)
+    except ToolUnavailable:
+        raise
     except (
         httpx.HTTPError,
         OSError,

@@ -60,7 +60,7 @@ python -m scripts.serve
 
 - 工作台默认选择本机离线引擎。HTTP 请求省略模式时采用服务端配置，`auto` 有密钥才调用模型，免密本地模型须显式选择 `real`。真实接口失败会留下错误事件。
 - 仅在页面填写密钥时，目标为 `https://api.openai.com/v1`。其他网关请先填地址和模型。切换地址会清除旧临时密钥。远程接口要求 HTTPS，真实模型会收到问题、偏好及相应证据，可能计费。费用单价默认为 0，可按供应商账单配置。
-- 联网补查独立开关默认关闭。打开时，有 `TAVILY_API_KEY` 使用 Tavily，否则尝试 DuckDuckGo，异常时降级为本地检索。外部结果是检索摘要，需要复核原网页。
+- 联网补查独立开关默认关闭。打开时，有 `TAVILY_API_KEY` 使用 Tavily，否则尝试 DuckDuckGo。遇到验证页、授权失败或限流（HTTP 202、401、403、429），本次研究停止新的联网尝试，改用本地 BM25。外部结果是检索摘要，需要复核原网页。
 - 本机服务面向单用户和单进程。任务、轨迹、偏好和结论写入 `var/studio.sqlite3`，进程环境变量 `STUDIO_DB` 可覆盖路径。密钥不进入任务快照，普通研究内容仍会持久化。请仅绑定回环地址，避免录入敏感材料。
 
 ## 设计与实现
@@ -84,7 +84,7 @@ flowchart LR
 
 | 读代码的入口 | 关键设计 |
 | --- | --- |
-| [状态机](backend/core/engine.py) · [契约](backend/models.py) | 子任务依赖图必须无环。同批 `asyncio.gather` 并行，失败后取消同批剩余任务。外层补查默认最多两轮，重复缺口且没有新证据时提前结束。 |
+| [状态机](backend/core/engine.py) · [契约](backend/models.py) | 子任务依赖图必须无环。同批 `asyncio.gather` 并行，实时记录各分支观察，按计划顺序合并证据。失败后取消同批剩余任务。外层补查默认最多两轮，重复缺口且没有新证据时提前结束。 |
 | [Researcher](backend/core/researcher.py) · [Critic](backend/core/critic.py) · [Writer](backend/core/writer.py) | 每个研究者最多执行三次工具动作。按当前任务已取回的片段核验原句，检查主体、年份及结构化测量冲突。保留有据的原句和经复算的差值。 |
 | [混合检索](backend/rag/index.py) · [浏览器实现](frontend/src/lib/search.ts) | 50 篇带公开来源的中文研究卡，另有 4 条显式标记的模拟冲突样本，共 158 个段落片段。字符二元组、TF-IDF 与同义概念余弦，双路 RRF 融合后按覆盖率和来源权重重排。 |
 | [工具注册](backend/tools/registry.py) · [计算器](backend/tools/calc.py) | Pydantic 参数校验、超时、指数退避、熔断与半开探测。本机 `GET /api/mcp/tools` 导出 MCP 风格工具描述。计算器只解释白名单 AST 算术节点。 |
@@ -124,7 +124,7 @@ npx playwright install --only-shell chromium
 npm run test:e2e
 ```
 
-浏览器测试会独占 4173、8000 端口，请先退出开发服务。Linux 首次运行 Playwright 可在安装命令加 `--with-deps`。离线基准的 `--check` 会逐题对照结果，忽略机器和耗时差异。使用 `--output-root .local/retest` 可生成独立副本。
+浏览器测试会独占 4173、8000 端口，请先退出开发服务。Linux 首次运行 Playwright 可在安装命令加 `--with-deps`。离线基准的 `--check` 会逐题对照结果，忽略机器和耗时差异。使用 `--output-root .local/retest` 可生成独立副本。`scripts.export_demo --check` 还会检查调用树，重跑五个范例，对照计划、分支动作、压缩记录、核查结果与研报，不会覆盖已有文件。
 
 修改语料或引擎后，运行 `python -m backend.eval.run_benchmark` 更新评测，再用 `python -m scripts.export_demo` 重录五个范例。两条命令只使用隔离的内存库。推送到 `main` 后，[Pages 工作流](.github/workflows/deploy-pages.yml) 先复测再发布 `frontend/dist`。在自己的仓库部署时，将 **Settings → Pages → Source** 设为 **GitHub Actions**。
 

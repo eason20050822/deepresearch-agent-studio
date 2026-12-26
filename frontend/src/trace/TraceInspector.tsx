@@ -60,7 +60,7 @@ function actionText({ data, kind }: TraceEvent) {
   switch (kind) {
     case 'thought': return data.summary
     case 'observation': return '命中 ' + (Array.isArray(data.chunk_ids) ? data.chunk_ids.length : 0)
-      + ' 个片段，新增 ' + data.new_count + ' 段'
+      + ' 个片段，本分支新增 ' + data.new_count + ' 段'
     case 'retry': return '第 ' + data.attempt + ' 次调用，退避 ' + data.delay_ms + ' ms'
     case 'circuit': return '熔断器 ' + data.state
     case 'calculation': return data.expression + ' = ' + data.result

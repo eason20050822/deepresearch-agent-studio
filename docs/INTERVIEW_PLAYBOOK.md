@@ -108,7 +108,7 @@ STAR 依次交代场景、任务、行动和结果。标题下的引文可直接
 
 **口述**　同一层先创建任务，再用 `asyncio.gather` 等待一批。返回值按输入次序合并，按片段 ID 去重。若有未处理异常，显式取消同批其他任务并再次等待清理。Python 3.10 中，`gather` 默认传播首个异常时，其余任务还能继续执行。[Python 并发语义](https://docs.python.org/3.10/library/asyncio-task.html#running-tasks-concurrently)
 
-**现场指路**　[ResearchEngine._research](../backend/core/engine.py) 与 [test_failed_worker_joins_cancelled_siblings_before_terminal_event](../tests/test_engine.py)。
+**现场指路**　[ResearchEngine._research](../backend/core/engine.py) 等待同层任务，[Session.observe 与 merge_observations](../backend/core/session.py) 分开处理实时观察和共享摘要。[并发测试](../tests/test_engine.py) 分别强制四个分支正序、逆序完成，比较保留的片段、Token 用量、审核、引用和报告。另一个测试验证兄弟任务退出后才发终态。
 
 **继续追问「用时会缩到四分之一吗？」**　同层需要等最慢的分支，层间还有串行核查与写作。要量化收益，需要固定查询与候选数做串行对照，观察总墙钟时间和长尾。排序稳定也不意味着每次调度和耗时完全相同。
 
@@ -141,7 +141,7 @@ STAR 依次交代场景、任务、行动和结果。标题下的引文可直接
 
 #### 09. 工具失败后为什么有时重试，有时直接降级？
 
-**口述**　参数越界和除零这类错误重试也不会好。对超时等执行故障，默认每次尝试上限 5 秒，最多再试两次，退避 40、80 毫秒。同一次研究里并发分支共用注册表，同一工具连续失败 3 次会熔断 20 秒。检索工具可再走一次本地 BM25 回退。冷却后只放一个探测请求，成功再恢复。
+**口述**　参数越界和除零这类错误重试也不会好。对超时等执行故障，默认每次尝试上限 5 秒，最多再试两次，退避 40、80 毫秒。同一次研究里并发分支共用注册表，同一工具连续失败 3 次会熔断 20 秒。冷却后只放一个探测请求，成功再恢复。如果搜索提供方要求验证、拒绝授权或限流，直接停用本次研究的联网路径，回退到本地 BM25。
 
 **现场指路**　[ToolRegistry._invoke 与 _execute](../backend/tools/registry.py) 记录 `attempts`、`retries`、`degraded` 和错误码。[A09 故障行](EVAL_REPORT.md)里，多分支可以分别遇到注入的 3 次故障，随后直接降级。
 

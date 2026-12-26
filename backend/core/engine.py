@@ -135,6 +135,7 @@ class ResearchEngine:
                 raise
             seen = {c.chunk_id for c in session.claims}
             for task, claims in zip(layer, batches, strict=True):
+                session.merge_observations(task.id)
                 completed.add(task.id)
                 for claim in claims:
                     if claim.chunk_id not in seen:

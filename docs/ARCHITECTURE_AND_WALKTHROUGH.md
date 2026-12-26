@@ -170,7 +170,8 @@ flowchart LR
 
 - **计划生成。** [core/intent.py](../backend/core/intent.py) 的 `facets` 从问题和文档关键词中找主题。[core/planner.py](../backend/core/planner.py) 的 `draft_plan` 给出离线草案，`PlannerAgent.plan` 校验初稿有 3～6 个子任务，至少两个没有前置依赖。
 - **计划检查。** `Plan.validate_dependencies` 先查重复 ID、重复依赖和悬空依赖，再反复移除已经可以执行的节点。如果仍有节点却一个也取不出来，就存在环。比如 A 等 B、B 等 A，两个都无法开始。
-- **分层执行。** `ready_tasks` 只挑前置任务全在 `completed` 中的节点，按 `(priority, id)` 排序，优先级 1 最高。`_research` 为每个节点创建协程任务，用 `asyncio.gather` 等整批结束，按输入顺序合并 `Claim`，按片段 ID 去重。先返回的分支能先写观察事件，候选论点仍按计划顺序合并。
+- **分层执行。** `ready_tasks` 只挑前置任务全在 `completed` 中的节点，按 `(priority, id)` 排序，优先级 1 最高。`_research` 为每个节点创建协程任务，用 `asyncio.gather` 等整批结束，按输入顺序合并 `Claim`，按片段 ID 去重。
+- **快慢与顺序。** [Session.observe](../backend/core/session.py) 实时发出 `observation`，所以瀑布图能看到哪个分支先返回。分支各自保留当轮观察。整批结束后，`merge_observations` 按计划顺序更新共享窗口，再发出 `context` 或 `compression`。这样在证据相同时，即使 q4 抢先完成，摘要也会保留相同的片段。只依赖 `gather` 的返回顺序，管不到协程内部对共享窗口的提前写入。
 - **异常收尾。** 任一分支抛出异常，引擎显式取消仍在运行的兄弟任务，再用 `gather(..., return_exceptions=True)` 等它们退出，最后抛回原异常。这样就能避免任务已结束，其他分支还在追加进度。分层等待的代价是同一批中最慢的任务会拖住下一批。
 
 ### 亲手暂停一次
@@ -275,6 +276,7 @@ BM25 与余弦的分数尺度不同。`rrf` 只读各自名次，从第 1 名开
 
 - 参数校验失败返回 `invalid_arguments`，除零等业务错误返回 `domain_error`。重复发送相同输入没有帮助，直接返回。
 - 工具执行默认每次限时 5 秒，瞬时异常最多重试两次，退避约 40、80 毫秒。连续 3 次执行失败会打开熔断器，冷却 20 秒，其间跳过主处理器。存在回退函数时，至多再做一次有时限的回退。
+- 搜索服务返回 HTTP 202、401、403、429 时，`live_search` 抛出 `ToolUnavailable`，直接熔断到本次研究结束。首次调用记录 `unavailable`，后续调用记录 `circuit_open`，成功回退的来源通道为 `local_fallback`。已在途的其他分支仍可能收到响应。
 - 冷却结束允许一次探测。旧请求可能较晚才返回，用 `generation` 判断它能否重置当前熔断器。熔断状态属于本次研究中的单个工具，同批并发分支会共享。`asyncio.wait_for` 用取消来中断等待，不能保证已经提交给线程的工作立即终止。
 
 ## 7　分清上下文、证据、记忆和费用
@@ -444,6 +446,7 @@ finally:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q tests/test_engine.py::test_critic_gap_triggers_new_lookup_before_writer
+.\.venv\Scripts\python.exe -m pytest -q tests/test_engine.py::test_reversing_worker_completion_order_preserves_the_review_window
 .\.venv\Scripts\python.exe -m pytest -q tests/test_api.py::test_sse_real_frames_replay_and_resume
 .\.venv\Scripts\python.exe -m pytest -q tests/test_registry.py::test_late_success_from_an_old_generation_cannot_reset_breaker
 ```

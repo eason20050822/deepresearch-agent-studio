@@ -18,6 +18,10 @@ from backend.observability import TraceRecorder
 Handler = Callable[[Any], Awaitable[dict]]
 
 
+class ToolUnavailable(ConnectionError):
+    """提供方拒绝了服务。本次研究内禁用主路径，不再尝试同一凭据或发起探测。"""
+
+
 class ToolResult(BaseModel):
     """attempts 仅计算主工具的实际执行次数，降级成功时保留故障码。"""
 
@@ -153,12 +157,15 @@ class ToolRegistry:
                 )
             except Exception as exc:
                 error = "timeout" if isinstance(exc, asyncio.TimeoutError) else "tool_error"
+                blocked = isinstance(exc, ToolUnavailable)
+                if blocked:
+                    error = "unavailable"
                 if generation != tool.generation:
                     break
                 tool.failures += 1
-                if probe or tool.failures >= self.failure_threshold:
+                if blocked or probe or tool.failures >= self.failure_threshold:
                     tool.generation += 1
-                    tool.open_until = time.monotonic() + self.cooldown_s
+                    tool.open_until = math.inf if blocked else time.monotonic() + self.cooldown_s
                     self._emit("circuit", tool=name, state="open", error_type=type(exc).__name__)
                     break
                 if attempts <= self.retries:

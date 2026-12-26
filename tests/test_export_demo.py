@@ -47,6 +47,27 @@ async def test_export_replays_are_complete_and_isolated(tmp_path, monkeypatch):
     manifest_path.write_text(_encode(manifest), encoding="utf-8")
 
     path = tmp_path / f"{EXAMPLES[0][0]}.json"
+    # 即便报告与流式正文相互吻合，也要发现旧版本的观察窗口与损坏的调用关系。
+    first = traces[0]
+    start = next(
+        e["data"]
+        for e in first["events"]
+        if e["kind"] == "span_start" and e["data"]["kind"] == "tool"
+    )
+    parent = start["parent_id"]
+    start["parent_id"] = "missing"
+    path.write_text(_encode(first), encoding="utf-8")
+    with pytest.raises(ValueError, match="调用树"):
+        await export_demo(tmp_path, check=True)
+    start["parent_id"] = parent
+
+    compression = next(e["data"] for e in first["events"] if e["kind"] == "compression")
+    compression["retained_ids"].append("unknown")
+    path.write_text(_encode(first), encoding="utf-8")
+    with pytest.raises(ValueError, match="过期"):
+        await export_demo(tmp_path, check=True)
+    compression["retained_ids"].pop()
+
     traces[0]["events"].pop()
     path.write_text(_encode(traces[0]), encoding="utf-8")
     with pytest.raises(ValueError, match="轨迹"):

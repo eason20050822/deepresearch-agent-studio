@@ -161,6 +161,7 @@ export function applyEvent(run: Run, event: TraceEvent): Run {
       break
     }
     case 'observation':
+    case 'context':
     case 'compression':
       next.usage = {
         ...run.usage,

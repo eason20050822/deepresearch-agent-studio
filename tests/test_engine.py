@@ -123,6 +123,36 @@ async def test_parallel_branches_keep_parentage_and_react_order(engine):
         assert sequence[:4] == ["thought", "span_start", "span_end", "observation"]
 
 
+async def test_reversing_worker_completion_order_preserves_the_review_window(engine, monkeypatch):
+    """不用墙钟碰运气，分别强制首批四个任务按正序、逆序取证。"""
+    original = engine.researcher.research
+
+    async def with_order(order):
+        gates = {key: asyncio.Event() for key in order}
+        gates[order[0]].set()
+
+        async def ordered(session, task, *, correction=""):
+            if task.id not in gates:
+                return await original(session, task, correction=correction)
+            await gates[task.id].wait()
+            claims = await original(session, task, correction=correction)
+            i = order.index(task.id)
+            if i + 1 < len(order):
+                gates[order[i + 1]].set()
+            return claims
+
+        monkeypatch.setattr(engine.researcher, "research", ordered)
+        session = engine.prepare(offline(EXAMPLES[0][2], context_budget=760))
+        run = await asyncio.wait_for(engine.execute(session, raise_errors=True), timeout=4)
+        events = engine.repository.events(run.trace_id)
+        observed = [item["task_id"] for item in records(events, "observation")]
+        assert list(dict.fromkeys(observed))[: len(order)] == order
+        return session.window.render(), run.usage, run.review, run.citations, run.report
+
+    ids = ["q1", "q2", "q3", "q4"]
+    assert await with_order(ids) == await with_order(ids[::-1])
+
+
 @pytest.mark.parametrize("limit", [0, 1, 3])
 async def test_unknown_topic_abstains_and_stops_when_evidence_stagnates(engine, limit):
     run = await engine.run(

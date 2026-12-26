@@ -170,6 +170,6 @@ class ResearcherAgent:
                 session.failed_tasks.discard(task.id)
             collected.update((hit.chunk_id, hit) for hit in hits)
             local_window.add(hits)
-            session.observe(hits, task_id=task.id)
+            session.observe(hits, task_id=task.id, deferred=not single)
         # 抽取式起草能让核查器逐字复核。模型不能构造来源标题、日期或 URL。
         return [Claim(text=h.text, chunk_id=h.chunk_id, task_id=task.id) for h in selected]
