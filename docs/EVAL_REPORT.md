@@ -181,7 +181,7 @@ python -m backend.eval.run_benchmark
 
 | 输入 | SHA-256 |
 | --- | --- |
-| 题集 | `91cd9f89ab28ee9a4f0e0f5d475c7e178d2a1a50305bffb223bd7d21a9660662` |
+| 题集 | `dd6dbdb7fe6d79e73cd4aa8f94459b1feb896643e6ba12dcff569121c9f98673` |
 | 语料 | `cd34faf3d69d4fceaf08f337fc30c52faef78d0ea00bee9fc02901203b1078ec` |
 
 先核对输入摘要，再比较相同题号的 `missed`、`sources` 和 `report`。可沿[评分器](../backend/eval/metrics.py)的 `score_case` 逐项检查。

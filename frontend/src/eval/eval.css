@@ -1,0 +1,165 @@
+/* 评测视图与全站共用色板，数字列始终保留相同位宽。 */
+.ev-lab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; --ev-gutter: clamp(16px, 2vw, 28px) }
+.ev-lab h2 { font-size: 17px; font-weight: 700 }
+.ev-heading, .ev-overview-head, .ev-matrix-head, .ev-plot-head, .ev-filters, .ev-review-head {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px
+}
+.ev-heading p, .ev-note, .ev-plot-head > span, .ev-review-head > span {
+  color: var(--muted); font-size: 12px
+}
+.ev-heading p { margin-top: 6px }
+.ev-heading p span { padding: 0 9px; color: var(--faint) }
+.ev-actions, .ev-legend, .ev-legend button, .ev-failure-filter, .ev-failure-filter button {
+  display: flex; align-items: center; gap: 8px
+}
+.ev-actions [aria-expanded="true"] { color: var(--accent); border-color: #61e7d346 }
+.ev-method { padding: 20px var(--ev-gutter); font-size: 13px }
+.ev-method ul { margin: 12px 0; padding-left: 1.25em; list-style-type: disc; color: #ccdaee; line-height: 1.9 }
+.ev-method li::marker, .ev-method code { color: var(--accent) }
+.ev-method p { overflow-wrap: anywhere; color: var(--muted); margin-top: 6px }
+.ev-empty { padding: 30px var(--ev-gutter); text-align: center; color: var(--muted) }
+.ev-empty button { margin-left: 8px; color: var(--accent) }
+
+/* 比率和资源消耗分开绘制，避免把不同单位放到一条数轴上。 */
+.ev-overview-head, .ev-matrix-head { padding: 18px var(--ev-gutter) 0 }
+.ev-legend { gap: clamp(5px, 1.2vw, 16px); font-size: 13px; font-weight: 600 }
+.ev-legend button { padding: 5px; border-radius: 6px; color: #d6e1f1 }
+.ev-legend button:hover { background-color: var(--surface); color: white }
+.ev-legend i, .ev-scores i { display: inline-block; width: 8px; height: 8px; border-radius: 50% }
+.ev-charts { display: grid; grid-template-columns: 43% 57%; margin: 18px 0 15px }
+.ev-plot { min-width: 0; padding: 0 var(--ev-gutter) }
+.ev-plot + .ev-plot { border-left: 1px solid var(--line-soft) }
+.ev-plot-head { min-height: 34px }
+.ev-plot-head h3 { font-size: 14px; font-weight: 600; color: #cddbec }
+.ev-graph { min-width: 0; height: clamp(250px, 19vw, 300px); margin-top: 3px }
+.ev-graph .recharts-wrapper { font-family: var(--sans) }
+.ev-graph .recharts-yAxis { font-family: var(--mono) }
+.ev-graph .recharts-yAxis .recharts-text { font-size: 11px }
+.ev-graph .ev-bar-label { font-family: var(--mono) }
+.ev-segment { display: inline-flex; padding: 3px; border-radius: 9px; background: var(--input); border: 1px solid var(--line-soft) }
+.ev-segment button { flex-shrink: 0; font-size: 12px; line-height: 1.55; color: var(--muted); padding: 4px 11px; border-radius: 6px }
+.ev-segment button:hover { color: var(--text) }
+.ev-segment button[aria-pressed="true"] { background: #243448; color: var(--text); box-shadow: 0 1px 3px #0002 }
+
+.ev-scores { overflow-x: auto; border-block: 1px solid var(--line) }
+.ev-scores table { width: 100%; min-width: 830px; border-collapse: separate; border-spacing: 0; text-align: right; font-size: 13px }
+.ev-scores th, .ev-scores td { padding: 11px 12px; white-space: nowrap; font-weight: 500 }
+.ev-scores th:first-child { text-align: left; padding-left: var(--ev-gutter); position: sticky; left: 0; z-index: 1; background: var(--panel) }
+.ev-scores i { margin-right: 8px }
+.ev-scores td:last-child, .ev-scores th:last-child { padding-right: var(--ev-gutter) }
+.ev-scores thead th, .ev-scores thead th:first-child, .ev-row-head { background: var(--surface); font-size: 12px; color: var(--muted) }
+.ev-scores tbody tr + tr > * { border-top: 1px solid var(--line-soft) }
+.ev-scores td { font-family: var(--mono) }
+.ev-scores td small { display: inline-block; margin-left: 8px; color: var(--muted); font-size: 11px; font-weight: 400 }
+.ev-scores .ev-na, .ev-unit { color: var(--muted) }
+.ev-scores tbody tr:last-child td:nth-child(-n+6) { color: var(--accent) }
+.ev-note { padding: 12px var(--ev-gutter) }
+
+/* 用例列表 */
+.ev-matrix { overflow: hidden }
+.ev-matrix h2 small, .ev-review h4 small { font: 12px var(--mono); color: var(--muted); margin-left: 9px }
+.ev-search { display: flex; align-items: center; gap: 8px; padding: 7px 12px; color: var(--muted); background: var(--input); border: 1px solid var(--line); border-radius: 9px }
+.ev-search:focus-within { border-color: var(--accent) }
+.ev-search input { width: 177px; color: var(--text); background: transparent; font-size: 13px }
+.ev-filters { padding: 16px var(--ev-gutter) }
+.ev-failure-filter button, .ev-failure-filter select {
+  border-radius: 8px; border: 1px solid var(--line); padding: 6px 10px; color: var(--muted); font-size: 12px
+}
+.ev-failure-filter button:hover { color: var(--text); background: var(--surface) }
+.ev-failure-filter button[aria-pressed="true"] { color: var(--amber); border-color: #f8bd6d66; background: #f8bd6d0d }
+.ev-failure-filter select { background: var(--input) }
+.ev-row {
+  display: grid; width: 100%; padding: 13px var(--ev-gutter); grid-template-columns: 48px minmax(0, 1fr) repeat(3, clamp(88px, 8vw, 124px)) 17px;
+  gap: 8px; align-items: center; font-size: 13px; text-align: left
+}
+.ev-row > span:nth-child(n+3) { display: grid; justify-content: center }
+.ev-row-head { padding-block: 10px; font-weight: 600; font-size: 12px }
+.ev-case + .ev-case { border-top: 1px solid var(--line-soft) }
+.ev-case code, .ev-chevron { color: var(--muted) }
+.ev-question { color: #cfdaea; line-height: 1.75; overflow-wrap: anywhere }
+.ev-case > button[aria-expanded="true"] { background: #61e7d309 }
+.ev-case > button:hover { background: #1d2a39 }
+.ev-case > button:focus-visible { outline-offset: -3px }
+.ev-case > button[aria-expanded="true"] .ev-chevron { transform: rotate(180deg); color: var(--accent) }
+.ev-good, .ev-bad { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500 }
+.ev-good { color: var(--accent) }
+.ev-bad { color: var(--danger) }
+
+/* 展开后的同题复盘 */
+.ev-review { background: var(--input); padding: 19px var(--ev-gutter); font-size: 13px }
+.ev-review-content { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0 }
+.ev-review-content section + section { border-left: 1px solid var(--line); padding-left: 20px }
+.ev-review h4 { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; font-weight: 600 }
+.ev-review-content p, .ev-fact { margin-top: 5px; color: #cbdaeb; line-height: 1.75 }
+.ev-review strong { color: var(--text); font-weight: 600 }
+.ev-review .ev-usage { display: flex; gap: 3px 12px; flex-wrap: wrap; color: var(--muted); font-size: 12px; margin-top: 13px }
+.ev-fact { display: flex; align-items: flex-start; gap: 7px }
+.ev-fact svg { margin-top: 4px }
+.ev-fact code, .ev-markdown code { margin-left: 8px; font-size: 12px; white-space: normal; overflow-wrap: anywhere }
+.ev-answer { border-top: 1px solid var(--line); padding-top: 12px }
+.ev-answer summary, .ev-markdown a { color: var(--accent) }
+.ev-markdown { margin-top: 10px; padding: 16px; background: var(--panel); border-radius: 9px; max-height: 380px; overflow: auto; line-height: 1.8; color: #ccdaee; overflow-wrap: anywhere }
+.ev-markdown :is(h1, h2, h3) { color: var(--text); font-size: 14px; margin-block: 14px 8px }
+.ev-markdown :first-child { margin-top: 0 }
+.ev-markdown p + p { margin-top: 10px }
+.ev-markdown td, .ev-markdown th { padding: 5px; border: 1px solid var(--line) }
+
+@media (max-width: 1170px) {
+  .ev-scores td small { display: block; margin: 1px 0 0 }
+  .ev-scores td { padding-block: 8px }
+}
+@media (max-width: 920px) {
+  .ev-charts, .ev-review-content { grid-template-columns: minmax(0, 1fr) }
+  .ev-plot + .ev-plot, .ev-review-content section + section { border: 0; border-top: 1px solid var(--line); padding-top: 16px }
+  .ev-review-content section + section { padding-left: 0 }
+  .ev-row { grid-template-columns: 33px minmax(0, 1fr) repeat(3, 66px) 15px; font-size: 12px }
+  /* 窄屏把 3 个架构转为列，7 项指标可在一屏宽度内直接比较。 */
+  .ev-scores table {
+    display: grid; min-width: 0; grid-template-columns: minmax(74px, 1.16fr) repeat(3, minmax(0, 1fr));
+    grid-auto-flow: column; grid-template-rows: repeat(8, auto); font-size: 12px; text-align: center
+  }
+  .ev-scores :is(thead, tbody, tr) { display: contents }
+  .ev-scores :is(th, td), .ev-scores tbody tr + tr > * {
+    display: flex; justify-content: center; align-items: center; flex-direction: column;
+    border-top: 1px solid var(--line-soft); padding: 8px 2px
+  }
+  .ev-scores :is(th, td):last-child { padding-right: 2px }
+  .ev-scores th:first-child, .ev-scores tbody tr + tr > th:first-child {
+    position: static; flex-direction: row; font-size: 12px; padding-inline: 0; background: var(--surface)
+  }
+  .ev-scores thead th:not(:first-child) { background: var(--panel) }
+  .ev-scores i { margin-right: 4px; width: 6px; height: 6px }
+  .ev-scores .ev-unit { font-size: 11px }
+}
+@media (max-width: 500px), (min-width: 921px) and (max-width: 995px) {
+  .ev-graph .ev-bar-label { display: none }
+}
+@media (max-width: 370px) {
+  .ev-scores table, .ev-scores :is(th, td), .ev-scores th:first-child, .ev-scores tbody tr + tr > th:first-child { font-size: 11px }
+  .ev-scores i { display: none }
+}
+@media (max-width: 650px) {
+  .ev-lab { --ev-gutter: 14px; gap: 14px }
+  .ev-heading, .ev-overview-head, .ev-matrix-head, .ev-filters { align-items: stretch; flex-direction: column }
+  .ev-heading p, .ev-note { font-size: 11px }
+  .ev-heading p span { padding: 0 5px }
+  .ev-heading .ev-actions { flex-wrap: wrap }
+  .ev-legend { justify-content: space-between; gap: 3px }
+  .ev-legend button { font-size: 12px; padding: 4px 1px; gap: 6px }
+  .ev-charts { margin-block: 10px }
+  .ev-plot-head { gap: 6px }
+  .ev-segment { justify-content: space-between; max-width: 100%; gap: 1px }
+  .ev-segment button { font-size: 11px; padding: 6px clamp(4px, 1.7vw, 10px) }
+  .ev-graph { height: 225px }
+  .ev-graph .recharts-text { font-size: 11px }
+  .ev-search input { width: 100% }
+  .ev-row { grid-template-columns: 32px minmax(0, 1fr) repeat(3, 35px) 12px; gap: 3px; padding: 11px 10px }
+  .ev-row-head { font-size: 10px }
+  .ev-row-head > span:nth-child(5) { text-align: center; white-space: normal }
+  .ev-row :is(.ev-good, .ev-bad) span { display: none }
+  .ev-case .ev-question { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden }
+  .ev-case [aria-expanded="true"] .ev-question {
+    display: block; grid-column: 1 / -1; grid-row: 2; padding-top: 5px
+  }
+  .ev-case [aria-expanded="true"] > span:nth-child(3) { grid-column: 3 }
+}

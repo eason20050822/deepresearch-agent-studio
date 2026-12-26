@@ -1,0 +1,154 @@
+.rp-reader { min-width: 0; --rp-edge: clamp(20px, 2.15vw, 32px) }
+.rp-toolbar, .rp-actions, .rp-tabs, .rp-tabs button, .rp-source-count, .rp-live-status, .rp-writing,
+.rp-source-row, .rp-dialog-label, .rp-dialog-main h3, .rp-original, .rp-source-location {
+  display: flex; align-items: center; gap: 8px;
+}
+.rp-toolbar {
+  min-height: 56px; padding: 0 20px; justify-content: space-between; gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.rp-tabs { align-self: stretch; gap: clamp(10px, 1.7vw, 26px) }
+.rp-tabs button {
+  position: relative; height: 100%; padding: 0 2px; white-space: nowrap;
+  color: var(--muted); font-size: 13px; font-weight: 550; line-height: 1;
+}
+.rp-tabs button:hover { color: var(--text) }
+.rp-tabs button:focus-visible { outline-offset: -3px; border-radius: 7px }
+.rp-tabs button[aria-selected=true] { color: var(--accent) }
+.rp-tabs button[aria-selected=true]::after {
+  content: ""; position: absolute; inset: auto 0 -1px; height: 2px;
+  border-radius: 2px; background: var(--accent);
+}
+.rp-tabs button span {
+  font: 11px/17px var(--mono); min-width: 18px; padding: 0 4px;
+  border-radius: 5px; background: #a1b2d01a; text-align: center;
+}
+.rp-tabs button[aria-selected=true] span { background: #61e7d315 }
+.rp-actions { gap: 6px; position: relative }
+.rp-actions .rp-export { min-height: 32px; font-size: 12px; padding: 5px 11px }
+.rp-copied { position: absolute; inset: 100% auto auto -11px; white-space: nowrap; padding: 4px 10px; font-size: 12px; background: #21524d; border-radius: 6px }
+.rp-manual { margin: 14px var(--rp-edge); font-size: 13px; color: var(--muted) }
+.rp-manual div { display: flex; align-items: center; justify-content: space-between }
+.rp-manual textarea { width: 100%; min-height: 130px; border-radius: 8px; padding: 10px; background: var(--input) }
+
+.rp-body, .rp-live { padding: 24px var(--rp-edge) 32px; overflow-wrap: anywhere }
+.rp-body { color: #c8d4e2; font-size: 15px; line-height: 1.95 }
+.rp-body h1, .rp-live h2 {
+  font-size: clamp(19px, 1.6vw, 22px); font-weight: 700; line-height: 1.58;
+  letter-spacing: -.025em; color: var(--text); text-wrap: pretty;
+}
+.rp-body h2 {
+  margin: 28px 0 12px; font-size: 17px; line-height: 1.45; letter-spacing: -.012em;
+  color: var(--text); font-weight: 650;
+}
+.rp-body .rp-summary-title {
+  display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 640; margin-top: 20px;
+  margin-bottom: 0; padding: 15px 18px 0; color: var(--accent); background: #58e6cc0c;
+  border-radius: 10px 10px 0 0; border: 1px solid #53dbc626; border-bottom: 0;
+}
+.rp-body p { margin-top: 12px }
+.rp-body .rp-summary-title + p {
+  margin-top: 0; background: #58e6cc0c; color: #d5e4ee; padding: 9px 18px 16px;
+  border: 1px solid #53dbc626; border-top: 0; border-radius: 0 0 10px 10px;
+}
+.rp-body ul { display: grid; gap: 11px; padding-left: 19px; list-style: disc; font-size: 14px }
+.rp-body li::marker { color: var(--accent) }
+.rp-body strong { color: var(--text); font-weight: 620 }
+.rp-body code { background: var(--input); color: var(--blue); padding: 2px 5px; border-radius: 4px }
+.rp-ref {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  margin: 0 3px; min-width: 22px; padding: 0 3px; font: 500 11px/19px var(--mono);
+  color: #95c1ff; vertical-align: 2px; background: #5e9ef31e; border-radius: 5px;
+}
+button.rp-ref:hover, .rp-source-row:hover .rp-ref { background: #2d5382; color: #fff }
+.rp-table { overflow: auto; border-radius: 10px; border: 1px solid var(--line) }
+.rp-table table { width: 100%; font-size: 13px; line-height: 1.8; border-collapse: collapse }
+.rp-table th, .rp-table td { text-align: left; vertical-align: top; padding: 12px 15px }
+.rp-table th { font-weight: 560; padding-block: 9px; background: var(--surface); color: var(--muted) }
+.rp-table td { border-top: 1px solid var(--line-soft) }
+.rp-table td:first-child { width: 29%; color: #dee9f7; font-weight: 540 }
+.rp-table td:last-child, .rp-table th:last-child { width: 70px; text-align: center; white-space: nowrap }
+.rp-table .rp-ref { vertical-align: baseline }
+.rp-table tr:hover td { background: #abcaff04 }
+.rp-writing, .rp-live-status { font-size: 13px; color: var(--accent); margin-top: 14px }
+.rp-live .rp-plan { padding: 18px 0 0 }
+.rp-live-status .btn { margin-left: auto }
+.rp-notice { padding: 28px var(--rp-edge); color: var(--muted) }
+.rp-skeleton { display: grid; gap: 14px; margin-top: 24px }
+.rp-skeleton i { height: 10px; background: var(--line-soft); border-radius: 5px }
+.rp-skeleton i:nth-child(2) { width: 86% }
+.rp-skeleton i:nth-child(3) { width: 64% }
+
+.rp-plan, .rp-source-list { padding: 6px var(--rp-edge) 12px }
+.rp-plan li { display: flex; align-items: flex-start; gap: 15px; padding: 17px 0; line-height: 1.7; overflow-wrap: anywhere }
+.rp-plan li + li, .rp-source-row { border-top: 1px solid var(--line-soft) }
+.rp-plan code { padding: 2px 7px; background: #b19aff14; color: var(--purple); border-radius: 5px; font-size: 12px; min-width: 32px; max-width: 18%; text-align: center }
+.rp-plan p { color: var(--muted); font-size: 12px; margin-top: 5px }
+.rp-source-count { padding: 13px 0; font-size: 13px; color: var(--muted) }
+.rp-source-row { padding: 17px 0; width: 100%; text-align: left; color: var(--muted); gap: 12px }
+.rp-source-row .rp-ref { margin: 2px 0 0; align-self: flex-start; line-height: 20px }
+.rp-source-info { flex: 1; display: grid; overflow-wrap: anywhere; gap: 6px; font-size: 12px; min-width: 0 }
+.rp-source-info strong { color: var(--text); font-size: 15px; font-weight: 570 }
+.rp-source-row:hover strong, .rp-source-row:hover svg { color: var(--accent) }
+.rp-excerpt { color: #c2cfde; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; line-height: 1.8 }
+
+.rp-dialog {
+  position: fixed; inset: 0; margin: auto; width: min(570px, calc(100vw - 28px));
+  max-height: min(86dvh, 760px); padding: 0; color: var(--text); background: var(--panel);
+  border: 1px solid #34455a; border-radius: 18px; box-shadow: 0 20px 80px #04081085;
+  overscroll-behavior: contain; animation: enter .15s ease-out;
+}
+.rp-dialog::backdrop { background: #03070db5; backdrop-filter: blur(5px) }
+.rp-dialog-content > header, .rp-dialog-content > footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 21px }
+.rp-dialog-content > header { border-bottom: 1px solid var(--line); padding-right: 13px }
+.rp-dialog-content > footer { border-top: 1px solid var(--line); padding-block: 15px; color: var(--muted); font: 12px var(--mono) }
+.rp-dialog-label { font-weight: 600; font-size: 15px }
+.rp-dialog-label svg { color: var(--accent) }
+.rp-dialog-main { padding: 22px; overflow-wrap: anywhere }
+.rp-dialog-main h3 { font-weight: 650; font-size: 18px; line-height: 1.5; align-items: flex-start }
+.rp-dialog-main .rp-ref { margin: 3px 0 0; font-size: 12px; line-height: 22px }
+.rp-source-byline { display: flex; flex-wrap: wrap; gap: 7px 13px; margin: 12px 0 17px; color: var(--muted); font-size: 12px }
+.rp-source-byline span:first-child { color: var(--accent) }
+.rp-source-byline .rp-simulated:first-child, .rp-simulation-note { color: var(--amber) }
+.rp-dialog-main blockquote { font-size: 15px; line-height: 1.95; padding: 14px 16px; background: var(--input); border-radius: 4px 10px 10px 4px; border-left: 3px solid var(--accent); color: #d5e2ee }
+.rp-source-location, .rp-simulation-note { margin-top: 13px; font-size: 13px }
+.rp-source-location { color: var(--muted); flex-wrap: wrap }
+.rp-source-location code { color: #b8c7d9 }
+.rp-original { margin-top: 21px; gap: 5px; color: var(--accent); font-size: 13px; width: fit-content; flex-wrap: wrap }
+.rp-original:hover { text-decoration: underline }
+.rp-original span:last-child { margin-left: 4px; color: var(--muted); font-size: 12px }
+.rp-provenance { margin-top: 15px; color: var(--muted); font-size: 12px }
+.rp-provenance summary { width: fit-content }
+.rp-provenance summary:hover { color: var(--text) }
+.rp-provenance dl { margin-top: 10px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; line-height: 1.65 }
+.rp-provenance dd { color: #c3d3e7; font-family: var(--mono) }
+
+@media (max-width: 1100px) {
+  .rp-toolbar { padding-inline: 15px }
+  .rp-tabs { gap: 15px }
+  .rp-tabs button { gap: 6px }
+  .rp-actions .rp-export span { display: none }
+  .rp-actions .rp-export { padding-inline: 8px }
+}
+@media (max-width: 620px) {
+  .rp-reader { --rp-edge: 16px }
+  .rp-toolbar { min-height: 51px; padding: 0 11px; gap: 6px }
+  .rp-tabs { gap: 10px }
+  .rp-tabs button { padding: 0; gap: 4px; font-size: 12px }
+  .rp-tabs button span { font-size: 10px; min-width: 15px; line-height: 16px }
+  .rp-tabs svg { display: none }
+  .rp-actions { gap: 1px }
+  .rp-actions .icon-btn, .rp-actions .rp-export { width: 28px; height: 30px; min-height: 0; padding: 0; background: transparent; border-color: transparent }
+  .rp-body, .rp-live { padding-block: 18px 22px; font-size: 14px }
+  .rp-body h1, .rp-live h2 { font-size: 18px }
+  .rp-body h2 { font-size: 16px; margin-top: 22px }
+  .rp-body .rp-summary-title, .rp-body .rp-summary-title + p { padding-inline: 12px }
+  .rp-table th, .rp-table td { padding: 9px 8px }
+  .rp-table td:first-child { width: 28% }
+  .rp-table td:last-child, .rp-table th:last-child { width: 40px; padding-inline: 4px }
+  .rp-dialog-main { padding: 17px }
+  .rp-dialog-content > header, .rp-dialog-content > footer { padding-inline: 16px }
+}
+@media (max-width: 365px) {
+  .rp-tabs button span { display: none }
+}

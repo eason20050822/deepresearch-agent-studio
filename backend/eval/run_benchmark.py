@@ -62,7 +62,8 @@ def summarize(cases: list[dict]) -> dict:
 
 def inputs() -> tuple[list[dict], str, str]:
     """输入指纹与记录一起发布，读者能检查知识卡或标签是否改变。"""
-    data = DATASET.read_bytes()
+    # Windows 检出可能使用 CRLF。指纹统一按 LF，保证跨平台复测对应同一版输入。
+    data = DATASET.read_bytes().replace(b"\r\n", b"\n")
     dataset = json.loads(data)
     if len({row["id"] for row in dataset}) != 30 or len(dataset) != 30:
         raise ValueError("基准需要 30 个唯一题号")
@@ -72,7 +73,7 @@ def inputs() -> tuple[list[dict], str, str]:
     corpus = hashlib.sha256()
     for path in sorted((ROOT / "backend/data").glob("*.json")):
         corpus.update(path.name.encode())
-        corpus.update(path.read_bytes())
+        corpus.update(path.read_bytes().replace(b"\r\n", b"\n"))
     return dataset, hashlib.sha256(data).hexdigest(), corpus.hexdigest()
 
 

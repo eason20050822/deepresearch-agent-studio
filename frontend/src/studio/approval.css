@@ -1,0 +1,59 @@
+.ap-form { display: grid; gap: 14px; font-size: 13px }
+.ap-intro, .ap-line, .ap-params, .ap-params label, .ap-deps,
+.ap-deps span, .ap-add, .ap-warning, .ap-actions { display: flex; align-items: center; gap: 9px }
+.ap-intro, .ap-params, .ap-add { color: var(--muted); font-size: 12px; flex-wrap: wrap }
+.ap-intro span {
+  color: var(--amber); border-radius: 6px; padding: 3px 8px; background: #f8bd6d11;
+  border: 1px solid #f8bd6d2e; font-weight: 600;
+}
+.ap-tasks { display: grid; min-width: 0 }
+.ap-tasks li { padding: 13px 0; border-bottom: 1px solid var(--line-soft); min-width: 0 }
+.ap-tasks li:first-child { padding-top: 2px }
+.ap-line { align-items: flex-start; gap: 10px }
+.ap-line p { line-height: 1.8; font-size: 14px; overflow-wrap: anywhere }
+.ap-line textarea {
+  flex: 1; width: 0; min-height: 38px; line-height: 1.65; padding: 7px 10px;
+  background: var(--input); border: 1px solid #2c3b4d; border-radius: 8px;
+  field-sizing: content; resize: vertical; max-height: 160px; scroll-margin: 95px;
+}
+.ap-line textarea:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px #61e7d310 }
+.ap-num {
+  font: 500 12px/24px var(--mono); color: var(--accent);
+  background: #61e7d310; text-align: center; border-radius: 6px; flex: 0 0 27px;
+}
+.ap-editor .ap-num { margin-top: 6px }
+.ap-remove { width: 30px; height: 35px; color: var(--muted) }
+.ap-editor .ap-remove:hover:not(:disabled) { color: var(--danger); border-color: #ff898d33; background: #ff898d12 }
+.ap-params { margin: 8px 0 0 37px; gap: 8px 21px }
+.ap-params label, .ap-deps span { gap: 5px; white-space: nowrap }
+.ap-params select, .ap-deps button {
+  border: 1px solid #304055; background: var(--surface); height: 26px; padding: 0 6px;
+  border-radius: 6px; font: 12px var(--mono); color: #becddd;
+}
+.ap-deps { gap: 5px; flex-wrap: wrap }
+.ap-deps button { min-width: 27px; padding: 0 7px }
+.ap-deps button[aria-pressed=true] { color: var(--accent); border-color: #42847f; background: #61e7d313 }
+.ap-deps button:hover:not(:disabled) { border-color: var(--accent) }
+.ap-add { justify-content: space-between; font-family: var(--mono) }
+.ap-add button { font: 550 12px var(--sans) }
+.ap-warning { flex: 1 1 260px; font-size: 13px; color: var(--danger); overflow-wrap: anywhere }
+.ap-actions {
+  position: sticky; bottom: 0; justify-content: flex-end; flex-wrap: wrap;
+  background: var(--panel); padding: 12px 0; margin: -4px 0 -12px; box-shadow: 0 -8px 12px var(--panel);
+}
+.ap-actions .btn { min-height: 37px; padding: 7px 16px }
+@media (max-width: 540px) {
+  .ap-params { margin-left: 0 }
+  .ap-editor { position: relative }
+  .ap-editor .ap-line { gap: 7px; flex-wrap: wrap; align-items: center }
+  .ap-editor .ap-num { margin-top: 0 }
+  .ap-editor textarea { flex-basis: 100%; order: 3; width: 100%; font-size: 14px }
+  .ap-editor .ap-remove { margin-left: auto; height: 28px }
+  .ap-editor .ap-params { margin-top: 10px }
+  .ap-editor .ap-params label { position: absolute; top: 13px; left: 36px }
+  .ap-editor:first-child .ap-params label { top: 2px }
+  .ap-deps button { min-width: 27px; height: 30px }
+  .ap-preview .ap-params { margin-left: 37px }
+  .ap-actions { justify-content: space-between }
+  .ap-actions .btn { padding-inline: 10px }
+}

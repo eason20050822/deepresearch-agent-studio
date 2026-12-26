@@ -1,0 +1,87 @@
+import { Download, Info, RotateCcw } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { api, demo } from '../lib/transport'
+import type { Benchmark } from '../types'
+import Charts from './Charts'
+import CaseMatrix from './CaseMatrix'
+import './eval.css'
+
+function download(data: Benchmark) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
+  const link = document.createElement('a')
+  link.download = 'eval-' + data.generated_at.slice(0, 10) + '.json'
+  link.href = url
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+function Method({data}: {data: Benchmark}) {
+  return <section id="ev-method" className="panel ev-method">
+    <h2>评分口径</h2>
+    <ul>
+      <li>直连回答只用内置常识。单智能体调用工具，最多选三段证据。多智能体额外执行规划、并发检索、核查和按需补查。</li>
+      <li>任务通过要求行为符合预期、全部标注事实命中且已写出的角标全部有效。没有引用时不计算引用准确率。</li>
+      <li>事实召回按正文命中的标注词组统计。每个角标都要能对应工具实际返回的片段，并由原文支持。</li>
+      <li>拦截与拒答只统计冲突和无答案题。自愈只统计实际遇到注入故障的任务，须经重试或降级拿到证据并通过该题。</li>
+      <li>本轮使用固定语料和确定性策略，结果仅反映这套离线回归测试。每题计时包含模型调用、工具重试及轨迹写入。</li>
+    </ul>
+    <p>在仓库根目录运行 <code>python -m backend.eval.run_benchmark</code> 可生成新结果。{data.environment}</p>
+    <p>题集指纹 <code>{data.dataset_sha256.slice(0, 16)}</code>　语料指纹 <code>{data.corpus_sha256.slice(0, 16)}</code></p>
+  </section>
+}
+
+export default function EvalView({ local }: { local: boolean }) {
+  const [data, setData] = useState<Benchmark | null>(null)
+  const [error, setError] = useState('')
+  const [revision, setRevision] = useState(0)
+  const [method, setMethod] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    setError('')
+    setData(null)
+    const task = local ? api<Benchmark>('/eval/results') : demo<Benchmark>('eval.json')
+    task.then(result => {
+      if (!active) return
+      const groups = result.architectures
+      const ids = groups[0].cases.map(c => c.id)
+      if (groups.length !== 3 || !ids.length || groups.some(a => !a.summary
+        || ids.some(id => !a.cases.some(c => c.id === id)))) {
+        throw new Error('评测结果缺少完整的对照记录，请重新运行评测。')
+      }
+      setData(result)
+    }).catch(e => {
+      if (active) setError(e instanceof Error ? e.message : '评测结果读取失败。')
+    })
+    return () => { active = false }
+  }, [local, revision])
+
+  return <div className="ev-lab">
+    <header className="ev-heading">
+      <div>
+        <h1 className="page-title">评测实验室</h1>
+        {data && <p>
+          {data.architectures[0].cases.length} 道题 × {data.architectures.length} 种架构
+          <span>·</span>{local ? '本机结果' : '离线评测'}
+          <span>·</span><time dateTime={data.generated_at}>{new Date(data.generated_at).toLocaleString('zh-CN', {
+            year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false,
+          })}</time>
+        </p>}
+      </div>
+      {data && <div className="ev-actions">
+        {local && <button className="icon-btn" title="重新加载评测结果" aria-label="重新加载评测结果"
+          onClick={() => setRevision(n => n + 1)}><RotateCcw size={15} /></button>}
+        <button className="btn" aria-expanded={method} aria-controls={method ? 'ev-method' : undefined}
+          onClick={() => setMethod(!method)}><Info size={15} />评分口径</button>
+        <button className="btn" onClick={() => download(data)}><Download size={15} />导出 JSON</button>
+      </div>}
+    </header>
+    {error ? <section className="panel ev-empty" role="alert">
+      {error}<button onClick={() => setRevision(n => n + 1)}>重试</button>
+    </section> : data ? <>
+      {method && <Method data={data} />}
+      <Charts architectures={data.architectures} />
+      <CaseMatrix architectures={data.architectures} />
+    </> : <div className="panel ev-empty" role="status">正在读取评测结果…</div>}
+  </div>
+}

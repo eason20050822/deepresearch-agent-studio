@@ -1,0 +1,60 @@
+.studio-controls {display:flex;flex-direction:column;gap:16px;min-width:0}
+.config,.budget-card {padding:21px}
+.cfg-title,.mode-label,.trace-id,.approval-option,.budget-card p {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cfg-title h1,.cfg-title h2,.cfg-quiet,.example-chip,.mode-picker,.approval-option h4,.start-button,.budget-card button {display:flex;align-items:center;gap:7px}
+.cfg-title h1,.cfg-title h2 {font-size:15px;font-weight:660;gap:9px}
+.cfg-title h1 svg,.cfg-title h2 svg {color:var(--accent)}
+.cfg-quiet,.budget-card button {font-size:12px;color:var(--muted);gap:5px}
+.cfg-quiet:hover:not(:disabled),.budget-card button:hover {color:var(--accent)}
+.question-input {border:1px solid #2a3a4e;background:var(--input);border-radius:11px;overflow:hidden;margin:18px 0;transition:border-color .15s}
+.question-input:focus-within {border-color:#53cdbc;box-shadow:0 0 0 3px #53cdbc10}
+.question-input textarea {width:100%;display:block;height:102px;background:transparent;border:none;outline:none;resize:vertical;min-height:82px;max-height:300px;line-height:1.8;padding:12px 13px 4px;font-size:14px;font-weight:450}
+.question-foot {height:28px;padding:0 12px 8px 8px;font:11px var(--mono);color:var(--faint);display:flex;align-items:center;justify-content:flex-end}
+.question-foot .clear-question {display:grid;place-items:center;width:24px;height:22px;margin-right:auto}
+.clear-question:hover {color:white}
+.config h3 {font-size:12px;font-weight:510;color:var(--muted)}
+.example-options {display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.example-chip {gap:6px;border:1px solid #29384a;border-radius:8px;font-size:12px;padding:6px 10px;color:#cbd7e6;background:#151f2c;white-space:nowrap}
+.example-chip:hover:not(:disabled) {border-color:#49627f;background:#192738;color:#fff}
+.example-chip svg {color:var(--muted)}
+.example-chip[aria-pressed=true] {background:#5ae5d312;color:var(--accent);border-color:#336e69}
+.example-chip[aria-pressed=true] svg {color:var(--accent)}
+.cfg-rule {margin:21px 0 18px;border-top:1px solid var(--line)}
+.mode-picker {position:relative;min-height:43px;border:1px solid #2b394a;border-radius:9px;background:var(--input);padding:0 12px;color:var(--muted);gap:9px;margin-top:10px}
+.mode-picker b {font-size:13px;color:var(--text);font-weight:570}
+.mode-picker span {font-size:11px;margin-left:auto;white-space:nowrap}
+.mode-picker>svg:first-child {color:var(--accent)}
+.mode-picker select {position:absolute;inset:0;width:100%;height:100%;opacity:0;background:var(--panel);color:var(--text)}
+.mode-picker:focus-within,.mode-picker:hover {border-color:#49687f}
+.approval-option {margin-block:21px}
+.approval-option h4 {font-size:13px;font-weight:570}
+.approval-option h4 svg {color:#b1bfd2}
+.approval-option p {margin:4px 0 0 23px;color:var(--faint);font-size:12px}
+.cfg-switch {width:35px;height:20px;padding:3px;border-radius:18px;background:#354356;flex:none}
+.cfg-switch span {display:block;width:14px;height:14px;background:#d0d9e4;border-radius:50%;transition:transform .15s}
+.cfg-switch[aria-checked=true]{background:var(--accent)}
+.cfg-switch[aria-checked=true] span {transform:translateX(15px);background:#063d36}
+.start-button {width:100%;height:45px;background:var(--accent);color:#072822;font-weight:710;font-size:14px;justify-content:center;border-radius:10px;gap:9px;box-shadow:0 3px 14px #42dfc80b}
+.start-button:hover:not(:disabled) {background:#81f1dd;box-shadow:0 3px 18px #42dfc81c}
+.start-button.halt {color:#ff9f9d;border:1px solid #6c3841;background:#ff717e12}
+.start-button.halt:hover {background:#ff717e22}
+.offline-hint {margin-top:11px;font-size:12px;color:var(--muted);line-height:1.7}
+.budget-card .cfg-title span {font-size:13px;color:var(--accent)}
+.budget-track {height:6px;background:#223242;overflow:hidden;border-radius:9px;margin:16px 0 10px}
+.budget-track>div {background:linear-gradient(90deg,#4698ed,#61e7d3);border-radius:9px;height:100%;transition:width .2s}
+.budget-card p,.trace-id {color:var(--muted);font-size:12px}
+.budget-card p button {gap:3px}
+.trace-id {margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.trace-id button {font:12px var(--mono);color:#b4c4d7;gap:8px}
+@media (max-width:1130px) {
+  .config,.budget-card {padding:17px}
+  .example-chip {padding-inline:8px}
+}
+@media (max-width:860px) {
+  .budget-card {display:none}
+  .question-input {margin:14px 0}
+  .question-input textarea {height:68px;min-height:68px;padding-top:9px}
+  .cfg-rule {margin:16px 0 12px}
+  .approval-option {margin:15px 0}
+  .example-options {gap:6px}
+}
