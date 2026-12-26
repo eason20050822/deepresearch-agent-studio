@@ -98,18 +98,23 @@ test('成稿来源顺序能定位未排在前两条的段落，分享链接保�
       row.first_two + '/' + row.targets, row.found + '/' + row.targets, String(row.cited),
     ])
   }
-  const item = evidence.multi.misses.find(m => m.position !== null)
-  if (item) {
-    await page.getByRole('link', {name: new RegExp(item.id + ' .*' + item.target)}).click()
+  const positions = page.getByRole('region', {name: '成稿来源顺序'})
+  await expect(positions.getByRole('link')).toHaveCount(evidence.multi.misses.length)
+  for (const item of evidence.multi.misses) {
+    // 同一题可以在原题检索和成稿顺序两处出现。这里只跟踪成稿链接。
+    await positions.getByRole('link').filter({hasText: item.id + ' · ' + item.target}).click()
     const review = page.locator('#ev-detail-' + item.id)
     await expect(review).toBeInViewport()
     await expect(review.getByRole('button', {name: 'Multi-Agent'})).toHaveAttribute('aria-pressed', 'true')
     await expect(review.locator('.ev-markdown')).toBeVisible()
-    await expect(review.locator('.ev-markdown')).toContainText('[' + item.position + '] ' + item.target)
+    if (item.position !== null) {
+      await expect(review.locator('.ev-markdown')).toContainText('[' + item.position + '] ' + item.target)
+    }
     await page.reload()
     await expect(review.locator('.ev-markdown')).toBeVisible()
     await review.locator('summary').click()
     await expect(review.locator('.ev-markdown')).toBeHidden()
+    await page.goto('/#/eval?lab=diagnostics')
   }
 })
 
