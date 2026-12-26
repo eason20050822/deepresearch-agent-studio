@@ -115,6 +115,15 @@ class Repository:
             ).fetchall()
         return [json.loads(body) for (body,) in rows]
 
+    def unfinished_runs(self) -> list[dict]:
+        """仅启动时调用。老任务也可能还在等待审批，不依赖最近 N 条记录的顺序。"""
+        with self._lock:
+            rows = self._db.execute(
+                "SELECT body FROM runs WHERE json_extract(body, '$.state') "
+                "NOT IN ('COMPLETED', 'FAILED')"
+            ).fetchall()
+        return [json.loads(body) for (body,) in rows]
+
     def append_event(self, trace_id: str, event: dict) -> dict:
         """给事件分配任务内连续序号，返回与历史回放一致的脱敏副本。"""
         trace_id = _identifier(trace_id)

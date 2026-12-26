@@ -138,10 +138,11 @@ class Feedback(Contract):
 class Review(Contract):
     accepted: list[Claim] = Field(default_factory=list)
     feedback: list[Feedback] = Field(default_factory=list)
+    calculation_verified: bool = False
 
     @property
     def passed(self) -> bool:
-        return bool(self.accepted) and not self.feedback
+        return (bool(self.accepted) or self.calculation_verified) and not self.feedback
 
 
 class Citation(Hit):

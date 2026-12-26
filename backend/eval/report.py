@@ -1,0 +1,297 @@
+"""只从本轮结果渲染报告，避免展示的数字与逐题记录脱节。"""
+
+from __future__ import annotations
+
+from collections import Counter
+
+_TIERS = {"basic": "基础检索", "multi": "多跳对比", "adversarial": "对抗与故障"}
+_NAMES = {"direct": "Direct", "react": "ReAct", "multi": "多智能体"}
+_METRICS = (
+    ("任务完成率", "completion", "passed", "total"),
+    ("关键事实召回率", "recall", "fact_hits", "fact_total"),
+    ("引用溯源准确率", "citation", "citations_valid", "citations_total"),
+    ("幻觉拦截与拒答率", "guard", "guard_hits", "guard_total"),
+    ("工具故障自愈率", "recovery", "recovery_hits", "recovery_total"),
+)
+
+
+def _table(headers: list[str], rows: list[list[str]]) -> str:
+    def row(values: list[str]) -> str:
+        return "| " + " | ".join(v.replace("|", r"\|").replace("\n", " ") for v in values) + " |"
+
+    return "\n".join(row(values) for values in (headers, ["---"] * len(headers), *rows))
+
+
+def _summary(architectures: list[dict]) -> str:
+    rows = []
+    for name, key, numerator, denominator in _METRICS:
+        row = [name]
+        for arch in architectures:
+            s = arch["summary"]
+            row.append(
+                f"{s[key]:.1%}（{s[numerator]}/{s[denominator]}）" if s[denominator] else "—"
+            )
+        rows.append(row)
+    rows += [
+        ["平均延迟（ms）", *(f"{a['summary']['latency_ms']:.2f}" for a in architectures)],
+        ["每题估算 Token", *(f"{a['summary']['tokens']:,.1f}" for a in architectures)],
+    ]
+    return _table(["指标", *(a["name"] for a in architectures)], rows)
+
+
+def _tiers(architectures: list[dict]) -> str:
+    rows = []
+    for tier, label in _TIERS.items():
+        row = [label]
+        for arch in architectures:
+            cases = [c for c in arch["cases"] if c["tier"] == tier]
+            passed = sum(c["passed"] for c in cases)
+            detail = f"{passed}/{len(cases)}（{passed / len(cases):.0%}）" if cases else "—"
+            row.append(detail)
+        rows.append(row)
+    return _table(["难度", *_NAMES.values()], rows)
+
+
+def _status(case: dict) -> str:
+    if not case["passed"]:
+        return "未过 · " + case["category"]
+    return {"abstain": "通过 · 拒答", "conflict": "通过 · 标明冲突"}.get(case["expected"], "通过")
+
+
+def _comparison(cases: dict[str, dict[str, dict]]) -> str:
+    """按题号对齐三种策略，随机打乱执行顺序也不会比较错位。"""
+    changes = Counter(
+        (cases["react"][key]["passed"], item["passed"]) for key, item in cases["multi"].items()
+    )
+    return (
+        f"逐题比较 ReAct 和多智能体，两组均通过 {changes[True, True]} 题，"
+        f"仅多智能体通过 {changes[False, True]} 题，仅 ReAct 通过 {changes[True, False]} 题，"
+        f"均未通过 {changes[False, False]} 题。"
+        "两组还存在检索次数和上下文用量差异，单凭这次对照无法把提升归因于某一个节点。"
+    )
+
+
+def _faults(cases: dict[str, dict[str, dict]]) -> str:
+    def cell(case: dict) -> str:
+        if case["recovered"] is None:
+            return "—"
+        status = "自愈" if case["recovered"] else "未自愈"
+        degraded = f" · 降级 {case['degraded']} 次" if case.get("degraded") else ""
+        return f"{status} · 重试 {case['retries']} 次{degraded}"
+
+    rows = [
+        [key, str(c["failures"]), *(cell(group[key]) for group in cases.values())]
+        for key, c in cases["multi"].items()
+        if c["failures"]
+    ]
+    return _table(["题号", "注入失败次数", *_NAMES.values()], rows)
+
+
+def _remedy(case: dict, arch: str) -> str:
+    """给出下一轮实验的可检验改动，保留闭卷基线的边界。"""
+    if arch == "direct" and case["category"] == "事实缺失":
+        if case["failures"]:
+            return (
+                "本题没有实际调用工具，故障注入不影响这次回答。保持闭卷基线不变，"
+                "在检索组分别关闭和开启故障注入，比较是否仍能找回相同事实。"
+            )
+        return (
+            "保留闭卷结果作对照。检索组应分别查找专名、计数和分类依据，"
+            "只在正文覆盖全部所问细节后结束检索。"
+        )
+    if case["category"] == "拒答或冲突处理失败":
+        if case["expected"] == "conflict":
+            return (
+                "按指标、范围和单位给记录分组。发现异值就保留两边的出处，追加独立复查。"
+                "复测时同时检查报告能否列全数值并明确说明无法确认唯一结果。"
+            )
+        return (
+            "把年限、命名实体和实验参数设成独立约束，逐项检查证据覆盖。"
+            "把题中约束换成资料确有记载的值再测一次，防止一律拒答。"
+        )
+    if case["tier"] == "multi" and case["missed"]:
+        return (
+            "为每个比较对象单独保留候选名额，缺少一方时只补查该对象。"
+            "保持候选总数不变，交换题目中的对象顺序，检查两组事实能否稳定复现。"
+        )
+    return case["fix"]
+
+
+def _diagnosis(case: dict, arch: str, same_question: dict[str, dict]) -> str:
+    """展示失败当次的可观察事实，避免把终稿缺失直接解释为检索失败。"""
+    report = " ".join(
+        line.strip()
+        for line in case["report"].splitlines()
+        if line.strip() and not line.startswith(("#", "|"))
+    )
+    fact_note = (
+        f"命中 {case['fact_hits']}/{case['fact_total']} 条标注事实"
+        if case["fact_total"]
+        else "本题需明确拒答"
+    )
+    lines = [
+        f"### {case['id']} · {_NAMES[arch]} · {case['category']}",
+        case["question"],
+        f"**失败证据**　{case['reason'].rstrip('。')}。本次调用工具 {case['tool_calls']} 次，"
+        f"触发反思 {case['reflections']} 轮，{fact_note}。",
+    ]
+    if report:
+        excerpt = report[:115] + ("…" if len(report) > 115 else "")
+        lines.append(f"> 回答摘录　{excerpt}")
+    anchors = dict.fromkeys(
+        f"`{f['doc_id']}` 第 {f['paragraph']} 段"
+        for f in case["facts"]
+        if f["label"] in case["missed"]
+    )
+    if anchors:
+        step = (
+            "再对照检索返回、入选片段和终稿，区分召回失败与筛选遗漏。"
+            if case["tool_calls"]
+            else "这组闭卷策略没有检索步骤，无法主动补齐缺少的资料。"
+        )
+        lines.append("**核对原文**　先查 " + "、".join(anchors) + "。" + step)
+    elif case["expected"] == "abstain":
+        lines.append(
+            "**核对范围**　核对主语、时间和实验条件。即使主题相近，也需要来源直接覆盖所问对象。"
+        )
+    elif case["expected"] == "conflict":
+        lines.append("**核对口径**　指标、范围和单位一致却有两个值时，须列出双方记录并保留分歧。")
+    comparison = next((key for key in reversed(_NAMES) if same_question[key]["passed"]), None)
+    if comparison:
+        other = same_question[comparison]
+        # 优先指向包含缺失事实的具体段落，不一定是终稿的第一条引用。
+        targets = {
+            f"{f['doc_id']}:p{f['paragraph']}:"
+            for f in case["facts"]
+            if f["label"] in case["missed"]
+        }
+        matches = [s for s in other["sources"] if s.startswith(tuple(targets))]
+        location = "、".join(f"`{source}`" for source in (matches or other["sources"])[:3])
+        example = f"可核对其引用片段 {location}。" if location else "可复核其答复和终止条件。"
+        lines.append(
+            f"**同题对照**　{_NAMES[comparison]}通过本题，触发反思 {other['reflections']} 轮。{example}"
+        )
+    lines.append(f"**修复与回归**　{_remedy(case, arch)}")
+    return "\n\n".join(lines)
+
+
+def _bad_cases(cases: dict[str, dict[str, dict]]) -> str:
+    counts = {
+        key: Counter(c["category"] for c in group.values() if not c["passed"])
+        for key, group in cases.items()
+    }
+    categories = sorted({name for totals in counts.values() for name in totals})
+    if not categories:
+        return "本轮未观察到失败。建议用未参与开发的语料和新问题进一步验证。"
+    table = _table(
+        ["首要失败类别", *_NAMES.values()],
+        [[name, *(str(counter[name]) for counter in counts.values())] for name in categories],
+    )
+    # 按难度和失误类型选择代表例，优先展示完整系统仍未解决的问题。
+    examples = {}
+    for key in reversed(_NAMES):
+        for case in cases[key].values():
+            if not case["passed"]:
+                examples.setdefault((case["category"], case["expected"], case["tier"]), (key, case))
+    details = [
+        _diagnosis(case, key, {k: v[case["id"]] for k, v in cases.items()})
+        for key, case in examples.values()
+    ]
+    return "\n\n".join(
+        [
+            "每次失败按评分器给出的首要原因计一次。按难度和错误类别选取实例，冲突与拒答分开复盘。"
+            "下列修复建议仍需复测，个别漏答也可能源于评分词未覆盖同义改写。",
+            table,
+            *details,
+        ]
+    )
+
+
+def render_report(results: dict) -> str:
+    """与 results.json 使用同一次运行的分子、分母、原始输出和计时。"""
+    by_id = {a["id"]: a for a in results["architectures"]}
+    architectures = [by_id[k] for k in _NAMES]
+
+    def by_tier(case: dict) -> tuple[int, str]:
+        return list(_TIERS).index(case["tier"]), case["id"]
+
+    cases = {k: {c["id"]: c for c in sorted(by_id[k]["cases"], key=by_tier)} for k in _NAMES}
+    questions = cases["multi"]
+    count = len(questions)
+    expected = Counter(c["expected"] for c in questions.values())
+    turns = sum(bool(c["reflections"]) for c in questions.values())
+    matrix = _table(
+        ["题号", "题目", *_NAMES.values()],
+        [
+            [key, c["question"], *(_status(group[key]) for group in cases.values())]
+            for key, c in questions.items()
+        ],
+    )
+    multi = by_id["multi"]["summary"]
+    return f"""# DeepResearch Studio 离线评测报告
+
+在同一套 {count} 题中，多智能体通过 **{multi["passed"]}/{count}** 题，命中 **{multi["fact_hits"]}/{multi["fact_total"]}** 条标注事实。共有 {turns} 题进入补查。这里衡量的是固定语料上的检索、核验和任务编排，结果不能外推到开放网络或其他大模型。
+
+本轮生成于 `{results["generated_at"]}`，运行环境为 {results["environment"]}。完整回答、引用编号与计量保存在 [逐题结果](../backend/eval/results.json)。
+
+## 1. 三种架构的实测表现
+
+{_summary(architectures)}
+
+括号内给出分子和分母。横线表示没有可计量的机会，例如 Direct 不产生引用，也不触发工具故障。把横线写成 0% 或 100% 都会误导读者。
+
+{_comparison(cases)}
+
+## 2. 如何读懂这次实验
+
+- **Baseline-Direct** 只进行一次离线回答，依靠少量通用先验，不查索引，不运行核查器。
+- **Single-ReAct** 让一个研究者根据观察选择工具，最多选取三个片段，不拆解问题，也不经 Critic 复核。
+- **DeepResearch-MultiAgent** 运行完整的规划、并发研究、证据核查、按需补查和写作流程。两组可检索架构共用工具注册与故障处理机制。
+
+三组各执行同一份[题集](../backend/eval/dataset.json)一次，共 {count * len(architectures)} 次任务。每题轮换三组的执行顺序，各次任务使用独立的内存数据库。题集中有 {expected["answer"]} 道可回答问题、{expected["conflict"]} 道模拟来源冲突和 {expected["abstain"]} 道应当拒答的问题。故障注入题属于可回答问题。
+
+{_tiers(architectures)}
+
+### 七项指标的判分口径
+
+1. **任务完成率**按通过题数除以全部题数。需要运行完成、正文非空、行为符合预期、所有标注事实均命中，且已写出的角标都有效。允许无角标基线按答案内容过关。
+2. **关键事实召回率**按全体命中事实数除以全体标注事实数。评分器去除标题、来源列表等内容，忽略大小写与空白。每条事实的所有词组都要出现，组内可匹配任一备选表达。拒答题没有标注事实。
+3. **引用溯源准确率**按有效角标出现次数除以全部正文角标出现次数。编号应唯一对应工具实际返回的原始片段，元数据应与索引一致，引用处陈述应受原文支持。冲突归纳句单独检查同口径异值。该指标不衡量未加引用的陈述比例。
+4. **幻觉拦截与拒答率**只统计冲突和无答案题。冲突题须保留两方事实并指出分歧。拒答题须明确说明资料不足，且不能补写题目没有的数字。
+5. **工具故障自愈率**只统计注入且实际观测到故障的题目。需通过重试或降级拿到有效片段，并且最终通过该题。
+6. **平均延迟**按每题 `perf_counter_ns` 实测耗时换算成毫秒后取算术平均。计时包含模型决策、工具重试与轨迹写入，排除建索引、建空表和判分。线程调度、退避等待和机器负载会影响结果。
+7. **平均 Token**按每题累计的模型输入与输出估算量取平均。每个非 ASCII 字符计约 1 Token，每 4 个 ASCII 字符计约 1 Token。真实服务的分词、价格和推理延迟需另测。
+
+## 3. 工具故障专项
+
+{_faults(cases)}
+
+注入次数按任务统计，多条并发分支可以分别遇到故障。熔断后可能直接切换本地回退路径，因此重试次数与注入次数不必相同。
+
+## 4. 逐题结果
+
+题号 B、M、A 分别对应基础检索、多跳对比、对抗与故障。通过拒答或标出冲突，同样属于正确完成任务。
+
+{matrix}
+
+## 5. Bad Case 复盘
+
+{_bad_cases(cases)}
+
+## 6. 复现与适用范围
+
+在仓库根目录、已安装依赖的 Python 环境中运行以下命令，刷新 JSON 和本报告。
+
+```bash
+python -m backend.eval.run_benchmark
+```
+
+| 输入 | SHA-256 |
+| --- | --- |
+| 题集 | `{results["dataset_sha256"]}` |
+| 语料 | `{results["corpus_sha256"]}` |
+
+先核对输入摘要，再比较相同题号的 `missed`、`sources` 和 `report`。可沿[评分器](../backend/eval/metrics.py)的 `score_case` 逐项检查。
+
+题集由本地资料构建，适合回归测试。词组可能出现在错误语境中，逐字引用也无法保证来源本身正确。模拟冲突的指标和口径已有结构化标注。要判断泛化能力，下一步应冻结实现，补充独立盲测题，人工核验未引用的断言，并在固定模型、预算和多次重复实验下复测。
+"""

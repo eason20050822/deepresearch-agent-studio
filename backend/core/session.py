@@ -1,0 +1,95 @@
+"""一次运行的可变对象集合。
+
+每个任务独占模型配置、熔断器、上下文窗口及证据表。检索索引和 SQLite 连接
+可以共享。这样并发任务不会相互消耗预算，或把另一用户的观察混进当前提示词。
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
+
+from backend.llm import LLMClient
+from backend.models import Claim, Hit, Run, RunRequest, utc_now
+from backend.observability import TraceRecorder
+from backend.rag import HybridIndex
+from backend.storage import Repository
+
+if TYPE_CHECKING:
+    from backend.core.context import ContextWindow
+    from backend.tools.registry import ToolRegistry
+
+
+@dataclass
+class Session:
+    request: RunRequest
+    run: Run
+    repository: Repository
+    index: HybridIndex
+    trace: TraceRecorder
+    model: LLMClient
+    tools: ToolRegistry
+    window: ContextWindow
+    evidence: dict[str, Hit] = field(default_factory=dict)
+    claims: list[Claim] = field(default_factory=list)
+    preference: str = ""
+    failed_tasks: set[str] = field(default_factory=set)
+    calculations: list[dict] = field(default_factory=list)
+
+    def save(self) -> None:
+        """只持久化公开的 Run。连接配置和临时 API Key 不属于任务历史。"""
+        self.run.updated_at = utc_now()
+        self.repository.save_run(self.run.model_dump(mode="json"))
+
+    async def ask(
+        self, agent: str, payload: dict, offline: Callable[[], dict], system: str
+    ) -> dict:
+        """统一给模型决策记账。只记录结构化公开动作，不收集模型的内部推理。"""
+        with self.trace.span("结构化决策", agent, payload, kind="llm") as span:
+            reply = await self.model.complete(agent, payload, offline, system)
+            usage = self.run.usage
+            usage.prompt_tokens += reply.prompt_tokens
+            usage.completion_tokens += reply.completion_tokens
+            usage.cost_usd = round(usage.cost_usd + reply.cost_usd, 9)
+            span.finish(
+                output=reply.data,
+                prompt_tokens=reply.prompt_tokens,
+                completion_tokens=reply.completion_tokens,
+                cost_usd=reply.cost_usd,
+                estimated=reply.estimated,
+            )
+            self.trace.emit("usage", **usage.model_dump(), estimated=reply.estimated)
+        return reply.data
+
+    def observe(self, hits: list[Hit], *, task_id: str) -> None:
+        """原始证据另存到字典，摘要压缩不会破坏引用定位或后面的事实核验。"""
+        new = []
+        for hit in hits:
+            if hit.chunk_id not in self.evidence:
+                self.evidence[hit.chunk_id] = hit
+                new.append(hit)
+        before = self.window.tokens
+        count = self.window.compressions
+        self.window.add(new)
+        usage = self.run.usage
+        usage.context_tokens = self.window.tokens
+        usage.compressions = self.window.compressions
+        self.trace.emit(
+            "observation",
+            task_id=task_id,
+            chunk_ids=[hit.chunk_id for hit in hits],
+            new_count=len(new),
+            context_tokens=usage.context_tokens,
+        )
+        if usage.compressions > count:
+            self.trace.emit(
+                "compression",
+                before_tokens=before,
+                added=len(new),
+                after_tokens=usage.context_tokens,
+                budget=usage.context_budget,
+                count=usage.compressions,
+                retained_ids=self.window.retained_ids,
+                archived=len(self.evidence),
+            )

@@ -1,0 +1,257 @@
+[
+  {
+    "id": "chip-01",
+    "topic": "chips",
+    "title": "NVIDIA Blackwell 的机架级互联与设备数量",
+    "published_at": "2024-03-18",
+    "authority": 0.95,
+    "url": "https://nvidianews.nvidia.com/news/nvidia-blackwell-dgx-generative-ai-supercomputing",
+    "source": "NVIDIA Newsroom",
+    "keywords": [
+      "推理芯片",
+      "NVIDIA",
+      "Blackwell",
+      "DGX GB200",
+      "NVLink",
+      "Grace CPU",
+      "GPU 互联",
+      "FP4",
+      "机架算力"
+    ],
+    "paragraphs": [
+      "NVIDIA 公布的单套 DGX GB200 系统包含 72 颗 Blackwell GPU 和 36 颗 Grace CPU，通过第五代 NVLink 互联。系统内有 36 颗 GB200 超级芯片，每颗包含两个 GPU 和一个 CPU。",
+      "NVIDIA 给出了由八套 DGX GB200 组成的 SuperPOD 配置，合计 576 颗 Blackwell GPU。模型分片跨越多颗芯片后，通信也占用时间，推算服务容量时需要把互联开销纳入实测。",
+      "Blackwell 版 DGX SuperPOD 发布资料给出的 FP4 算力为 11.5 EFLOPS，对应整套超级计算系统。要换算成在线推理吞吐量，还要知道模型精度、批量、序列长度和允许的响应延迟。"
+    ]
+  },
+  {
+    "id": "chip-02",
+    "topic": "chips",
+    "title": "AMD Instinct MI325X 的 HBM3E 容量和峰值带宽",
+    "published_at": "2024-10-10",
+    "authority": 0.97,
+    "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi325x.html",
+    "source": "AMD Instinct 产品规格",
+    "keywords": [
+      "AMD",
+      "MI325X",
+      "推理芯片",
+      "GPU",
+      "HBM",
+      "HBM3E",
+      "显存容量",
+      "内存带宽",
+      "结构化稀疏",
+      "FP8"
+    ],
+    "paragraphs": [
+      "AMD Instinct MI325X 单卡配有 256 GB HBM3E 显存，峰值内存带宽为 6 TB/s。容量限制能同时驻留的数据量，带宽限制单位时间可搬运的字节数，两项指标要分别比较。",
+      "MI325X 的 FP8 峰值算力为 2.61 PFLOPS，启用结构化稀疏时为 5.22 PFLOPS。比较推理芯片算力前应确认模型权重是否满足稀疏模式、部署引擎能否调用相应算子。",
+      "MI325X 的 256 GB 显存和 256 MB 末级缓存分属两个存储层次。估算模型能否装入单卡时，先计算权重占用，再为并发请求的键值缓存、临时激活和运行时工作区留出显存。"
+    ]
+  },
+  {
+    "id": "chip-03",
+    "topic": "chips",
+    "title": "Google Ironwood TPU 的推理内存与芯片间通信",
+    "published_at": "2025-04-09",
+    "authority": 0.96,
+    "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/",
+    "source": "Google · Ironwood 发布说明",
+    "keywords": [
+      "Google",
+      "Ironwood",
+      "第七代 TPU",
+      "推理芯片",
+      "HBM",
+      "高带宽内存",
+      "显存容量",
+      "内存带宽",
+      "ICI"
+    ],
+    "paragraphs": [
+      "Google 第七代 TPU Ironwood 单芯片配备 192 GB 高带宽内存 HBM，内存带宽达到 7.37 TB/s。推理时，容量影响能放入的模型与上下文规模，带宽影响读写这些数据所需的时间。",
+      "Ironwood 的芯片间互联 ICI 提供 1.2 TB/s 双向带宽，负责在多颗 TPU 之间传递数据。分析分布式推理瓶颈时，要分别测量本地 HBM 访问耗时和跨芯片通信耗时。",
+      "Google 在 Ironwood 发布时列出 256 颗和 9216 颗芯片两种配置。大规模部署可以容纳更多模型分片，但一次推理要等待分片同步，无法直接用芯片数的倍数预测单个请求能快多少。"
+    ]
+  },
+  {
+    "id": "chip-04",
+    "topic": "chips",
+    "title": "TPU 8t 与 8i 如何兼顾训练吞吐量和推理延迟",
+    "published_at": "2026-04-22",
+    "authority": 0.95,
+    "url": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+    "source": "Google Cloud · TPU 8 架构解析",
+    "keywords": [
+      "TPU 8t",
+      "TPU 8i",
+      "训练",
+      "推理",
+      "预训练",
+      "后训练",
+      "SRAM",
+      "Boardfly",
+      "通信延迟",
+      "推理芯片"
+    ],
+    "paragraphs": [
+      "Google 将第八代 TPU 分为面向大规模预训练的 TPU 8t 和面向后训练、高并发推理的 TPU 8i。训练集群强调持续吞吐量，实时生成还要让每次解码中的跨芯片同步及时完成。",
+      "TPU 8t 的单个超级集群用三维环面网络连接 9600 颗芯片。其直接存储访问路径减少主机处理器中转，有助于持续向训练任务提供输入，尤其适用于数据加载占比较高的多模态训练。",
+      "TPU 8i 通过更大片上 SRAM 容纳更多 KV Cache，并采用 Boardfly 网络缩短芯片之间的通信路径。实时推理要逐个生成词元，反复发生的缓存读取和同步等待会累积为用户可见的延迟。"
+    ]
+  },
+  {
+    "id": "chip-05",
+    "topic": "chips",
+    "title": "DistServe 如何分离预填充与解码",
+    "published_at": "2024-01-18",
+    "authority": 0.96,
+    "url": "https://arxiv.org/abs/2401.09670",
+    "source": "DistServe · OSDI 2024",
+    "keywords": [
+      "DistServe",
+      "推理服务",
+      "预填充",
+      "Prefill",
+      "解码",
+      "Decode",
+      "TTFT",
+      "TPOT",
+      "有效吞吐量",
+      "KV Cache"
+    ],
+    "paragraphs": [
+      "DistServe 把预填充和解码分配到不同 GPU，分别针对首个词元延迟 TTFT 和后续每个输出词元耗时 TPOT 选择并行策略。这样可以减少长提示词进入批次时对其他请求持续生成的干扰。",
+      "预填充可并行处理提示词，逐步解码则需要反复读取模型参数和历史键值缓存。DistServe 的分析指出，在显存容量与延迟约束限制批量时，解码性能容易受内存带宽制约。",
+      "DistServe 在两阶段之间传输 KV Cache，由解码实例按需拉取缓存。部署时要结合互联带宽安排实例位置，再比较同时满足首词元和逐词元延迟要求的有效吞吐量，避免只统计发出的请求数。"
+    ]
+  },
+  {
+    "id": "chip-06",
+    "topic": "chips",
+    "title": "KIVI 如何量化长上下文的 KV Cache",
+    "published_at": "2024-02-05",
+    "authority": 0.94,
+    "url": "https://arxiv.org/abs/2402.02750",
+    "source": "KIVI · Liu 等",
+    "keywords": [
+      "KIVI",
+      "KV Cache",
+      "键值缓存",
+      "显存",
+      "长上下文",
+      "2 比特",
+      "量化",
+      "按通道",
+      "按词元",
+      "吞吐量"
+    ],
+    "paragraphs": [
+      "KIVI 对 KV Cache 采用无需微调的 2 比特非对称量化，键按通道量化，值按词元量化。作者观察到键和值的数值分布不同，因此为两类缓存分别选择分组方向，减少低精度表示的误差。",
+      "KV Cache 保存历史词元的键和值，解码时可以复用已有计算。KIVI 的研究指出，上下文变长、并发批量加大时，缓存既占用更多显存，也会让计算单元花更多时间等待数据。",
+      "KIVI 在论文所测推理负载上报告了基线 2.35 至 3.47 倍的吞吐量，部分收益来自节省显存后能扩大批量。迁移到短对话或低并发场景时，需要重新测量量化开销和生成质量。"
+    ]
+  },
+  {
+    "id": "chip-07",
+    "topic": "chips",
+    "title": "DeepSeek-V2 如何用 MLA 压缩键值缓存",
+    "published_at": "2024-05-07",
+    "authority": 0.94,
+    "url": "https://arxiv.org/abs/2405.04434",
+    "source": "DeepSeek-AI · DeepSeek-V2 技术报告",
+    "keywords": [
+      "DeepSeek-V2",
+      "MLA",
+      "多头潜在注意力",
+      "KV Cache",
+      "键值缓存",
+      "混合专家",
+      "MoE",
+      "推理显存",
+      "稀疏激活"
+    ],
+    "paragraphs": [
+      "DeepSeek-V2 的多头潜在注意力 MLA 把键和值的信息压缩为潜在向量，减少推理时的 KV Cache 占用。技术报告以 DeepSeek 67B 为基线，报告键值缓存减少 93.3%。",
+      "DeepSeek-V2 采用混合专家架构，模型总参数量为 2360 亿，每个词元激活 210 亿参数。稀疏激活减少单次计算涉及的参数量，部署时仍要规划所有可能被选中的专家权重存放在哪里。",
+      "DeepSeek-V2 的作者报告其最大生成吞吐量达到 DeepSeek 67B 的 5.76 倍。该数字比较两个完整模型，多个架构变化同时发生，单凭这组结果难以分离 MLA 对吞吐量的独立贡献。"
+    ]
+  },
+  {
+    "id": "chip-08",
+    "topic": "chips",
+    "title": "FlashAttention-3 的异步计算与低精度注意力",
+    "published_at": "2024-07-11",
+    "authority": 0.95,
+    "url": "https://arxiv.org/abs/2407.08608",
+    "source": "FlashAttention-3 · Shah 等",
+    "keywords": [
+      "FlashAttention-3",
+      "注意力",
+      "Hopper",
+      "H100",
+      "TMA",
+      "FP8",
+      "FP16",
+      "分块量化",
+      "异步计算"
+    ],
+    "paragraphs": [
+      "FlashAttention-3 利用 Hopper GPU 的异步计算和数据搬运能力，让不同线程束分别负责矩阵运算与加载数据。两类工作可以部分重叠，计算单元因等待数据而空闲的时间随之缩短。",
+      "FlashAttention-3 交错执行分块矩阵乘法与 softmax，并为 FP8 注意力引入分块量化。低精度格式可以提高运算吞吐量，评估时还要对照高精度结果检查数值误差。",
+      "FlashAttention-3 作者在 H100 上报告注意力算子加速 1.5 至 2.0 倍，FP16 性能最高达到 740 TFLOP/s。端到端推理还包括其他算子、通信和排队，实际加速受注意力原先耗时占比影响。"
+    ]
+  },
+  {
+    "id": "chip-09",
+    "topic": "chips",
+    "title": "MLPerf Inference 5.1 如何衡量吞吐量与延迟",
+    "published_at": "2025-09-09",
+    "authority": 0.99,
+    "url": "https://mlcommons.org/2025/09/small-llm-inference-5-1/",
+    "source": "MLCommons · MLPerf Inference 5.1",
+    "keywords": [
+      "MLPerf",
+      "Llama 3.1 8B",
+      "推理基准",
+      "吞吐量",
+      "首词元延迟",
+      "TTFT",
+      "TPOT",
+      "Server",
+      "Interactive",
+      "Offline"
+    ],
+    "paragraphs": [
+      "MLPerf Inference 5.1 的 Llama 3.1 8B 测试用每秒词元数衡量吞吐量。TTFT 表示等到首个输出词元的时间，TPOT 表示随后每个输出词元的平均耗时，两者分别反映开始响应和持续生成的速度。",
+      "MLPerf 的 Llama 3.1 8B 服务端场景要求 TTFT 不超过 2 秒、TPOT 不超过 100 毫秒。交互场景把阈值收紧到 0.5 秒和 30 毫秒，因此比较系统成绩时应先核对测试场景。",
+      "MLPerf 的 Llama 3.1 8B 摘要任务采用 CNN/DailyMail 数据，平均输入 778 个词元、输出 73 个词元。离线吞吐量反映批量处理能力，长输出对话中的响应速度仍需另行测量。"
+    ]
+  },
+  {
+    "id": "chip-10",
+    "topic": "chips",
+    "title": "Gemini 文本推理能耗的测量范围",
+    "published_at": "2025-08-21",
+    "authority": 0.92,
+    "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+    "source": "Google Cloud · 推理能耗测量",
+    "keywords": [
+      "Gemini",
+      "推理能耗",
+      "数据中心",
+      "电力消耗",
+      "能效",
+      "冷却",
+      "PUE",
+      "瓦时",
+      "系统功耗"
+    ],
+    "paragraphs": [
+      "Google 估算 2025 年 5 月 Gemini Apps 文本请求的单次推理能耗中位数为 0.24 Wh。若只计算执行任务的 TPU 和 GPU，同一研究给出的估值为 0.10 Wh，计量范围会显著影响结果。",
+      "Google 的推理能耗核算覆盖主机 CPU、内存、空闲备用机器以及供电和冷却开销。为了应对流量高峰而保留的设备即使暂时没有生成词元，也会持续耗电，需要计入服务成本。",
+      "Google 报告的 0.24 Wh 是特定月份、特定产品中文本请求的中位数。一个多智能体任务可能多次检索和调用模型，估算整项任务用电量应记录调用次数、输入输出长度与真实负载分布。"
+    ]
+  }
+]

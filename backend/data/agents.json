@@ -1,0 +1,247 @@
+[
+  {
+    "id": "agent-01",
+    "topic": "agents",
+    "title": "如何选择智能体架构与工作流",
+    "published_at": "2024-12-19",
+    "authority": 0.94,
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "source": "Anthropic · Building effective agents",
+    "keywords": [
+      "Agent",
+      "工作流",
+      "智能体架构",
+      "路由",
+      "并行化",
+      "投票",
+      "编排器",
+      "评估器",
+      "反馈循环"
+    ],
+    "paragraphs": [
+      "Anthropic 将工作流定义为由代码预设执行路径的系统，智能体则由模型动态选择步骤和工具。固定的审核流程便于逐步验收，开放式调查需要根据检索结果改换方向，选型时应先判断下一步能否提前确定。",
+      "路由先对输入分类，再交给专门的提示词或工具处理，并行化则可以拆分独立子任务，也可以让多个实例对同一问题投票。前者依赖分类准确性，后者需要说明如何汇总分歧和控制重复调用的成本。",
+      "编排器根据输入动态拆解子任务，执行者完成各自的工作，编排器再汇总结果。对结果有明确评判标准时，还可以让评估器给出具体反馈，并设置迭代上限，避免生成与修订无限循环。"
+    ]
+  },
+  {
+    "id": "agent-02",
+    "topic": "agents",
+    "title": "ReAct 与 Plan-and-Execute 的决策时机",
+    "published_at": "2024-02-13",
+    "authority": 0.91,
+    "url": "https://www.langchain.com/blog/planning-agents",
+    "source": "LangChain · Plan-and-Execute Agents",
+    "keywords": [
+      "ReAct",
+      "Plan-and-Execute",
+      "规划与执行",
+      "工具调用",
+      "观察",
+      "重规划",
+      "LLMCompiler",
+      "DAG",
+      "依赖调度"
+    ],
+    "paragraphs": [
+      "ReAct 在推理、行动和观察之间循环，每次根据工具返回的结果选择下一步行动。检索发现新线索时可以及时改变方向，但若多步查询都要等待大模型决策，串行调用会拉长总耗时。",
+      "Plan-and-Execute 先由规划器生成多步计划，再由执行器调用工具完成子任务，最后根据进展决定是否重新规划。执行器可以使用较小的模型，成本收益取决于任务能否清楚分解以及需要返工多少次。",
+      "LLMCompiler 的规划器输出有向无环图（DAG），每个节点列出工具、参数和依赖，调度器在依赖满足后启动任务。独立查询可以并发，必须使用上一轮结果的计算仍要等待，汇总节点据此决定结束还是重排计划。"
+    ]
+  },
+  {
+    "id": "agent-03",
+    "topic": "agents",
+    "title": "多智能体深度研究的并行分工与引用定位",
+    "published_at": "2025-06-13",
+    "authority": 0.95,
+    "url": "https://www.anthropic.com/research/multi-agent-research-system",
+    "source": "Anthropic · How we built our multi-agent research system",
+    "keywords": [
+      "多智能体",
+      "深度研究",
+      "并行检索",
+      "主智能体",
+      "子智能体",
+      "CitationAgent",
+      "引用溯源",
+      "Token 成本",
+      "Claude Research"
+    ],
+    "paragraphs": [
+      "Anthropic 的多智能体研究系统由主智能体制定检索策略，多个子智能体并行探索不同方向，再把筛选后的发现交给主智能体综合。适合拆成独立线索的广度搜索，需要频繁共享中间结果的任务则会增加协调开销。",
+      "研究循环结束后，CitationAgent 对照来源文档与研究报告，为论断定位具体引用位置。原文位置方便读者复核，但定位到相关段落后仍要检查实体、时间和统计口径能否支持该句结论。",
+      "Anthropic 在自有数据中观察到，多智能体系统的 Token 用量约为普通聊天的 15 倍，智能体通常约为普通聊天的 4 倍。两项估计都以聊天为基准，不能把 15 倍解释成多智能体相对单智能体的开销。"
+    ]
+  },
+  {
+    "id": "agent-04",
+    "topic": "agents",
+    "title": "MCP 工具发现、调用与错误处理",
+    "published_at": "2025-06-18",
+    "authority": 0.99,
+    "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+    "source": "Model Context Protocol · Tools 2025-06-18",
+    "keywords": [
+      "MCP",
+      "模型上下文协议",
+      "工具发现",
+      "tools/list",
+      "tools/call",
+      "JSON Schema",
+      "inputSchema",
+      "isError",
+      "参数校验"
+    ],
+    "paragraphs": [
+      "MCP 客户端通过 tools/list 发现工具，工具描述中的 inputSchema 用 JSON Schema 声明输入参数。服务端可以分页返回清单，客户端只读到第一页时，不能据此断定某个工具未注册。",
+      "MCP 客户端通过 tools/call 提交工具名称与参数，服务端必须校验输入并执行访问控制。协议建议客户端在敏感操作前展示参数并征求确认，同时设置调用超时，避免一次外部请求无限占用资源。",
+      "MCP 用 JSON-RPC 错误表示未知工具等协议问题，工具执行时发生的外部接口故障可以在结果中用 isError 标记。调用方需要区分两类失败，拼错工具名时原样重试无助于恢复。"
+    ]
+  },
+  {
+    "id": "agent-05",
+    "topic": "agents",
+    "title": "长任务的上下文压缩与结构化记忆",
+    "published_at": "2025-09-29",
+    "authority": 0.94,
+    "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+    "source": "Anthropic · Effective context engineering for AI agents",
+    "keywords": [
+      "上下文工程",
+      "上下文压缩",
+      "滚动摘要",
+      "结构化笔记",
+      "长期记忆",
+      "上下文窗口",
+      "Token 预算",
+      "子智能体"
+    ],
+    "paragraphs": [
+      "上下文压缩在对话接近窗口上限时提炼摘要，再用摘要开启新的上下文。Anthropic 建议先在复杂轨迹上检验关键信息的召回，再清除冗余工具输出，避免过早删掉稍后才显示价值的约束。",
+      "结构化笔记把任务进度和关键决定写到上下文窗口之外，智能体在后续步骤按需读回。跨轮研究可以把证据编号和待核问题一起保存，读回后仍能沿着编号找到原文，减少反复装载长文的消耗。",
+      "独立的子智能体可以在各自的上下文窗口中深入检索，只把精简结果返回主智能体。这种分工减轻了主窗口处理原始资料的压力，但若多个子任务共享前提，委派时还需明确传递这些约束。"
+    ]
+  },
+  {
+    "id": "agent-06",
+    "topic": "agents",
+    "title": "人在回路的审批、检查点与恢复",
+    "published_at": "2024-12-14",
+    "authority": 0.92,
+    "url": "https://www.langchain.com/blog/making-it-easier-to-build-human-in-the-loop-agents-with-interrupt",
+    "source": "LangChain · LangGraph interrupt",
+    "keywords": [
+      "HITL",
+      "人在回路",
+      "人工审批",
+      "检查点",
+      "暂停恢复",
+      "LangGraph",
+      "interrupt",
+      "幂等"
+    ],
+    "paragraphs": [
+      "LangGraph 的人在回路（HITL）机制通过持久化检查点保存图状态，允许用户在暂停期间修改状态并继续执行。把审批安排在计划形成之后、工具调用之前，用户就有机会纠正范围或删除不必要的步骤。",
+      "LangGraph 的 interrupt 会暂停图执行，标记当前线程已中断，并把需要展示给人的信息写入持久层。恢复时调用方要把用户答复交回同一线程，因此审批页面需要准确区分同时等待处理的多个任务。",
+      "LangGraph 恢复执行时会重新运行当前节点内 interrupt 之前的代码，先前已完成的节点不会因此全部重跑。对外写入若发生在中断之前，应将它移出重放区间或设计幂等检查，以免重复产生副作用。"
+    ]
+  },
+  {
+    "id": "agent-07",
+    "topic": "agents",
+    "title": "自我反思实验中的外部反馈与纠错边界",
+    "published_at": "2024-10-16",
+    "authority": 0.9,
+    "url": "https://arxiv.org/abs/2405.06682v3",
+    "source": "Renze 与 Guven · Self-Reflection in LLM Agents v3",
+    "keywords": [
+      "反思",
+      "自我纠错",
+      "外部反馈",
+      "重试",
+      "选择题",
+      "正确答案",
+      "对照实验",
+      "Self-Reflection"
+    ],
+    "paragraphs": [
+      "Renze 与 Guven 在 9 个大模型上研究自我反思，先让基线智能体作答 1000 道选择题，再用 8 种反思方式处理错题。实验测量的是已识别错误之后的修正效果，部署时还需单独评估发现错误的能力。",
+      "该自我反思实验在生成反馈时提供了原问题、错误解答和正确答案，智能体随后依据反馈重新作答。开放式研究通常缺少现成标准答案，实际核查可要求评审者指出缺失证据，再让检索者带着具体问题补查。",
+      "研究者只让反思智能体重答基线答错的题，保留基线已答对的分数，再合并计算总分。这样的设计降低了实验成本，却无法测出让模型无差别重写所有答案时有多少正确结论会被改错。"
+    ]
+  },
+  {
+    "id": "agent-08",
+    "topic": "agents",
+    "title": "MAST 如何定位多智能体协作失误",
+    "published_at": "2025-10-26",
+    "authority": 0.93,
+    "url": "https://arxiv.org/abs/2503.13657v3",
+    "source": "Cemri 等 · Why Do Multi-Agent LLM Systems Fail? v3",
+    "keywords": [
+      "MAST",
+      "多智能体失效",
+      "故障归因",
+      "系统设计",
+      "智能体间失配",
+      "任务验证",
+      "执行轨迹",
+      "提前终止"
+    ],
+    "paragraphs": [
+      "MAST 将多智能体系统的 14 种失效模式归为 3 类，分别是系统设计问题、智能体间失配和任务验证问题。复盘时可以先判断错误出现在哪个环节，再沿执行轨迹检查角色指令、信息交接和验收条件。",
+      "MAST 研究第三版用 150 条轨迹构建分类体系，并报告覆盖 7 个框架、超过 1600 条标注轨迹的 MAST-Data 数据集。前者用于形成分类，后者用于扩大分析范围，引用结果时要区分两个样本口径。",
+      "MAST 把提前终止、缺少或未完成验证、验证错误分别列为任务验证类失效模式。只记录最终答案很难区分这些情况，保留核查输入、反馈与终止原因，才能复盘系统为何放过某个错误。"
+    ]
+  },
+  {
+    "id": "agent-09",
+    "topic": "agents",
+    "title": "研究智能体评测如何区分依据、覆盖与稳定性",
+    "published_at": "2026-01-09",
+    "authority": 0.95,
+    "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "source": "Anthropic · Demystifying evals for AI agents",
+    "keywords": [
+      "智能体评测",
+      "事实依据",
+      "证据支撑",
+      "关键事实覆盖",
+      "引用准确率",
+      "来源质量",
+      "评测器",
+      "pass@k",
+      "pass^k"
+    ],
+    "paragraphs": [
+      "Anthropic 建议将研究智能体评测拆为证据支撑、关键事实覆盖和来源质量等维度。即使每个引用都能核对原文，一份只回答了部分问题的报告仍可能漏掉决定性事实，因此需要独立检查覆盖范围。",
+      "智能体评测可以组合代码规则、模型评分和人工评审，分别用于核对确定条件、评价开放式内容和校准评分标准。字符串匹配便于复现，却可能漏掉同义表达，模型评审能处理多种措辞，仍需用人工样本校准。",
+      "pass@k 衡量同一任务尝试 k 次至少成功一次的概率，pass^k 衡量这 k 次全部成功的概率。前者适合可以筛选多个候选的任务，后者关注重复交付的一致性，二者在单次尝试时相同。"
+    ]
+  },
+  {
+    "id": "agent-10",
+    "topic": "agents",
+    "title": "BrowseComp 的复杂检索题与短答案验证",
+    "published_at": "2025-04-16",
+    "authority": 0.93,
+    "url": "https://arxiv.org/abs/2504.12516",
+    "source": "Wei 等 · BrowseComp",
+    "keywords": [
+      "BrowseComp",
+      "浏览智能体",
+      "检索评测",
+      "多跳检索",
+      "短答案",
+      "参考答案",
+      "反向出题",
+      "复杂约束"
+    ],
+    "paragraphs": [
+      "BrowseComp 收录 1266 道需要持续浏览互联网、交叉匹配多项线索的检索题，答案简短且便于和参考答案核对。题目用较低的判分成本考查复杂搜索能力，不能单凭该成绩评价长篇研究报告的写作质量。",
+      "BrowseComp 的反向出题方法从已知事实出发，选取人物、事件或作品的若干特征构成问题。单个条件对应大量候选，多项条件相交后才容易定位目标，评测时可以检查检索者是否遗漏了关键限制。",
+      "BrowseComp 作者指出，反向设计问题可以确认参考答案符合条件，却很难穷尽所有同样成立的答案。若系统给出另一候选，应逐项核查证据再判分，避免把存在多个有效解的题目误记为检索失败。"
+    ]
+  }
+]

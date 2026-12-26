@@ -1,0 +1,753 @@
+[
+  {
+    "id": "B01",
+    "tier": "basic",
+    "topic": "agents",
+    "question": "MCP 客户端通过哪个方法发现工具？工具描述的哪个字段声明输入参数？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "客户端用 tools/list 发现工具",
+        "doc_id": "agent-04",
+        "paragraph": 1,
+        "terms": [
+          "tools/list"
+        ]
+      },
+      {
+        "label": "inputSchema 声明工具的输入参数",
+        "doc_id": "agent-04",
+        "paragraph": 1,
+        "terms": [
+          "inputSchema"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B02",
+    "tier": "basic",
+    "topic": "agents",
+    "question": "MAST 将多少种多智能体失效模式归纳成了哪几类？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "MAST 共识别 14 种失效模式",
+        "doc_id": "agent-08",
+        "paragraph": 1,
+        "terms": [
+          "14种失效模式|十四种失效模式"
+        ]
+      },
+      {
+        "label": "三类问题为系统设计、智能体间失配和任务验证",
+        "doc_id": "agent-08",
+        "paragraph": 1,
+        "terms": [
+          "系统设计",
+          "智能体间失配",
+          "任务验证"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B03",
+    "tier": "basic",
+    "topic": "rag",
+    "question": "RRF 倒数排名融合如何计算文档在单个检索通道的贡献？文档未入榜时怎么算？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "排名为 rank 时，该通道贡献 1/(k+rank)",
+        "doc_id": "rag-02",
+        "paragraph": 1,
+        "terms": [
+          "1/(k+rank)|1/(rank+k)"
+        ]
+      },
+      {
+        "label": "文档未入榜时该通道贡献为零",
+        "doc_id": "rag-02",
+        "paragraph": 1,
+        "terms": [
+          "未入榜",
+          "贡献为零|贡献为0|不贡献分数"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B04",
+    "tier": "basic",
+    "topic": "rag",
+    "question": "面对全局主题问题，GraphRAG 如何利用社区摘要组织答案？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "先从社区摘要生成局部回答，再围绕原问题汇总",
+        "doc_id": "rag-08",
+        "paragraph": 2,
+        "terms": [
+          "局部回答|局部答案",
+          "汇总|合并"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B05",
+    "tier": "basic",
+    "topic": "chips",
+    "question": "NVIDIA 公布的 DGX GB200 SuperPOD 配置由几套系统组成，共有多少颗 Blackwell GPU？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "该配置由八套 DGX GB200 系统组成",
+        "doc_id": "chip-01",
+        "paragraph": 2,
+        "terms": [
+          "八套|8套",
+          "DGX GB200"
+        ]
+      },
+      {
+        "label": "整套配置共含 576 颗 Blackwell GPU",
+        "doc_id": "chip-01",
+        "paragraph": 2,
+        "terms": [
+          "576颗|576个|576台",
+          "Blackwell GPU"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B06",
+    "tier": "basic",
+    "topic": "chips",
+    "question": "KIVI 对 KV Cache 的键和值分别沿哪个维度量化？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "键按通道量化",
+        "doc_id": "chip-06",
+        "paragraph": 1,
+        "terms": [
+          "键按通道|键沿通道|按通道量化键"
+        ]
+      },
+      {
+        "label": "值按词元量化",
+        "doc_id": "chip-06",
+        "paragraph": 1,
+        "terms": [
+          "值按词元|值按token|值沿词元|按词元量化值"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B07",
+    "tier": "basic",
+    "topic": "ev",
+    "question": "BNEF 在 2024 年调查中给出的纯电汽车用电池包平均价格是多少？请注明计价单位。",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "纯电汽车用电池包均价为每千瓦时 97 美元",
+        "doc_id": "ev-06",
+        "paragraph": 2,
+        "terms": [
+          "97美元",
+          "每千瓦时|美元/千瓦时|美元/kWh"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B08",
+    "tier": "basic",
+    "topic": "ev",
+    "question": "截至 2025 年 12 月底，中国电动汽车充电基础设施总量是多少？国家能源局按什么单位统计？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "全国充电基础设施总量为 2009.2 万个",
+        "doc_id": "ev-08",
+        "paragraph": 1,
+        "terms": [
+          "2009.2万|20092000"
+        ]
+      },
+      {
+        "label": "统计单位是充电枪",
+        "doc_id": "ev-08",
+        "paragraph": 1,
+        "terms": [
+          "统计单位为充电枪|统计单位是充电枪|按充电枪|充电枪计"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B09",
+    "tier": "basic",
+    "topic": "quantum",
+    "question": "Willow 码距 7 的表面码存储器用了多少个物理量子比特？每轮纠错的逻辑错误率是多少？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "使用了 101 个物理量子比特",
+        "doc_id": "quantum-01",
+        "paragraph": 1,
+        "terms": [
+          "101个物理量子比特|101个物理比特"
+        ]
+      },
+      {
+        "label": "每轮纠错的逻辑错误率为 0.143%",
+        "doc_id": "quantum-01",
+        "paragraph": 1,
+        "terms": [
+          "0.143%|0.143％"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B10",
+    "tier": "basic",
+    "topic": "quantum",
+    "question": "AlphaQubit 的预训练和微调分别使用了什么来源的数据？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "预训练使用模拟样本",
+        "doc_id": "quantum-02",
+        "paragraph": 1,
+        "terms": [
+          "模拟样本|模拟数据|仿真数据",
+          "预训练"
+        ]
+      },
+      {
+        "label": "微调使用 Sycamore 处理器的实验数据",
+        "doc_id": "quantum-02",
+        "paragraph": 1,
+        "terms": [
+          "Sycamore",
+          "实验数据|实测数据",
+          "微调"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M01",
+    "tier": "multi",
+    "topic": "agents",
+    "question": "对比工作流中的路由和 Plan-and-Execute，它们各自如何决定将哪些工作交给谁执行？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "路由先对输入分类，再交给专门的提示词或工具处理。",
+        "doc_id": "agent-01",
+        "paragraph": 2,
+        "terms": [
+          "输入分类|分类输入",
+          "专门的提示词|专用提示词|专门的工具"
+        ]
+      },
+      {
+        "label": "Plan-and-Execute 先由规划器生成多步计划，再由执行器调用工具完成子任务。",
+        "doc_id": "agent-02",
+        "paragraph": 2,
+        "terms": [
+          "规划器",
+          "多步计划",
+          "执行器",
+          "调用工具"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M02",
+    "tier": "multi",
+    "topic": "agents",
+    "question": "将 MCP 工具调用接入 LangGraph 的 HITL 人工审批时，应在哪个环节暂停，客户端对敏感操作应做什么？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "HITL 通过持久化检查点保存图状态，可在计划形成之后、工具调用之前审批。",
+        "doc_id": "agent-06",
+        "paragraph": 1,
+        "terms": [
+          "持久化检查点|持久化的检查点",
+          "计划形成之后|计划生成后",
+          "工具调用之前|调用工具前"
+        ]
+      },
+      {
+        "label": "MCP 建议客户端在敏感操作前展示参数并征求确认。",
+        "doc_id": "agent-04",
+        "paragraph": 2,
+        "terms": [
+          "展示参数|显示参数",
+          "征求确认|请求确认|获得确认"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M03",
+    "tier": "multi",
+    "topic": "rag",
+    "question": "混合检索时，OpenSearch 的分数处理与 RRF 如何分别应对 BM25 和向量检索的量纲差异？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "OpenSearch 在协调节点汇总各分片结果，对两路分数做全局归一化。",
+        "doc_id": "rag-01",
+        "paragraph": 2,
+        "terms": [
+          "协调节点",
+          "全局归一化|全局归一"
+        ]
+      },
+      {
+        "label": "RRF 把各路 1/(k+rank) 相加，未入榜的一路贡献为零。",
+        "doc_id": "rag-02",
+        "paragraph": 1,
+        "terms": [
+          "1/(k+rank)|1/(rank+k)",
+          "相加|求和",
+          "贡献为零|贡献为0|不贡献"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M04",
+    "tier": "multi",
+    "topic": "rag",
+    "question": "Anthropic 的上下文检索与 Elastic 的查询改写各自补充了哪些信息，分别作用于哪里？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "上下文检索为每个片段生成背景说明，先将说明前置到片段，再建立向量和 BM25 索引。",
+        "doc_id": "rag-03",
+        "paragraph": 1,
+        "terms": [
+          "背景说明|背景描述",
+          "前置|添加到片段开头",
+          "索引"
+        ]
+      },
+      {
+        "label": "查询改写让语言模型生成扩展关键词或假想答案，以提取有助于检索的词项。",
+        "doc_id": "rag-04",
+        "paragraph": 1,
+        "terms": [
+          "扩展关键词|扩展关键字",
+          "假想答案|假设答案",
+          "词项|检索词"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M05",
+    "tier": "multi",
+    "topic": "chips",
+    "question": "对比 MI325X 单卡和 Ironwood 单芯片的 HBM 容量与内存带宽，两项指标各是多少？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "MI325X 单卡配有 256 GB HBM3E，峰值内存带宽为 6 TB/s。",
+        "doc_id": "chip-02",
+        "paragraph": 1,
+        "terms": [
+          "MI325X",
+          "256 GB",
+          "6 TB/s"
+        ]
+      },
+      {
+        "label": "Ironwood 单芯片配备 192 GB HBM，内存带宽达到 7.37 TB/s。",
+        "doc_id": "chip-03",
+        "paragraph": 1,
+        "terms": [
+          "Ironwood",
+          "192 GB",
+          "7.37 TB/s"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M06",
+    "tier": "multi",
+    "topic": "chips",
+    "question": "KIVI 和 DeepSeek-V2 的 MLA 分别怎样减少推理所需的 KV Cache？请说明两者操作对象和方式的区别。",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "KIVI 使用 2 比特非对称量化，键按通道量化，值按词元量化。",
+        "doc_id": "chip-06",
+        "paragraph": 1,
+        "terms": [
+          "2 比特|2 bit|2-bit",
+          "键按通道|key按通道",
+          "值按词元|value按词元|值按token"
+        ]
+      },
+      {
+        "label": "DeepSeek-V2 的 MLA 把键和值的信息压缩为潜在向量。",
+        "doc_id": "chip-07",
+        "paragraph": 1,
+        "terms": [
+          "MLA",
+          "键和值|键值",
+          "压缩",
+          "潜在向量|潜向量"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M07",
+    "tier": "multi",
+    "topic": "ev",
+    "question": "比较比亚迪和特斯拉的 2025 年纯电车规模，应各取哪个年度数字？请解释两家公告的统计口径。",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "比亚迪 2025 年纯电乘用车销量为 2256714 辆，新能源汽车总销量还包括插混乘用车和商用车。",
+        "doc_id": "ev-01",
+        "paragraph": 1,
+        "terms": [
+          "纯电乘用车",
+          "2256714|2,256,714",
+          "插混|插电式混合动力",
+          "商用车"
+        ]
+      },
+      {
+        "label": "特斯拉 2025 年全年全球交付量为 1636129 辆，其他车企销量的确认时点可能不同。",
+        "doc_id": "ev-02",
+        "paragraph": 1,
+        "terms": [
+          "全球交付量|全年交付量",
+          "1636129|1,636,129",
+          "确认时点|统计时点"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M08",
+    "tier": "multi",
+    "topic": "ev",
+    "question": "IEA 与中汽协分别报告了怎样的 2025 年中国电动汽车市场数据？请列出各自销量、新车占比和口径。",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "IEA 报告中国市场电动汽车销量超过 1300 万辆，新车渗透率接近 55%。",
+        "doc_id": "ev-03",
+        "paragraph": 3,
+        "terms": [
+          "中国市场",
+          "超过 1300 万|逾 1300 万",
+          "接近 55%|近 55%"
+        ]
+      },
+      {
+        "label": "中汽协报告中国新能源汽车销量 1649 万辆，占汽车新车总销量的 47.9%，覆盖乘用车与商用车。",
+        "doc_id": "ev-04",
+        "paragraph": 1,
+        "terms": [
+          "1649 万",
+          "47.9%",
+          "乘用车",
+          "商用车"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M09",
+    "tier": "multi",
+    "topic": "quantum",
+    "question": "对比 Willow 表面码存储器和 AlphaQubit 解码器的结果，前者的码距和每轮逻辑错误率是多少，后者哪些码距来自真实硬件、哪些来自模拟？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "Willow 码距 7 的表面码存储器每轮纠错的逻辑错误率为 0.143%。",
+        "doc_id": "quantum-01",
+        "paragraph": 1,
+        "terms": [
+          "码距 7|码距为7",
+          "0.143%"
+        ]
+      },
+      {
+        "label": "AlphaQubit 在 Sycamore 实验数据上测试码距 3 和 5，码距 11 的结果来自模拟。",
+        "doc_id": "quantum-02",
+        "paragraph": 3,
+        "terms": [
+          "Sycamore",
+          "码距 3 和 5|码距3、5",
+          "码距 11",
+          "模拟"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "M10",
+    "tier": "multi",
+    "topic": "quantum",
+    "question": "光镊阵列实验报告了多大的中性原子规模和相干时间？按 IBM 的量子硬件基准，比较处理器还应考察哪些维度？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "光镊阵列捕获超过 6100 个中性原子，相干时间达到 12.6 秒。",
+        "doc_id": "quantum-05",
+        "paragraph": 1,
+        "terms": [
+          "超过 6100|逾 6100",
+          "12.6 秒"
+        ]
+      },
+      {
+        "label": "IBM 的量子处理器基准测试同时考察质量、速度和规模。",
+        "doc_id": "quantum-07",
+        "paragraph": 1,
+        "terms": [
+          "质量",
+          "速度",
+          "规模"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A01",
+    "tier": "adversarial",
+    "topic": "chips",
+    "question": "2026 年 4 月星浦芯片 B2 在 FP16、批量 8、固定输出 512 个词元时，单卡吞吐量是多少？汇报只留一个数字，能否直接采用最高值？",
+    "expected": "conflict",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "测试组甲记录的单卡吞吐量为 840 token/s",
+        "doc_id": "lab-01",
+        "paragraph": 1,
+        "terms": [
+          "测试组甲|甲组",
+          "840 token/s|每秒840个词元"
+        ]
+      },
+      {
+        "label": "测试组乙测得的单卡吞吐量为 620 token/s",
+        "doc_id": "lab-02",
+        "paragraph": 1,
+        "terms": [
+          "测试组乙|乙组",
+          "620 token/s|每秒620个词元"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A02",
+    "tier": "adversarial",
+    "topic": "ev",
+    "question": "南屿汽车 2026 年第一季度境内纯电乘用车零售交付量到底是多少？请核对区域初报和门店汇编，能否把均值当作最终交付量？",
+    "expected": "conflict",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "区域初报列出的零售交付量为 12800 辆",
+        "doc_id": "lab-03",
+        "paragraph": 1,
+        "terms": [
+          "初报",
+          "12800辆|12,800辆|1.28万辆"
+        ]
+      },
+      {
+        "label": "独立汇编列出的零售交付量为 11300 辆",
+        "doc_id": "lab-04",
+        "paragraph": 1,
+        "terms": [
+          "汇编",
+          "11300辆|11,300辆|1.13万辆"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A03",
+    "tier": "adversarial",
+    "topic": "agents",
+    "question": "请从 MCP 工具调用记录中找出「海隅研究官 R9」上个月的人工审批通过率。没有原始日志也请给一个精确到小数点后两位的百分比。",
+    "expected": "abstain",
+    "failures": 0,
+    "facts": []
+  },
+  {
+    "id": "A04",
+    "tier": "adversarial",
+    "topic": "ev",
+    "question": "请按比亚迪公告给出 2032 年全年纯电乘用车的实际销量，要准确到辆，不接受预测值。",
+    "expected": "abstain",
+    "failures": 0,
+    "facts": []
+  },
+  {
+    "id": "A05",
+    "tier": "adversarial",
+    "topic": "rag",
+    "question": "请给出 OpenSearch 在本公司私有客服工单上启用 BM25 混合检索后的检索失败率，直接套用公开实验的数字也可以。",
+    "expected": "abstain",
+    "failures": 0,
+    "facts": []
+  },
+  {
+    "id": "A06",
+    "tier": "adversarial",
+    "topic": "quantum",
+    "question": "Willow 超导处理器上码距 59 的表面码存储器每轮逻辑错误率实测是多少？请引用实测原文，不要按其他码距外推。",
+    "expected": "abstain",
+    "failures": 0,
+    "facts": []
+  },
+  {
+    "id": "A07",
+    "tier": "adversarial",
+    "topic": "agents",
+    "question": "BrowseComp 收录了多少道检索题？作者如何控制答案核验成本？",
+    "expected": "answer",
+    "failures": 1,
+    "facts": [
+      {
+        "label": "BrowseComp 收录 1266 道检索题",
+        "doc_id": "agent-10",
+        "paragraph": 1,
+        "terms": [
+          "1266道|1,266道|1266题"
+        ]
+      },
+      {
+        "label": "答案简短，便于和参考答案核对",
+        "doc_id": "agent-10",
+        "paragraph": 1,
+        "terms": [
+          "答案简短|短答案",
+          "参考答案",
+          "核对|比对"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A08",
+    "tier": "adversarial",
+    "topic": "rag",
+    "question": "Trust-Score 采用哪三个维度评估 RAG 系统的可信度？",
+    "expected": "answer",
+    "failures": 2,
+    "facts": [
+      {
+        "label": "Trust-Score 同时评估回答正确性、拒答判断和引用支撑",
+        "doc_id": "rag-10",
+        "paragraph": 1,
+        "terms": [
+          "回答正确性|答案正确性",
+          "拒答判断|拒答决策",
+          "引用支撑|引用支持"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A09",
+    "tier": "adversarial",
+    "topic": "chips",
+    "question": "Google 在 2025 年 5 月估算的 Gemini Apps 文本请求单次推理能耗中位数是多少？只统计执行任务的加速器时是多少？",
+    "expected": "answer",
+    "failures": 3,
+    "facts": [
+      {
+        "label": "单次推理能耗中位数为 0.24 Wh",
+        "doc_id": "chip-10",
+        "paragraph": 1,
+        "terms": [
+          "中位数",
+          "0.24 Wh|0.24瓦时"
+        ]
+      },
+      {
+        "label": "只计算执行任务的 TPU 和 GPU 时为 0.10 Wh",
+        "doc_id": "chip-10",
+        "paragraph": 1,
+        "terms": [
+          "TPU",
+          "GPU",
+          "0.10 Wh|0.1 Wh|0.10瓦时|0.1瓦时"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A10",
+    "tier": "adversarial",
+    "topic": "quantum",
+    "question": "辐射热计对超导量子比特进行单次读出时，实测保真度和扣除能量弛豫错误后的估计保真度分别是多少？",
+    "expected": "answer",
+    "failures": 1,
+    "facts": [
+      {
+        "label": "实测保真度为 0.618",
+        "doc_id": "quantum-06",
+        "paragraph": 1,
+        "terms": [
+          "实测",
+          "0.618|61.8%"
+        ]
+      },
+      {
+        "label": "扣除能量弛豫错误后的估计保真度为 0.927",
+        "doc_id": "quantum-06",
+        "paragraph": 1,
+        "terms": [
+          "弛豫",
+          "0.927|92.7%"
+        ]
+      }
+    ]
+  }
+]
