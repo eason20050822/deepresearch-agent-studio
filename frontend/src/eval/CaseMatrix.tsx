@@ -19,7 +19,7 @@ function Status({passed}: {passed: boolean}) {
   </span>
 }
 
-function Review({items, preferred}: {items: Group[]; preferred: string}) {
+function Review({items, preferred, showAnswer}: {items: Group[]; preferred: string; showAnswer: boolean}) {
   // 展开时先呈现最有用的差异，优先展示单智能体失败项。
   const [active, setActive] = useState(
     items.find(x => x.strategy === preferred)
@@ -66,7 +66,7 @@ function Review({items, preferred}: {items: Group[]; preferred: string}) {
         </a>
       </section>
     </div>
-    <details className="ev-answer" key={active.strategy}>
+    <details className="ev-answer" key={active.strategy} open={showAnswer || undefined}>
       <summary>查看{strategies[active.strategy].label}的实际回答</summary>
       <div className="ev-markdown">
         <Markdown remarkPlugins={[remarkGfm]} skipHtml components={{
@@ -81,7 +81,9 @@ function Review({items, preferred}: {items: Group[]; preferred: string}) {
   </div>
 }
 
-export default function CaseMatrix({architectures, initialCase}: {architectures: Architecture[]; initialCase: string}) {
+interface Props { architectures: Architecture[]; initialCase: string; initialArch: string }
+
+export default function CaseMatrix({architectures, initialCase, initialArch}: Props) {
   const [tier, setTier] = useState<Tier>('all')
   const [search, setSearch] = useState('')
   const [errorsOnly, setErrorsOnly] = useState(false)
@@ -132,6 +134,8 @@ export default function CaseMatrix({architectures, initialCase}: {architectures:
     {visible.map(items => {
       const { id, question } = items[0].result
       const isOpen = expanded === id
+      const directLink = id === initialCase && items.some(i => i.strategy === initialArch)
+      const preferred = errorsOnly ? failedIn : directLink ? initialArch : 'all'
       return <div className="ev-case" key={id}>
         <button className="ev-row" aria-expanded={isOpen} aria-controls={isOpen ? 'ev-detail-' + id : undefined}
           onClick={() => setExpanded(isOpen ? '' : id)}>
@@ -143,7 +147,7 @@ export default function CaseMatrix({architectures, initialCase}: {architectures:
           )}
           <ChevronDown size={15} className="ev-chevron" aria-hidden />
         </button>
-        {isOpen && <Review items={items} key={errorsOnly ? failedIn : 'all'} preferred={errorsOnly ? failedIn : 'all'} />}
+        {isOpen && <Review items={items} key={preferred} preferred={preferred} showAnswer={directLink && !errorsOnly}/>}
       </div>
     })}
     {!visible.length && <div className="ev-empty">

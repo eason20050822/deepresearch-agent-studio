@@ -25,10 +25,11 @@
 | `{题数}`、`{架构数}` | 30 题，3 组，每组基础、多跳、对抗各 10 题 | [题集](../backend/eval/dataset.json) 的 `tier` |
 | `{闭卷通过}`、`{单体通过}`、`{完整通过}` | 4/30、22/30、30/30 | `summary.passed` 与 `summary.total` |
 | `{新增通过}`、`{多跳增量}`、`{对抗增量}` | Multi 较 ReAct 多通过 8 题，多跳题增加 3 题，对抗题增加 5 题，基础题打平 | 逐题按 `id` 配对，按 `tier` 分层 |
-| `{事实召回}`、`{有效角标}` | Multi 命中 49/49 条标注事实，正文 234/234 次角标通过溯源检查 | `fact_hits`、`fact_total`、`citations_valid`、`citations_total` |
+| `{事实召回}`、`{有效角标}` | Multi 命中 49/49 条标注事实，正文 204/204 次角标通过溯源检查 | `fact_hits`、`fact_total`、`citations_valid`、`citations_total` |
+| `{来源顺序}` | 按题去重后共 38 个标注段落，Multi 成稿的前两条来源覆盖 36 个，完整来源覆盖 38 个 | `evidence.multi.first_two`、`found`、`targets` |
 | `{拦截通过}`、`{故障恢复}` | Multi 通过 6/6 道冲突或拒答题，ReAct 和 Multi 均通过 4/4 道故障恢复题 | `guard_hits`、`guard_total`、`recovery_hits`、`recovery_total` |
-| `{单体耗时}`、`{完整耗时}` | ReAct 每题平均 17.59 ms，Multi 每题平均 34.14 ms | `summary.latency_ms`，离线执行，SQLite 内存库 |
-| `{单体用量}`、`{完整用量}` | ReAct 每题平均估算 1,665.2 Token，Multi 为 8,228.8 Token | `summary.tokens`，输入与输出合计 |
+| `{单体耗时}`、`{完整耗时}` | ReAct 每题平均 18.12 ms，Multi 每题平均 32.92 ms | `summary.latency_ms`，离线执行，SQLite 内存库 |
+| `{单体用量}`、`{完整用量}` | ReAct 每题平均估算 1,668.6 Token，Multi 为 8,137.3 Token | `summary.tokens`，输入与输出合计 |
 | `{语料规模}`、`{检索校验}` | 50 篇研究卡、4 条模拟冲突记录、158 个片段。63 条查询 × 4 种模式，合计 252 组前后端一致性检查 | [语料](../backend/data/)与[跨端测试](../frontend/tests/search.spec.ts) |
 
 用同一版本的代码和题集复测后再更新变量。以下命令在仓库根目录、已安装开发依赖的 Python 环境中运行。独立输出目录保留随仓结果，便于比较。
@@ -227,7 +228,7 @@ STAR 依次交代场景、任务、行动和结果。标题下的引文可直接
 
 **口述**　把给模型看的观察窗口和用于核验的原文分开。研究分支有独立窗口，任务内另有共享窗口，默认各按 1,800 个估算 Token 约束。超过预算时先压缩旧片段，优先摘取含数字的句子，保留数字附近最多 64 个原文字符，没有数字则取开头。仍放不下就优先保留较新的内容。原始片段按 `chunk_id` 留在任务证据表里。
 
-**现场指路**　[ContextWindow.add、_compress 和 _excerpt](../backend/core/context.py) 计入 JSON 序列化开销。[Session.observe](../backend/core/session.py) 在压缩前保存原文，发出包含预算、保留编号和存档数的 `compression` 事件。
+**现场指路**　[ContextWindow.add、_compress 和 _excerpt](../backend/core/context.py) 计入 JSON 序列化开销。[Session.merge_observations 和 _archive](../backend/core/session.py) 在压缩前保存原文，发出包含预算、保留编号和存档数的 `compression` 事件。
 
 **继续追问「设了 1,800 就一定不会超出模型窗口吗？」**　它只限制观察历史。系统提示、任务描述、候选论点、写作证据和预留输出都要另算。接入具体模型时，应按该模型的分词方式检查完整请求，优先删低相关材料，同时保留可回查的证据编号。
 
@@ -255,7 +256,7 @@ STAR 依次交代场景、任务、行动和结果。标题下的引文可直接
 
 **现场指路**　[run_benchmark 和 evaluate](../backend/eval/run_benchmark.py)、[execute_strategy、_closed_book 与 _single](../backend/eval/strategies.py)、[test_references_are_not_passed_to_agent](../tests/test_benchmark.py)。
 
-**继续追问「怎么证明增益来自 Critic？」**　这组实验同时改变了检索次数、覆盖范围、上下文和核查逻辑，无法独立归因。[补查消融](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?lab=diagnostics)已额外跑了 30 次。保留 Critic、禁用补查后，逐题通过情况没变，工具调用从 222 次减至 208 次，平均估算 Token 从 8,228.8 降到 7,492.4。不能用这 8 题的增量宣称补查带来收益。下一轮应冻结同一批候选片段，单独比较核查开关。用未调过的新题配对看新增通过和新增失败，真实模型还要重复运行、报告波动。
+**继续追问「怎么证明增益来自 Critic？」**　这组实验同时改变了检索次数、覆盖范围、上下文和核查逻辑，无法独立归因。[补查消融](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?lab=diagnostics)已额外跑了 30 次。保留 Critic、禁用补查后，逐题通过情况没变，工具调用从 222 次减至 208 次，平均估算 Token 从 8,137.3 降到 7,408.7。不能用这 8 题的增量宣称补查带来收益。下一轮应冻结同一批候选片段，单独比较核查开关。用未调过的新题配对看新增通过和新增失败，真实模型还要重复运行、报告波动。
 
 #### 23. 七项指标如何计分？为什么引用全对，任务仍会失败？
 
@@ -293,7 +294,7 @@ finally:
     repo.close()
 ```
 
-**继续追问「扩大候选数能解决所有问题吗？」**　M01 可优先试按子问题覆盖选片。A04 已经有比亚迪资料，但年份不符，需要检查口径。A01 已经取到两份记录，仍需明确指出冲突。修复后给每类问题增加一个相似但应正常回答的对照题，防止规则变严导致过度拒答。
+**继续追问「扩大候选数能解决所有问题吗？」**　[M01 的多智能体回答](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?case=M01&arch=multi) 已经找回路由段落，但排在第 3 条。只看前两条会漏掉这项证据。接下来可以固定已召回片段，检查改变排序后能否让每个子问题都进入摘要。A04 已经有比亚迪资料，但年份不符，需要检查口径。A01 已经取到两份记录，仍需明确指出冲突。修复后给每类问题增加一个相似但应正常回答的对照题，防止规则变严导致过度拒答。
 
 #### 25. 完整流程更贵，怎么计算成本，又怎样决定什么时候值得用？
 

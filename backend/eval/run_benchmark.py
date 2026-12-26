@@ -13,7 +13,7 @@ from pathlib import Path
 from statistics import fmean
 
 from backend.core.engine import ResearchEngine
-from backend.eval.diagnostics import refinement, retrieval
+from backend.eval.diagnostics import evidence_order, refinement, retrieval
 from backend.eval.metrics import score_case
 from backend.eval.report import render_report
 from backend.eval.strategies import ARCHITECTURES, execute_strategy
@@ -134,8 +134,9 @@ async def run_benchmark() -> dict:
     # 主对照仍是三组各 30 题。补查消融仅供归因，不能混入上述分母或延迟。
     disabled = [await evaluate(index, "multi", c, max_reflections=0) for c in dataset]
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "retrieval": retrieval(index, dataset),
+        "evidence": {name: evidence_order(rows[name]) for name in ("react", "multi")},
         "refinement": refinement(rows["multi"], disabled),
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "dataset_sha256": data_hash,
@@ -172,7 +173,7 @@ def verify_replay(result: dict, root: Path = ROOT) -> None:
     for key in ("schema_version", "dataset_sha256", "corpus_sha256"):
         if result[key] != expected[key]:
             raise ValueError(f"{key} 已变化，请复核输入并重新发布基准。")
-    for name in ("retrieval", "refinement"):
+    for name in ("retrieval", "evidence", "refinement"):
         if result[name] != expected[name]:
             raise ValueError(f"{name} 诊断结果已变化，请检查检索和反思路径。")
 

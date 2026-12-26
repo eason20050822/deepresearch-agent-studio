@@ -49,6 +49,7 @@
 .rp-body p { margin-top: 12px }
 .rp-body .rp-summary-title + p {
   margin-top: 0; background: #58e6cc0c; color: #d5e4ee; padding: 9px 18px 16px;
+  text-wrap: balance;
   border: 1px solid #53dbc626; border-top: 0; border-radius: 0 0 10px 10px;
 }
 .rp-body ul { display: grid; gap: 11px; padding-left: 19px; list-style: disc; font-size: 14px }
@@ -66,7 +67,7 @@ button.rp-ref:hover, .rp-source-row:hover .rp-ref { background: #2d5382; color: 
 .rp-table th, .rp-table td { text-align: left; vertical-align: top; padding: 12px 15px }
 .rp-table th { font-weight: 560; padding-block: 9px; background: var(--surface); color: var(--muted) }
 .rp-table td { border-top: 1px solid var(--line-soft) }
-.rp-table td:first-child { width: 29%; color: #dee9f7; font-weight: 540 }
+.rp-table td:first-child { width: 31%; color: #dee9f7; font-weight: 540; text-wrap: balance }
 .rp-table td:last-child, .rp-table th:last-child { width: 70px; text-align: center; white-space: nowrap }
 .rp-table .rp-ref { vertical-align: baseline }
 .rp-table tr:hover td { background: #abcaff04 }

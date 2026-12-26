@@ -207,6 +207,42 @@ def _bad_cases(cases: dict[str, dict[str, dict]]) -> str:
     )
 
 
+def _source_positions(evidence: dict) -> str:
+    rows = []
+    for key, data in evidence.items():
+        targets = data["targets"]
+        rows.append(
+            [
+                _NAMES[key],
+                f"{data['first_two']}/{targets}",
+                f"{data['found']}/{targets}",
+                str(data["cited"]),
+            ]
+        )
+    table = _table(["架构", "前两条来源覆盖", "全部来源覆盖", "引用的不同段落"], rows)
+    missed = []
+    for row in evidence["multi"]["misses"]:
+        position = row["position"]
+        where = f"列在第 {position} 条来源" if position else "没有出现在成稿来源中"
+        link = "https://eason20050822.github.io/deepresearch-agent-studio/#/eval"
+        missed.append(
+            f"- [{row['id']}]({link}?case={row['id']}&arch=multi) 的标注段落 "
+            f"`{row['target']}` {where}。"
+        )
+    notes = "\n".join(missed) or "所有目标段落都进入了各题的前两条来源。"
+    return f"""### 关键证据排在成稿的什么位置？
+
+对有来源标注的题目，检查答案的来源编号 [1]、[2] 能覆盖多少目标段落，再检查完整来源表。按题内的文档和段号去重，重复引用不加分。Direct 无来源表，未参与这项诊断。
+
+{table}
+
+多智能体的前两条来源仍需复查的项目如下。
+
+{notes}
+
+段落出现在来源表里，不代表摘要已经准确表达了其中的事实。未标注段落也可能提供必要背景。这个检查用于定位阅读顺序问题，不改变任务的通过判定。"""
+
+
 def _diagnostics(results: dict) -> str:
     retrieval = results["retrieval"]
     names = {"bm25": "BM25", "vector": "Vector", "rrf": "RRF", "hybrid": "Hybrid"}
@@ -245,6 +281,8 @@ def _diagnostics(results: dict) -> str:
 {chr(10).join(misses) or "四条路径均在前五名内找到全部标注段落。"}
 
 可以在「知识库与工具」粘贴原题复查。最终研报还会使用子问题检索，原题的一个排名不足以判断整条任务是否成功。标注只列出出题时使用的段落，未标注的片段也可能相关。
+
+{_source_positions(results["evidence"])}
 
 ### 保留核查，只关闭补查会怎样？
 

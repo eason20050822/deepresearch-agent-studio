@@ -1,4 +1,4 @@
-"""两个独立诊断。原题检索不经过规划，关闭补查的成对实验保留所有其他节点。"""
+"""独立诊断原题检索、成稿引文顺序和补查成本。均不改变七项主指标的判分。"""
 
 from statistics import fmean
 
@@ -37,6 +37,36 @@ def retrieval(index: HybridIndex, cases: list[dict]) -> dict:
                 )
         summary.append({"mode": mode, "hits": counts, "misses": misses})
     return {"questions": len(references), "targets": count, "ranking": summary}
+
+
+def evidence_order(cases: list[dict]) -> dict:
+    """按题检查标注段落在成稿来源表中的位置。多个切片只能命中同一目标一次。"""
+    targets = front = found = cited = 0
+    misses = []
+    for case in cases:
+        expected = {f"{f['doc_id']}:p{f['paragraph']}" for f in case["facts"]}
+        if not expected:
+            continue
+        # 以读者实际看到的角标号为准。一个段落被编号两次也占用两个位置。
+        position = {}
+        for rank, chunk in enumerate(case["sources"], 1):
+            position.setdefault(chunk.rsplit(":c", 1)[0], rank)
+        targets += len(expected)
+        cited += len(position)
+        found += len(expected & position.keys())
+        for item in sorted(expected):
+            rank = position.get(item)
+            if rank is not None and rank <= 2:
+                front += 1
+            else:
+                misses.append({"id": case["id"], "target": item, "position": rank})
+    return {
+        "targets": targets,
+        "first_two": front,
+        "found": found,
+        "cited": cited,
+        "misses": misses,
+    }
 
 
 def refinement(default: list[dict], disabled: list[dict]) -> dict:

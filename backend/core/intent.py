@@ -44,10 +44,25 @@ def compact(text: str) -> str:
     return re.sub(r"[\s‐‑–—-]", "", text.casefold())
 
 
+def normalize_periods(text: str) -> str:
+    """将 Q4、第4季度、04 月等写法转成同一形式，避免把季度识别成产品型号。"""
+    text = re.sub(
+        r"(?<![a-zA-Z0-9])((?:19|20)\d{2})[-/](0?[1-9]|1[0-2])(?![\d/-]|\s*月)",
+        r"\1年\2月",
+        text,
+    )
+    text = re.sub(
+        r"(?i)(?<![a-z])q([1-4])(?![a-z0-9])|第?\s*([1-4])\s*季度",
+        lambda m: "第" + "一二三四"[int(m[1] or m[2]) - 1] + "季度",
+        text,
+    )
+    return re.sub(r"(?<!\d)0?([1-9]|1[0-2])\s*月", r"\1月", text)
+
+
 def arithmetic_only(question: str) -> str | None:
     """纯算式无需检索文献。带有行业上下文的混合问题仍交给研究流程。"""
     match = re.fullmatch(
-        r"(?:请|帮我)?(?:计算|求值|复算|算式|算一下)?[：: ]*"
+        r"(?:请)?(?:帮我)?(?:计算|求值|复算|算式|算)?(?:一下)?[：: ]*"
         r"([\d.()+*/% -]+?)\s*(?:[=？?。]|是多少|等于多少)*",
         question.strip(),
     )
@@ -88,7 +103,7 @@ def missing_entities(question: str, hits: list[Hit]) -> list[str]:
     english = not re.search("[一-鿿]", question)
     explicit = [
         token
-        for token in _LATIN.findall(question)
+        for token in _LATIN.findall(normalize_periods(question))
         if not english or token.isupper() or any(c.isdigit() or c.isupper() for c in token[1:])
     ]
     requested = explicit + _QUOTED.findall(question) + _PRIVATE.findall(question)

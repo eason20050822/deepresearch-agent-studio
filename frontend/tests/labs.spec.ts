@@ -88,6 +88,31 @@ test('检索消融按 K 更新，可用漏检原题复查四路候选，单题�
   await expect(page.getByRole('searchbox', {name:'检索词'})).toHaveValue(/2032/)
 })
 
+test('成稿来源顺序能定位未排在前两条的段落，分享链接保留架构与实际回答', async ({ page }) => {
+  const {evidence} = fixture<Benchmark>('eval.json')
+  await page.goto('/#/eval?lab=diagnostics')
+  const table = page.getByRole('table', {name: '标注段落在成稿中的位置'})
+  for (const [index, row] of [evidence.react, evidence.multi].entries()) {
+    const line = table.locator('tbody tr').nth(index)
+    await expect(line.locator('td')).toHaveText([
+      row.first_two + '/' + row.targets, row.found + '/' + row.targets, String(row.cited),
+    ])
+  }
+  const item = evidence.multi.misses.find(m => m.position !== null)
+  if (item) {
+    await page.getByRole('link', {name: new RegExp(item.id + ' .*' + item.target)}).click()
+    const review = page.locator('#ev-detail-' + item.id)
+    await expect(review).toBeInViewport()
+    await expect(review.getByRole('button', {name: 'Multi-Agent'})).toHaveAttribute('aria-pressed', 'true')
+    await expect(review.locator('.ev-markdown')).toBeVisible()
+    await expect(review.locator('.ev-markdown')).toContainText('[' + item.position + '] ' + item.target)
+    await page.reload()
+    await expect(review.locator('.ev-markdown')).toBeVisible()
+    await review.locator('summary').click()
+    await expect(review.locator('.ev-markdown')).toBeHidden()
+  }
+})
+
 for (const live of [false, true]) {
   test(`${live ? '本机' : '静态'}四路检索支持 Top K、原段落和工具 Schema 核验`, async ({ page }) => {
     const doc = fixture<Corpus>('corpus.json').documents.find(d => d.id === 'rag-02')!

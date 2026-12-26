@@ -7,7 +7,7 @@ from collections import defaultdict
 
 from pydantic import Field, ValidationError
 
-from backend.core.intent import relevance
+from backend.core.intent import compact, content_terms, facets, relevance
 from backend.core.session import Session
 from backend.llm import LLMError
 from backend.models import Citation, Contract, Hit, Measurement, Review
@@ -42,9 +42,22 @@ def _split(text: str) -> tuple[str, str]:
     return _safe(sentences[0]), _safe(sentences[1]) if len(sentences) > 1 else ""
 
 
-def _ordered(question: str, hits: list[Hit], preference: str = "") -> list[Hit]:
+def _ordered(
+    question: str, hits: list[Hit], subjects: list[str], preference: str = ""
+) -> list[Hit]:
     """每份文献先取最相关一段。偏好只调整可信证据的呈现次序，不改变核查结论。"""
-    ranked = sorted(hits, key=lambda h: -relevance(question, h))
+    terms = [compact(s) for s in subjects]
+    size = max(1, len(content_terms(question)))
+
+    def score(hit: Hit) -> float:
+        # 摘要会展示段首句。一个主题在首句出现加半个词的权重，在首分句出现再加半个。
+        lead = compact(re.split(r"[。！？]", hit.text, maxsplit=1)[0])
+        clause = lead.split("，", 1)[0]
+        bonus = sum((term in clause) + (term in lead) for term in terms)
+        return relevance(question, hit) + bonus / (2 * size)
+
+    # 同分优先靠前的原文段落，避免让检索分支的先后顺序替代正文顺序。
+    ranked = sorted(hits, key=lambda hit: (-score(hit), hit.paragraph))
     distinct: dict[str, Hit] = {}
     for hit in ranked:
         distinct.setdefault(hit.doc_id, hit)
@@ -197,6 +210,7 @@ class WriterAgent:
             hits = _ordered(
                 run.question,
                 [session.evidence[c.chunk_id] for c in review.accepted],
+                facets(run.question, session.index.documents),
                 session.preference,
             )
             run.outcome = ("partial" if review.feedback else "answered") if hits else "abstained"

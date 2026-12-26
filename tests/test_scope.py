@@ -29,6 +29,16 @@ def engine(index):
     ("question", "missing"),
     [
         ("2025年特斯拉中国市场交付多少辆车？", "中国"),
+        ("比亚迪2032销量是多少？", "2032"),
+        ("2032 比亚迪实际销量", "2032"),
+        ("比亚迪 2025 年 10 月销量是多少？", "10月"),
+        ("比亚迪 2025 年 12 月新能源汽车销量是多少？", "比亚迪"),
+        ("比亚迪 2025-12 销量是多少？", "比亚迪"),
+        ("2025 年 2 月中国新能源汽车销量是多少？", "2月"),
+        ("特斯拉 2025 年 Q3 交付了多少辆汽车？", "第三季度"),
+        ("2026 年全球电动汽车已实现的全年销量，不能使用预测。", "实际"),
+        ("比较 H100 和 MI325X 的显存容量", "H100"),
+        ("比较 H100 与 MI325X 的内存带宽", "H100"),
         ("2025 年，比亚迪和特斯拉在加拿大的纯电销量分别是多少？", "加拿大"),
         ("2025 年特斯拉上海工厂一共交付多少辆车？", "工厂"),
         ("如何评价 MI325X 的电价？", "电价"),
@@ -51,12 +61,35 @@ async def test_do_not_fill_specific_gaps_with_related_material(engine, question,
     [
         ("What does RRF do in hybrid search?", "1/(k+rank)"),
         ("2025 年特斯拉第四季度实际生产了几辆，生产和交付一样吗？", "434358 辆"),
+        ("特斯拉 2025Q4 交付了多少辆汽车？", "418227 辆"),
+        ("中国 2025-12 新能源汽车销量是多少？", "171 万辆"),
+        ("2026 年全球电动汽车销量预测为多少？", "2300 万辆"),
+        ("2026 年全球电动汽车第一季度销量是多少？", "390 万辆"),
+        ("2025 年中国充电基础设施有 2009.2 万个吗？", "2009.2 万个"),
         ("在 Willow 的表面码存储器实验中，增加码距对逻辑错误率有什么影响？", "0.143%"),
     ],
 )
 async def test_supported_constraints_still_answer(engine, question, answer):
     run = await engine.run(RunRequest(question=question, mode="offline"), raise_errors=True)
     assert run.outcome == "answered" and answer in run.report
+
+
+@pytest.mark.parametrize(
+    ("question", "expected", "unrelated"),
+    [
+        ("特斯拉 2025 年 Q4 交付了多少辆汽车？", "418227 辆", "1636129 辆"),
+        ("中国 2025 年 12 月新能源汽车销量是多少？", "171 万辆", "全年纯电"),
+        ("BNEF 的 2024 年纯电汽车电池包平均价格是多少？", "97 美元", "特斯拉"),
+        ("AlphaQubit 的预训练与微调分别是什么？", "Sycamore", "TPU 8t"),
+        ("Willow 的物理量子比特数量是多少？", "105 个量子比特", "中性原子"),
+        ("Willow 码距 7 实验用了多少个物理量子比特？", "101 个物理量子比特", "铯原子"),
+    ],
+)
+async def test_lead_citation_answers_specific_question(engine, question, expected, unrelated):
+    run = await engine.run(RunRequest(question=question, mode="offline"), raise_errors=True)
+    assert run.outcome == "answered"
+    assert expected in run.report.split("## 执行摘要")[1].split("[1]")[0]
+    assert unrelated not in run.report
 
 
 def test_critic_checks_conflicting_observations_even_if_agent_selected_only_one(engine):

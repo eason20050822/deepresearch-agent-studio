@@ -6,8 +6,9 @@ from collections import Counter
 import pytest
 
 from backend.core.engine import ResearchEngine
-from backend.eval.diagnostics import refinement, retrieval
+from backend.eval.diagnostics import evidence_order, refinement, retrieval
 from backend.eval.metrics import _matched
+from backend.eval.report import render_report
 from backend.eval.run_benchmark import HERE, ROOT, evaluate, inputs, summarize, verify_replay
 from backend.eval.strategies import execute_strategy
 from backend.rag import HybridIndex
@@ -67,9 +68,13 @@ def test_release_bundle_agrees_with_inputs():
     assert results["corpus_sha256"] == corpus_hash
     shipped = json.loads((ROOT / "frontend/public/demo/eval.json").read_bytes())
     assert shipped == results
+    report = (ROOT / "docs/EVAL_REPORT.md").read_text(encoding="utf-8")
+    assert report == render_report(results).rstrip() + "\n"
     for arch in results["architectures"]:
         assert [row["id"] for row in arch["cases"]] == [case["id"] for case in cases]
         assert arch["summary"] == summarize(arch["cases"])
+        if arch["id"] != "direct":
+            assert results["evidence"][arch["id"]] == evidence_order(arch["cases"])
 
 
 def test_replay_permits_timing_changes_but_detects_altered_claims():
@@ -94,6 +99,32 @@ def test_retrieval_deduplicates_per_question_and_excludes_unanswerables():
     assert data["questions"] == data["targets"] == 2
     assert data["ranking"][-1]["hits"] == {"1": 2, "3": 2, "5": 2}
     assert all(row["hits"]["1"] <= row["hits"]["3"] <= row["hits"]["5"] for row in data["ranking"])
+
+
+def test_report_positions_preserve_numbering_and_distinguish_absent_sources():
+    first = {"doc_id": "example", "paragraph": 1}
+    second = {"doc_id": "example", "paragraph": 2}
+    observed = evidence_order(
+        [
+            {
+                "id": "X",
+                "facts": [first, first, second],
+                "sources": ["example:p1:c1", "example:p1:c2", "example:p2:c1"],
+            },
+            {"id": "Y", "facts": [second], "sources": ["other:p2:c1"]},
+            {"id": "Z", "facts": [], "sources": ["ignore:p2:c1"]},
+        ]
+    )
+    assert observed == {
+        "targets": 3,
+        "first_two": 1,
+        "found": 2,
+        "cited": 3,
+        "misses": [
+            {"id": "X", "target": "example:p2", "position": 3},
+            {"id": "Y", "target": "example:p2", "position": None},
+        ],
+    }
 
 
 def test_ablation_keeps_gains_and_losses_even_with_equal_totals():

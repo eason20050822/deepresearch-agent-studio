@@ -200,9 +200,15 @@ Subtask → 工具返回 Hit → Researcher 提交 Claim
 3. `detect_conflicts` 按 `(subject, metric, scope, unit)` 对结构化测量分组。打开 [conflicts.json](../backend/data/conflicts.json)，找到虚构的星浦芯片 B2。在同一测试口径下，一份记录为 840 token/s，另一份为 620 token/s。报告应并列给出两份记录，指出需要复核。这里依赖预先标注的测量字段，自由文本中的所有矛盾还无法自动识别。
 4. `CriticAgent.review` 允许模型剔除片段或提出补查请求。`Review.passed` 要求有可采用证据或经过复算的纯算式，并且没有任何反馈。反馈类别有 `gap`、`unsupported`、`conflict` 和 `tool_failure`。
 
+**换一个问法验收。** 先查“特斯拉 2025 年 Q4 交付了多少辆汽车？”，再把 Q4 换成 Q3。看 [期间和指标回归测试](../tests/test_scope.py)。`normalize_periods` 把 Q4 转为第四季度，`focused_hits` 在有对应段落时排除年度记录。第三季度没有对应材料，`scope_gaps` 会指出缺口。类似地，要求实际统计时不能直接交付预测数，比较显存时也不能拿 TB/s 代替 GB。
+
+对定量问题和带有英文专名的问题，`focused_hits` 还会比较文档各自覆盖的主题集合。例如一份材料仅谈“预训练”，另一份同时解释“预训练”和“AlphaQubit”，优先保留后者。两份材料各有独占主题时都保留。明确要求多个独立来源时跳过这一步。这个启发式可能误删背景，原始检索记录仍在 Trace 中，可以逐项复核。
+
 **要不要再查一次？** 回到 `ResearchEngine._loop`。审查通过或达到 `max_reflections` 就交给 Writer。默认最多补查 2 轮，允许 0～3 轮。其余情况下，按顺序去重非空反馈查询，取前 3 条生成新子任务。无查询，或相邻两轮的查询序列和已取得的证据 ID 集合都相同，就提前结束。第一个补查任务叫 `r1_1`。试把脚本中 `RunRequest` 的参数加上 `max_reflections=0`，比较第一次 `review` 后的状态与报告局限。这道题关闭反思后实测直接进入 `SYNTHESIZING`，结果为 `partial`。
 
 **第三关，报告怎样绑定出处？** [core/writer.py](../backend/core/writer.py) 的 `WriterAgent.write` 从审查接受的证据中选材，遇到冲突则列出争议记录。`Outline` 可以建议顺序，程序只保留已知 ID，并给 `Citation.number` 从 1 编号。
+
+离线时，`_ordered` 结合整段相关性和首句提到的研究主题排序。同分先看原文中靠前的段落。每篇文献先取一段，再列出其他已核验段落，减少前两条来源都在重复同一份材料的情况。用户偏好只调整展示顺序。
 
 `_statement` 先核对模型为摘要或结论指定的每个片段 ID，再把相应原文按句号、叹号和问号拆句。经过同样的文本清理后，候选句必须能在**每个所引片段**中找到完全一致的整句。即使只插入一个「不」字，观点也可能反转，因此整句匹配失败就舍弃这条建议，由 `_body` 用原文摘录等方式生成报告。
 
@@ -210,7 +216,7 @@ Subtask → 工具返回 Hit → Researcher 提交 Claim
 
 **再试一次有数字的比较。** 把脚本中的 `EXAMPLES[0][2]` 改成 `EXAMPLES[2][2]`，或者在工作台选「推理芯片」。对照 [chips.json](../backend/data/chips.json) 的 `chip-02:p1:c1` 和 `chip-03:p1:c1`。Critic 分开检查不同主体，Writer 模块的 `_compare` 再找同一指标、口径和单位下的两条测量。双方名称必须出现在问题里，原文还要能核对名称、数值和单位。满足条件且无冲突时，`python_safe_calc` 复算差值，`calculation` 事件附双方片段 ID。本例可复算 `256 − 192 = 64 GB` 和 `7.37 − 6 = 1.37 TB/s`，两个数值只描述这两项规格，不能直接推出整机推理速度。
 
-**留一道自测。** `agent-05:p1:c1` 和 `[5]` 哪个可以跨报告寻找同一片段？前者以资料版本不变为前提，含文档 ID、段落号和切片号。后者只在本次报告的 `citations` 列表中有意义。角标定位到本地研究卡的段落，核对原始发表内容还需要打开来源链接。
+**留一道自测。** `agent-05:p1:c1` 和 `[4]` 哪个可以跨报告寻找同一片段？前者以资料版本不变为前提，含文档 ID、段落号和切片号。后者只在本次报告的 `citations` 列表中有意义。角标定位到本地研究卡的段落，核对原始发表内容还需要打开来源链接。
 
 ## 5　手算一次 RAG 检索
 
@@ -468,9 +474,11 @@ finally:
 
 **手动给 B01 打分。** 它问工具发现的方法和输入参数字段。打开数据集第一条，找到 `tools/list`、`inputSchema` 两个事实。如果正文只给出前者，即使报告顺利生成、所有引用都能回查，这题的事实命中也只有 1/2。接着读 `_matched`，同一个词组中的候选写法满足一种即可，一条事实要求的不同词组则都要命中。再看 `_citations`，普通陈述逐条核原文，冲突归纳和两份规格的差值还要分别通过 `_conflict_supported` 和 `_difference_supported` 的联合校验。
 
-### 单独检查检索和补查
+### 单独检查检索、引用顺序和补查
 
 [eval/diagnostics.py](../backend/eval/diagnostics.py) 的 `retrieval` 直接拿题目查索引，不经过 Planner。一题中多条事实可能共用一段资料，所以这里对每题的 `(doc_id, paragraph)` 去重。26 道有来源的题共标出 38 个目标段落。打开[检索与消融](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?lab=diagnostics)，切换 Top 1、3、5，点击 M10 的遗漏条目。注意 RRF 第 5 名是 `quantum-07:p1:c1`，重排后第五名来自另一篇文档。再查 M10 的多智能体回答。这能解释为什么原题一次检索的效果和拆题后的最终通过率不同。
+
+`evidence_order` 再查同一批标注段落在最终来源表中的位置。例如 [M10 的多智能体回答](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?case=M10&arch=multi) 引用了 `quantum-07:p1:c1`，编号是 3。它计入完整来源覆盖，不计入前两条。读完可以试着找出 M01 中另一个同样的例子。
 
 `refinement` 将主实验的 30 道多智能体任务与另外 30 次关闭补查的复测逐题配对。只把 `max_reflections` 从 2 改成 0，Critic 和工具重试都保留。看 JSON 中的 `gained` 与 `lost`，即使总分相同，也可能有题目从对变错。本次两张清单都为空，说明额外补查没有改变这批题的通过情况。回到第 2 节工作台范例，关闭补查会留下信息缺口。这个范例不在计分题集中，两种观察可以同时成立。
 

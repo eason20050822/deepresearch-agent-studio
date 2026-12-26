@@ -190,12 +190,20 @@ export interface Architecture {
   cases: CaseResult[]
 }
 export interface PairedScore { passed: number; tokens: number; tools: number }
+export interface EvidenceOrder {
+  targets: number
+  first_two: number
+  found: number
+  cited: number
+  misses: { id: string; target: string; position: number | null }[]
+}
 export interface Benchmark {
   generated_at: string
   dataset_sha256: string
   corpus_sha256: string
   environment: string
   architectures: Architecture[]
+  evidence: Record<'react' | 'multi', EvidenceOrder>
   retrieval: {
     questions: number
     targets: number

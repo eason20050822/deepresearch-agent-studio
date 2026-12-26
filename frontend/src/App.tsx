@@ -149,7 +149,8 @@ export default function App() {
               <TraceView run={data.run} events={data.events} focus={role}/>
             </div> : <Loading/>)}
           {page === 'eval' && <EvalView local={local && connected === true}
-            diagnostics={params.get('lab') === 'diagnostics'} caseId={params.get('case') ?? ''}/>}
+            diagnostics={params.get('lab') === 'diagnostics'} caseId={params.get('case') ?? ''}
+            arch={params.get('arch') ?? ''}/>}
           {page === 'knowledge' && <KnowledgeView local={local && connected === true}
             initialQuery={params.get('q')?.trim().slice(0, 600)} onSettings={onSettings}/>}
         </Suspense>

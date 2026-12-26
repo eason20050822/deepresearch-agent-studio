@@ -15,7 +15,7 @@ from backend.core.intent import (
     missing_entities,
     relevance,
 )
-from backend.core.scope import scope_gaps
+from backend.core.scope import focused_hits, scope_gaps
 from backend.core.session import Session
 from backend.llm import LLMError
 from backend.models import Claim, Contract, Feedback, Hit, Review
@@ -129,12 +129,12 @@ def check_evidence(session: Session) -> Review:
                 query=question,
             )
         )
-    hits = [evidence[key] for key in accepted]
-    missing = list(
-        dict.fromkeys(
-            missing_entities(question, hits) + scope_gaps(question, hits, subjects, by_id)
-        )
-    )
+    candidates = [evidence[key] for key in accepted]
+    # 先核对主体和期间能否同时成立，再精简来源。否则删除企业年报后，剩下的
+    # 行业月报可能独自通过日期检查，掩盖该企业在指定月份没有记录的事实。
+    gaps = scope_gaps(question, candidates, subjects, by_id)
+    hits = focused_hits(question, candidates, subjects, by_id)
+    missing = list(dict.fromkeys(missing_entities(question, hits) + gaps))
     # 专名和年份缺失时，相关背景资料不能充当所求事实。例如后一年发布的年报
     # 不会自动成为后一年度的销量，检查以正文和标题为准。
     if missing:
@@ -173,7 +173,7 @@ def check_evidence(session: Session) -> Review:
         and len({h.doc_id for h in hits}) < 2
     ):
         review.feedback.append(_gap(question, "比较任务目前只有一份资料，需补查第二个来源。"))
-    review.accepted = list(accepted.values())
+    review.accepted = [accepted[h.chunk_id] for h in hits]
     return review
 
 

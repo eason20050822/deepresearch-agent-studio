@@ -31,9 +31,9 @@ function Method({data}: {data: Benchmark}) {
   </section>
 }
 
-interface Props { local: boolean; diagnostics: boolean; caseId: string }
+interface Props { local: boolean; diagnostics: boolean; caseId: string; arch: string }
 
-export default function EvalView({ local, diagnostics, caseId }: Props) {
+export default function EvalView({ local, diagnostics, caseId, arch }: Props) {
   const [data, setData] = useState<Benchmark | null>(null)
   const [error, setError] = useState('')
   const [revision, setRevision] = useState(0)
@@ -90,7 +90,7 @@ export default function EvalView({ local, diagnostics, caseId }: Props) {
       {method && <Method data={data} />}
       {diagnostics && data.retrieval && data.refinement && <Diagnostics data={data}/>}
       <Charts architectures={data.architectures} />
-      <CaseMatrix key={caseId} architectures={data.architectures} initialCase={caseId}/>
+      <CaseMatrix key={caseId + '/' + arch} architectures={data.architectures} initialCase={caseId} initialArch={arch}/>
     </> : <div className="panel ev-empty" role="status">正在读取评测结果…</div>}
   </div>
 }

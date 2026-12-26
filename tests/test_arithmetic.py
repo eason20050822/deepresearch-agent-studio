@@ -15,7 +15,13 @@ def test_avoid_accidental_date_extraction(text):
 
 @pytest.mark.parametrize(
     "question,answer",
-    [("计算 2+3", "**5**"), ("复算 (150-100)/100*100", "**50.0**"), ("计算 1/0", None)],
+    [
+        ("计算 2+3", "**5**"),
+        ("复算 (150-100)/100*100", "**50.0**"),
+        ("请计算一下 (125-100)/100*100 等于多少？", "**25.0**"),
+        ("帮我算一下：15*12", "**180**"),
+        ("计算 1/0", None),
+    ],
 )
 async def test_no_corpus_distraction_for_arithmetic(question, answer):
     store = Repository(":memory:")

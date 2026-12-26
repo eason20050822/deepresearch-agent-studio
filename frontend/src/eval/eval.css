@@ -40,10 +40,19 @@
 .ev-ranking span, .ev-ranking i { background: var(--line); display: block; height: 7px; border-radius: 4px }
 .ev-miss { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-size: 12px; margin-top: 10px }
 .ev-miss:hover { text-decoration: underline }
+.ev-diagnostics .ev-evidence {
+  display: grid; grid-column: 1/-1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--ev-gutter) * 2); align-items: center; border-left: 0; border-top: 1px solid var(--line);
+  margin-top: 18px; padding-top: 18px
+}
+.ev-evidence table { margin: 0 }
+.ev-position-links { display: flex; flex-wrap: wrap; gap: 6px 22px }
+.ev-position-links a { margin-top: 0; overflow-wrap: anywhere }
 .ev-case { scroll-margin-top: 88px }
 @media (max-width: 920px) {
   .ev-diagnostics { grid-template-columns: minmax(0, 1fr); gap: 16px }
   .ev-diagnostics section + section { padding-top: 16px; border: 0; border-top: 1px solid var(--line) }
+  .ev-diagnostics .ev-evidence { grid-template-columns: minmax(0, 1fr); margin-top: 0; gap: 12px }
   .ev-diagnostics table, .ev-diagnostics thead { font-size: 11px }
   .ev-diagnostics h2 { font-size: 15px }
   .ev-case { scroll-margin-top: 120px }
@@ -172,7 +181,8 @@
   .ev-heading, .ev-overview-head, .ev-matrix-head, .ev-filters { align-items: stretch; flex-direction: column }
   .ev-heading p, .ev-note { font-size: 11px }
   .ev-heading p span { padding: 0 5px }
-  .ev-heading .ev-actions { flex-wrap: wrap }
+  .ev-heading .ev-actions { flex-wrap: wrap; gap: 6px }
+  .ev-actions .btn { flex: 1 0 auto; gap: 5px; padding-inline: 7px; font-size: 12px }
   .ev-legend { justify-content: space-between; gap: 3px }
   .ev-legend button { font-size: 12px; padding: 4px 1px; gap: 6px }
   .ev-charts { margin-block: 10px }
