@@ -138,6 +138,21 @@ async def test_model_veto_cannot_be_undone_by_writer(engine):
     assert "虚构的研究结论" not in run.report
 
 
+async def test_writer_cannot_reverse_a_fact_even_with_valid_source_and_similar_words(engine):
+    def reverse(role, payload):
+        source = payload["evidence"][0]
+        sentence = source["text"].split("。")[0] + "。"
+        assert "通过 tools/list" in sentence
+        return {
+            "summary": {"text": sentence.replace("通过", "不通过"), "refs": [source["id"]]},
+            "conclusion": {"text": sentence, "refs": [source["id"]]},
+        }
+
+    run, _, _ = await execute(engine, {"Writer": reverse})
+    assert run.outcome == "answered" and "不通过 tools/list" not in run.report
+    assert "MCP 客户端通过 tools/list" in run.report.split("## 结论与局限")[1]
+
+
 @pytest.mark.parametrize("agent", ["Planner", "Researcher", "Critic", "Writer"])
 async def test_malformed_provider_reply_fails_without_offline_substitution(engine, agent):
     run, calls, events = await execute(engine, {agent: lambda *_: "not-json " + KEY})

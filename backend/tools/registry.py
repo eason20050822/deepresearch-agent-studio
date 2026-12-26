@@ -95,9 +95,10 @@ class ToolRegistry:
         if self.recorder:
             self.recorder.emit(kind, **fields)
 
-    async def call(self, name: str, arguments: dict) -> ToolResult:
+    async def call(self, name: str, arguments: dict, *, agent: str = "Researcher") -> ToolResult:
+        """由调用方标明归属角色，模型参数不能改写 Trace 中的执行者。"""
         context = (
-            self.recorder.span(name, "Researcher", inputs=arguments, kind="tool")
+            self.recorder.span(name, agent, inputs=arguments, kind="tool")
             if self.recorder
             else nullcontext()
         )

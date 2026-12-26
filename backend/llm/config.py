@@ -92,6 +92,9 @@ class LLMConfig(BaseModel):
 
         # 只有地址完全一致才可复用服务端密钥。比较路径而非仅域名，兼容多租户网关。
         supplied = {k: v for k, v in overrides.items() if v is not None and str(v).strip()}
+        # 页面只填临时密钥时使用界面上标出的默认地址，绝不隐式发送到进程中的其他网关。
+        if "api_key" in supplied and "base_url" not in supplied:
+            supplied["base_url"] = _DEFAULT_BASE
         requested = str(supplied.get("base_url", base))
         if requested.strip().rstrip("/") != base.strip().rstrip("/"):
             values["api_key"] = ""

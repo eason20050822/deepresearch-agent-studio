@@ -75,6 +75,7 @@ class RunRequest(Contract):
 class Measurement(Contract):
     """只有指标、口径、单位一致时才比较数值，避免把不同市场的销量当作矛盾。"""
 
+    subject: str = ""
     metric: str
     scope: str
     value: float = Field(allow_inf_nan=False)

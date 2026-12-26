@@ -13,11 +13,11 @@ const methods = [
 ] as const
 
 const samples = ['混合检索如何提升召回率', 'EV battery', '人工审批与工具调用', '星浦芯片吞吐量']
-interface Props { index?: BrowserIndex; documents: Document[]; open: OpenSource }
+interface Props { index?: BrowserIndex; documents: Document[]; open: OpenSource; initialQuery?: string }
 
-export default function Retrieval({ index, documents, open }: Props) {
-  const [input, setInput] = useState(samples[0])
-  const [request, setRequest] = useState({ query: samples[0], count: 5 })
+export default function Retrieval({ index, documents, open, initialQuery }: Props) {
+  const [input, setInput] = useState(initialQuery || samples[0])
+  const [request, setRequest] = useState({ query: initialQuery || samples[0], count: 5 })
   const [result, setResult] = useState<Map<SearchMode, Hit[]>>()
   const [highlight, setHighlight] = useState('')
   const [error, setError] = useState('')

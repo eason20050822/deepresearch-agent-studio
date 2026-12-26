@@ -6,6 +6,7 @@ export type Mode = 'replay' | 'offline' | 'real'
 export type Outcome = 'answered' | 'partial' | 'conflict' | 'abstained' | 'failed'
 
 export interface Measurement {
+  subject?: string
   metric: string
   scope: string
   value: number
@@ -188,10 +189,27 @@ export interface Architecture {
   summary: MetricSummary
   cases: CaseResult[]
 }
+export interface PairedScore { passed: number; tokens: number; tools: number }
 export interface Benchmark {
   generated_at: string
   dataset_sha256: string
   corpus_sha256: string
   environment: string
   architectures: Architecture[]
+  retrieval: {
+    questions: number
+    targets: number
+    ranking: {
+      mode: SearchMode
+      hits: Record<1 | 3 | 5, number>
+      misses: { id: string; missing: string[]; returned: string[] }[]
+    }[]
+  }
+  refinement: {
+    total: number
+    default: PairedScore
+    disabled: PairedScore
+    gained: string[]
+    lost: string[]
+  }
 }

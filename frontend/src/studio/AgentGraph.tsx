@@ -84,7 +84,7 @@ export default function AgentGraph({ research: s, onRole, full = false }: Props)
           <Workflow size={18} className="text-[var(--accent)]"/>
           <h2>智能体协作</h2>
           <span aria-live="polite" className={`flow-status pill ${run.state === 'FAILED' ? 'failed' : s.busy ? 'ongoing' : ''}`}>
-            <span className="dot" />{status}
+            <span className="dot" />{s.isReplay && s.mode !== 'replay' ? '示例报告' : status}
           </span>
         </div>
         {s.replaying ?

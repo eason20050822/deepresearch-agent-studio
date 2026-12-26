@@ -16,6 +16,7 @@ from backend.core.writer import WriterAgent
 from backend.llm import LLMClient, LLMConfig, LLMError
 from backend.models import Claim, Plan, Review, Run, RunRequest, State, Subtask, Usage
 from backend.observability import TraceRecorder
+from backend.privacy import redact_text
 from backend.rag import HybridIndex
 from backend.storage import Repository
 from backend.tools.catalog import build_registry
@@ -49,7 +50,7 @@ class ResearchEngine:
             )
             client = LLMClient(config)
         run = Run(
-            question=request.question,
+            question=redact_text(request.question),
             mode=client.config.resolved_mode,
             hitl=request.hitl,
             usage=Usage(context_budget=request.context_budget),
@@ -85,7 +86,7 @@ class ResearchEngine:
         run = session.run
         with session.trace.span("拆解研究问题", "Planner", {"question": run.question}) as span:
             preference = await session.tools.call(
-                "memory_read_write", {"action": "read", "key": "preference"}
+                "memory_read_write", {"action": "read", "key": "preference"}, agent="Planner"
             )
             session.preference = str(preference.data.get("value") or "")[:500]
             run.plan = await self.planner.plan(session)
@@ -184,8 +185,11 @@ class ResearchEngine:
             await self.writer.write(session, review)
             session.trace.emit("sources", citations=[c.model_dump() for c in run.citations])
             # 先完成编号与核验再发送正文片段，前端收到第一条角标时就能定位证据。
-            for offset in range(0, len(run.report), 84):
-                session.trace.emit("report_delta", text=run.report[offset : offset + 84])
+            # 先整体脱敏，再分片。若中途取消，历史报告必须恰好等于已发送的内容。
+            report, run.report = redact_text(run.report), ""
+            for offset in range(0, len(report), 84):
+                delta = session.trace.emit("report_delta", text=report[offset : offset + 84])
+                run.report += delta["data"]["text"]
                 if stream_delay:
                     await asyncio.sleep(stream_delay)
             span.finish(output={"report": run.report, "outcome": run.outcome})
@@ -197,6 +201,7 @@ class ResearchEngine:
                     "key": "research:" + run.trace_id,
                     "value": run.report.split("## 证据对照")[0][:800],
                 },
+                agent="Runtime",
             )
 
     async def execute(

@@ -71,7 +71,9 @@ function actionText({ data, kind }: TraceEvent) {
 function OutputPreview({ span }: { span: Span }) {
   const value = span.data.output
   if (!value || typeof value !== 'object') return null
-  if (span.agent === 'Critic' && 'feedback' in value && Array.isArray(value.feedback)) {
+  if (span.kind === 'agent' && span.agent === 'Critic'
+    && 'accepted' in value && Array.isArray(value.accepted)
+    && 'feedback' in value && Array.isArray(value.feedback)) {
     const review = value as Review
     return (
       <div className="tr-preview">

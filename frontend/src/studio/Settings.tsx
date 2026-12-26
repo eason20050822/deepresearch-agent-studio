@@ -13,6 +13,7 @@ export default function Settings({ research: s, onClose }: {research:Research;on
   const [preference, setPreference] = useState('')
   const [saving, setSaving] = useState(false)
   const [savedPref, setSavedPref] = useState('')
+  const [keyCleared, setKeyCleared] = useState(false)
   const verify = async () => {
     setMessage('正在检查本机服务…')
     try {
@@ -32,7 +33,7 @@ export default function Settings({ research: s, onClose }: {research:Research;on
     if (saving) return
     setSaving(true)
     try {
-      if (preference.trim() && preference !== savedPref) await api('/memory/preference', {value: preference.trim()}, 'PUT')
+      if (connected && preference.trim() !== savedPref) await api('/memory/preference', {value: preference.trim()}, 'PUT')
       s.setSettings(draft)
       onClose()
     } catch (e) { setMessage(readableError(e)) }
@@ -57,14 +58,17 @@ export default function Settings({ research: s, onClose }: {research:Research;on
         {message && <p role="status" className={connected ? 'online-text' : 'subtle'}>{message}</p>}
         {connected && <label>研究偏好 · 保存到本机 SQLite
           <input value={preference} maxLength={500} onChange={e=>setPreference(e.target.value)}
-            placeholder="例如，优先比较相同统计口径的数据"/>
+            placeholder="离线支持「最新优先」「权威优先」，留空清除"/>
         </label>}
         <hr/>
         <h3><ShieldCheck size={16}/>OpenAI 兼容接口</h3>
-        <p className="subtle">仅「真实 API」使用以下参数。留空沿用服务端配置，也可直接使用本地 Ollama。</p>
+        <p className="subtle">仅「真实 API」使用以下参数。全部留空沿用服务端配置。只填密钥时使用下方的 OpenAI 默认地址，其他供应商请同时填写地址和模型。</p>
         <label>接口地址 · Base URL
           <input type="url" value={draft.base_url} autoComplete="off" placeholder="https://api.openai.com/v1"
-            maxLength={500} onChange={e=>setDraft({...draft,base_url:e.target.value})}/>
+            maxLength={500} onChange={e=>{
+              if (draft.api_key) setKeyCleared(true)
+              setDraft({...draft,base_url:e.target.value,api_key:''})
+            }}/>
         </label>
         <label>模型名称
           <input value={draft.model} autoComplete="off" placeholder="如 deepseek-chat 或 qwen-plus" maxLength={128}
@@ -74,12 +78,16 @@ export default function Settings({ research: s, onClose }: {research:Research;on
           <span className="secret-field">
             <input autoComplete="off" spellCheck={false} type={visible ? 'text' : 'password'} value={draft.api_key}
               placeholder="仅本次页面有效" maxLength={2048}
-              onChange={e=>setDraft({...draft,api_key:e.target.value})}/>
+              onChange={e=>{
+                setKeyCleared(false)
+                setDraft({...draft,api_key:e.target.value})
+              }}/>
             <button type="button" onClick={()=>setVisible(!visible)} aria-label={visible ? '隐藏密钥' : '显示密钥'} className="icon-btn">
               {visible ? <EyeOff size={15}/> : <Eye size={15}/>}
             </button>
           </span>
         </label>
+        {keyCleared && <p role="status">接口已变更，已清除旧密钥。如需认证，请重新填写。</p>}
         <div className="lock-note"><LockKeyhole size={15}/><p>请使用可信的接口地址。真实模型调用会发送课题、偏好和选中证据，可能产生费用。密钥不写入浏览器存储。</p></div>
         <div className="web-option">
           <div><h3><Globe2 size={16}/>允许联网补查</h3><p className="subtle">将查询发送至 Tavily 或 DuckDuckGo，失败时回退本地库。</p></div>

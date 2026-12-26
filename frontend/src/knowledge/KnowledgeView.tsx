@@ -31,14 +31,14 @@ async function loadLibrary(local: boolean): Promise<Library> {
   return { ...corpus, tools, index: new BrowserIndex(corpus) }
 }
 
-interface Props { local: boolean; onSettings: () => void }
+interface Props { local: boolean; onSettings: () => void; initialQuery?: string }
 
 export default function KnowledgeView(props: Props) {
   // 切换运行模式会切换数据源，不能让旧的排名和新的语料混用。
-  return <Workspace key={String(props.local)} {...props} />
+  return <Workspace key={String(props.local) + ':' + props.initialQuery} {...props} />
 }
 
-function Workspace({ local, onSettings }: Props) {
+function Workspace({ local, onSettings, initialQuery }: Props) {
   const [section, setSection] = useState(0)
   const [library, setLibrary] = useState<Library>()
   const [error, setError] = useState('')
@@ -84,7 +84,7 @@ function Workspace({ local, onSettings }: Props) {
           ))}
         </nav>
         <div hidden={section !== 0}>
-          <Retrieval index={library.index} documents={library.documents} open={open} />
+          <Retrieval index={library.index} documents={library.documents} open={open} initialQuery={initialQuery} />
         </div>
         <div hidden={section !== 1}><DocumentBrowser documents={library.documents} open={open} /></div>
         <div hidden={section !== 2}><Tools tools={library.tools} local={local} /></div>

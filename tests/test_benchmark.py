@@ -3,9 +3,12 @@
 import json
 from collections import Counter
 
+import pytest
+
 from backend.core.engine import ResearchEngine
+from backend.eval.diagnostics import refinement, retrieval
 from backend.eval.metrics import _matched
-from backend.eval.run_benchmark import evaluate, inputs, summarize
+from backend.eval.run_benchmark import HERE, ROOT, evaluate, inputs, summarize, verify_replay
 from backend.eval.strategies import execute_strategy
 from backend.rag import HybridIndex
 from backend.storage import Repository
@@ -58,8 +61,6 @@ async def test_references_are_not_passed_to_agent():
 
 
 def test_release_bundle_agrees_with_inputs():
-    from backend.eval.run_benchmark import HERE, ROOT
-
     cases, data_hash, corpus_hash = inputs()
     results = json.loads((HERE / "results.json").read_bytes())
     assert results["dataset_sha256"] == data_hash
@@ -69,3 +70,47 @@ def test_release_bundle_agrees_with_inputs():
     for arch in results["architectures"]:
         assert [row["id"] for row in arch["cases"]] == [case["id"] for case in cases]
         assert arch["summary"] == summarize(arch["cases"])
+
+
+def test_replay_permits_timing_changes_but_detects_altered_claims():
+    result = json.loads((HERE / "results.json").read_bytes())
+    row = result["architectures"][0]["cases"][0]
+    row["latency_ms"] += 1234
+    result["architectures"][0]["summary"]["latency_ms"] += 1234 / 30
+    verify_replay(result)
+    row["report"] += "这是新加入的论断。"
+    with pytest.raises(ValueError, match="report"):
+        verify_replay(result)
+
+
+def test_retrieval_deduplicates_per_question_and_excludes_unanswerables():
+    index = HybridIndex()
+    question = "MCP 如何发现工具？"
+    h = index.search(question, top_k=1)[0]
+    reference = {"doc_id": h.doc_id, "paragraph": h.paragraph}
+    same = {"question": question, "facts": [reference, reference]}
+    no_answer = {"id": "Z", "question": question, "facts": []}
+    data = retrieval(index, [{"id": "X", **same}, {"id": "Y", **same}, no_answer])
+    assert data["questions"] == data["targets"] == 2
+    assert data["ranking"][-1]["hits"] == {"1": 2, "3": 2, "5": 2}
+    assert all(row["hits"]["1"] <= row["hits"]["3"] <= row["hits"]["5"] for row in data["ranking"])
+
+
+def test_ablation_keeps_gains_and_losses_even_with_equal_totals():
+    default = [
+        {
+            "id": key,
+            "passed": passed,
+            "tokens": 7,
+            "tool_calls": 2,
+            "sources": [],
+            "outcome": "answered",
+        }
+        for key, passed in (("one", True), ("two", False))
+    ]
+    disabled = [dict(row, passed=not row["passed"], tokens=5) for row in default]
+    result = refinement(default, disabled)
+    assert result["gained"] == ["one"] and result["lost"] == ["two"]
+    assert result["disabled"] == {"passed": 1, "tokens": 5.0, "tools": 4}
+    with pytest.raises(ValueError, match="配对"):
+        refinement(default, disabled[::-1])

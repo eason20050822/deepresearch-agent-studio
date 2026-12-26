@@ -3,68 +3,21 @@
 from __future__ import annotations
 
 import asyncio
-import math
-import re
 import time
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import datetime, timezone
 from typing import Any, Protocol
 from uuid import uuid4
 
+from backend.privacy import public_copy
+
 
 class EventStore(Protocol):
     def append_event(self, trace_id: str, event: dict) -> dict:
         """持久化事件，返回包含递增 seq 的副本。"""
         ...
-
-
-# 不要仅按 token 子串过滤，否则 prompt_tokens 等正常计量也会消失。
-_PRIVATE_KEYS = {
-    "apikey",
-    "authorization",
-    "password",
-    "secret",
-    "token",
-    "accesstoken",
-    "refreshtoken",
-    "cookie",
-    "setcookie",
-    "privatekey",
-    "clientsecret",
-    "chainofthought",
-    "reasoningcontent",
-    "reasoning",
-    "traceback",
-}
-_SECRET_TEXT = re.compile(
-    r"(?i)\b(?:bearer\s+|basic\s+|sk-)[a-z0-9_.~+/=-]+"
-    r"|\b(?:api[_-]?key|access[_-]?token|password|secret)\s*[:=]\s*[^\s&]+"
-)
-
-
-def _public(value: Any, depth: int = 0) -> Any:
-    """复制为 JSON 安全快照。调用方只传动作摘要，不传原始模型推理或凭据。"""
-    if depth > 16:
-        return "[depth limit]"
-    if isinstance(value, Mapping):
-        result = {}
-        for key, item in value.items():
-            normalized = re.sub("[^a-z]", "", str(key).lower())
-            private = normalized in _PRIVATE_KEYS or normalized.endswith("apikey")
-            result[str(key)] = "[redacted]" if private else _public(item, depth + 1)
-        return result
-    if isinstance(value, (list, tuple)):
-        return [_public(item, depth + 1) for item in value]
-    if isinstance(value, str):
-        return _SECRET_TEXT.sub("[redacted]", value)
-    if isinstance(value, float) and not math.isfinite(value):
-        return None
-    if value is None or isinstance(value, (bool, int, float)):
-        return value
-    # 异常对象和 HTTP 客户端等的 repr 可能携带完整 URL、请求头或堆栈。
-    return "[unsupported]"
 
 
 class Span:
@@ -118,7 +71,7 @@ class TraceRecorder:
             "kind": kind,
             "at": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
             "elapsed_ms": self._elapsed(),
-            "data": _public(data),
+            "data": public_copy(data, trace=True),
         }
         return self.repository.append_event(self.trace_id, event)
 
@@ -142,7 +95,7 @@ class TraceRecorder:
             "name": name,
             "agent": agent,
             "kind": kind,
-            "inputs": _public(inputs or {}),
+            "inputs": public_copy(inputs or {}, trace=True),
             "started_ms": self._elapsed(),
         }
         self._write("span_start", {**common, "status": "running"})

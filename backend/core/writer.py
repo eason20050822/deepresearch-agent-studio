@@ -3,19 +3,21 @@
 from __future__ import annotations
 
 import re
+from collections import defaultdict
 
 from pydantic import Field, ValidationError
 
-from backend.core.intent import content_terms, relevance
+from backend.core.intent import relevance
 from backend.core.session import Session
 from backend.llm import LLMError
-from backend.models import Citation, Contract, Hit, Review
+from backend.models import Citation, Contract, Hit, Measurement, Review
 
 _INSTRUCTIONS = (
     "为研究报告安排证据顺序，并给出精炼的中文摘要与结论。返回 "
     '{"order":["片段ID"],"summary":{"text":"一句话","refs":["片段ID"]},'
     '"conclusion":{"text":"一句话","refs":["片段ID"]}}。'
-    "只能使用已核验原文，保留数字及口径，引用由系统编号。证据不足时省略相应字段。"
+    "text 必须逐字选取已核验片段中的完整原句，每句只引用对应的片段。"
+    "保留数字及口径，引用由系统编号。证据不足时省略相应字段。"
 )
 
 
@@ -40,30 +42,33 @@ def _split(text: str) -> tuple[str, str]:
     return _safe(sentences[0]), _safe(sentences[1]) if len(sentences) > 1 else ""
 
 
-def _ordered(question: str, hits: list[Hit]) -> list[Hit]:
-    """先覆盖不同的一手文献，再补充同文档其他段落。"""
+def _ordered(question: str, hits: list[Hit], preference: str = "") -> list[Hit]:
+    """每份文献先取最相关一段。偏好只调整可信证据的呈现次序，不改变核查结论。"""
     ranked = sorted(hits, key=lambda h: -relevance(question, h))
     distinct: dict[str, Hit] = {}
     for hit in ranked:
         distinct.setdefault(hit.doc_id, hit)
     first = list(distinct.values())
+    if re.search(r"最新优先|近期优先|按日期倒序", preference):
+        first.sort(
+            key=lambda h: h.published_at if h.published_at[:4].isdigit() else "", reverse=True
+        )
+    elif re.search(r"权威优先|优先权威|可信度优先", preference):
+        first.sort(key=lambda h: h.authority, reverse=True)
     return first + [h for h in ranked if h != distinct[h.doc_id]]
 
 
 def _statement(note: Statement | None, citations: list[Citation]) -> str:
-    """对可选的模型改写做保守检查。只能引用已知片段，出现新数字就回退到摘录。"""
+    """只接受完整原句。单纯词项重合不能识别在原句中插入一个“不”字。"""
     if not note:
         return ""
     by_id = {h.chunk_id: h for h in citations}
     if any(key not in by_id for key in note.refs):
         return ""
-    supporting = " ".join(by_id[key].text for key in note.refs)
-    numeric = r"\d+(?:\.\d+)?%?"
-    if set(re.findall(numeric, note.text)) - set(re.findall(numeric, supporting)):
-        return ""
-    terms = content_terms(note.text)
-    if not terms or len(terms & content_terms(supporting)) < 0.65 * len(terms):
-        return ""
+    for key in note.refs:
+        sentences = re.split(r"(?<=[。！？])", by_id[key].text)
+        if _safe(note.text) not in {_safe(sentence) for sentence in sentences}:
+            return ""
     refs = "".join(f"[{by_id[key].number}]" for key in dict.fromkeys(note.refs))
     return _safe(note.text) + refs
 
@@ -139,6 +144,46 @@ def _body(review: Review, citations: list[Citation], outline: Outline) -> list[s
     return parts
 
 
+async def _compare(session: Session, citations: list[Citation]) -> list[str]:
+    """仅在两个明确点名的对象具有同口径标注时复算。型号、单位均回查到原段落。"""
+    question = session.run.question.casefold()
+    if not re.search(r"对比|比较|相差|差异|差多少|高多少|compare", question):
+        return []
+    groups: dict[tuple, list[tuple[Measurement, Citation]]] = defaultdict(list)
+    for hit in citations:
+        for m in hit.measurements:
+            if not m.subject or m.subject.casefold() not in question:
+                continue
+            if m.subject in hit.text and f"{m.value:g} {m.unit}" in hit.text:
+                groups[m.metric, m.scope, m.unit].append((m, hit))
+    lines = []
+    for (metric, _, unit), rows in groups.items():
+        if len(rows) != 2:
+            continue
+        (a, left), (b, right) = sorted(rows, key=lambda row: -row[0].value)
+        if a.subject == b.subject or a.value == b.value:
+            continue
+        expression = f"{a.value:g} - {b.value:g}"
+        result = await session.tools.call(
+            "python_safe_calc", {"expression": expression}, agent="Writer"
+        )
+        if not result.ok:
+            continue
+        difference = result.data["result"]
+        session.trace.emit(
+            "calculation",
+            expression=expression,
+            result=difference,
+            unit=unit,
+            chunk_ids=[left.chunk_id, right.chunk_id],
+        )
+        lines.append(
+            f"- {metric}相差 {difference:g} {unit}。{a.subject}（{a.value:g} {unit}）"
+            f"高于 {b.subject}（{b.value:g} {unit}）。[{left.number}][{right.number}]"
+        )
+    return lines
+
+
 class WriterAgent:
     async def write(self, session: Session, review: Review) -> None:
         run = session.run
@@ -149,7 +194,11 @@ class WriterAgent:
             hits = [session.evidence[key] for key in ids]
             run.outcome = "conflict"
         else:
-            hits = _ordered(run.question, [session.evidence[c.chunk_id] for c in review.accepted])
+            hits = _ordered(
+                run.question,
+                [session.evidence[c.chunk_id] for c in review.accepted],
+                session.preference,
+            )
             run.outcome = ("partial" if review.feedback else "answered") if hits else "abstained"
             if review.calculation_verified:
                 run.outcome = "answered"
@@ -172,7 +221,10 @@ class WriterAgent:
         run.citations = [
             Citation(number=i, **evidence[key].model_dump()) for i, key in enumerate(ordered, 1)
         ]
-        sections = [f"# {_safe(run.question)}", *_body(review, run.citations, outline)]
+        body = _body(review, run.citations, outline)
+        if not conflicts and (differences := await _compare(session, run.citations)):
+            body[2:2] = ["## 同口径差值复算", "\n".join(differences)]
+        sections = [f"# {_safe(run.question)}", *body]
         if session.calculations:
             sections.extend(
                 [

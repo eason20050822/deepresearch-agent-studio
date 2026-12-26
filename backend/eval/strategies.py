@@ -109,11 +109,13 @@ async def _single(engine: ResearchEngine, session: Session) -> None:
 
 
 async def execute_strategy(
-    engine: ResearchEngine, strategy: str, question: str, failures: int
+    engine: ResearchEngine, strategy: str, question: str, failures: int, *, max_reflections: int = 2
 ) -> Run:
     if strategy not in ARCHITECTURES:
         raise ValueError("未知实验架构")
-    request = RunRequest(question=question, mode="offline", web=False)
+    request = RunRequest(
+        question=question, mode="offline", web=False, max_reflections=max_reflections
+    )
     session = engine.prepare(request, failures=failures)
     if strategy == "multi":
         return await engine.execute(session, raise_errors=True)

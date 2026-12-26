@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import json
-import re
 import sqlite3
 from pathlib import Path
 from threading import Lock
-from typing import Any
+
+from backend.privacy import public_copy, redact_text
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs (
@@ -28,48 +28,15 @@ CREATE TABLE IF NOT EXISTS memory (
 );
 """
 
-_MASK = "[REDACTED]"
-# 保留 prompt_tokens、token_budget 等计量字段。兼容 apiKey、X-API-Key、OPENAI_API_KEY。
-_SECRET_FIELD = re.compile(
-    r"(?:apikey|authorization|password|secret|accesstoken|refreshtoken|apitoken|"
-    r"authtoken|authkey|privatekey|cookie|credentials)$|^(?:auth|token)$"
-)
-_INLINE_SECRET = re.compile(
-    r"""(?i)\bbearer\s+[\w.+/=-]+|authorization:\s*basic\s+\S+|(?<![a-z0-9])sk-[a-z0-9_-]{8,}"""
-    r"""|(?<![a-z0-9])(?:api[_-]?key|access[_-]?token|token|password|secret)"""
-    r"""["']?\s*[:=]\s*["']?[^\s&"',}]+|(?<=://)[^/\s:@]+:[^/\s@]+@"""
-)
-
-
-def _secret_field(name: str) -> bool:
-    return bool(_SECRET_FIELD.search(re.sub("[^a-z0-9]", "", name.lower())))
-
-
-def _redact(value: Any, name: str = "") -> Any:
-    """在序列化之前脱敏，避免敏感字段进入主库、WAL 或 SSE 的返回值。"""
-    if _secret_field(name):
-        return _MASK
-    if isinstance(value, dict):
-        clean = {str(k): _redact(v, str(k)) for k, v in value.items()}
-        # memory_read_write 的工具入参也会写入 Trace，键名可能是用户指定的。
-        if "value" in value and _secret_field(str(value.get("key", ""))):
-            clean["value"] = _MASK
-        return clean
-    if isinstance(value, (list, tuple)):
-        return [_redact(item) for item in value]
-    if isinstance(value, str):
-        return _INLINE_SECRET.sub(_MASK, value)
-    return value
-
 
 def _encode(data: dict) -> str:
     # 不接受 NaN/Infinity，浏览器 JSON.parse 也无法解析它们。
-    return json.dumps(_redact(data), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    return json.dumps(public_copy(data), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
 
 
 def _identifier(name: str) -> str:
     # 标识符会单独写入索引列，不能只对 JSON 内容脱敏。
-    if not isinstance(name, str) or not name.strip() or _redact(name) != name:
+    if not isinstance(name, str) or not name.strip() or redact_text(name) != name:
         raise ValueError("标识符不能为空或包含凭证")
     return name
 
@@ -152,7 +119,7 @@ class Repository:
     def put_memory(self, key: str, value: str) -> None:
         """偏好以键覆盖，重新分配行号使最近更新的偏好排在最前。"""
         key = _identifier(key)
-        safe_value = _redact(value, key)
+        safe_value = public_copy(value, key)
         with self._lock, self._db:
             self._db.execute(
                 "INSERT OR REPLACE INTO memory(name, value) VALUES (?, ?)", (key, safe_value)

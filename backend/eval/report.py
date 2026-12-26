@@ -207,6 +207,54 @@ def _bad_cases(cases: dict[str, dict[str, dict]]) -> str:
     )
 
 
+def _diagnostics(results: dict) -> str:
+    retrieval = results["retrieval"]
+    names = {"bm25": "BM25", "vector": "Vector", "rrf": "RRF", "hybrid": "Hybrid"}
+    count = retrieval["targets"]
+    methods = []
+    misses = []
+    for row in retrieval["ranking"]:
+        method = names[row["mode"]]
+        methods.append([method, *(f"{n}/{count}（{n / count:.1%}）" for n in row["hits"].values())])
+        for miss in row["misses"]:
+            targets = "、".join(miss["missing"])
+            returned = "、".join(miss["returned"])
+            misses.append(
+                f"- {method} 在 {miss['id']} 的前五名中缺少 `{targets}`。实际返回 `{returned}`。"
+            )
+    rankings = _table(["原题直接检索", "Recall@1", "Recall@3", "Recall@5"], methods)
+    pair = results["refinement"]
+    rows = []
+    for mode, label in (("disabled", "禁用补查"), ("default", "允许补查")):
+        s = pair[mode]
+        rows.append(
+            [label, f"{s['passed']}/{pair['total']}", f"{s['tokens']:,.1f}", str(s["tools"])]
+        )
+    costs = _table(["多智能体设置", "通过题数", "每题估算 Token", "工具调用总数"], rows)
+    changed = (
+        f"开启后新增通过 {len(pair['gained'])} 题，新增失败 {len(pair['lost'])} 题。"
+        if pair["gained"] or pair["lost"]
+        else "两种设置逐题通过情况一致。这批数据不能证明额外补查提高了完成率。"
+    )
+    return f"""### 原始查询在第几名找到了证据？
+
+取有原文标注的 {retrieval["questions"]} 题，逐题按文档和段号去重，得到 {count} 个目标段落。对原始问题直接检索，统计前 K 个候选覆盖的目标段落总数除以 {count}。无答案题不进分母。这里不拆分问题、不注入工具故障。
+
+{rankings}
+
+{chr(10).join(misses) or "四条路径均在前五名内找到全部标注段落。"}
+
+可以在「知识库与工具」粘贴原题复查。最终研报还会使用子问题检索，原题的一个排名不足以判断整条任务是否成功。标注只列出出题时使用的段落，未标注的片段也可能相关。
+
+### 保留核查，只关闭补查会怎样？
+
+主对照之外，额外执行 {pair["total"]} 次独立研究。保持题目、规划、索引、核查、工具故障和写作路径不变，仅将 `max_reflections` 从 2 调为 0。单次工具失败后的退避重试照常启用。对照明细保存在 JSON 的 `refinement.cases`。
+
+{costs}
+
+{changed} 关闭补查仍然保留 Critic 的拒答和冲突判定，因此这项实验无法单独衡量核查器的贡献。"""
+
+
 def render_report(results: dict) -> str:
     """与 results.json 使用同一次运行的分子、分母、原始输出和计时。"""
     by_id = {a["id"]: a for a in results["architectures"]}
@@ -256,7 +304,7 @@ def render_report(results: dict) -> str:
 
 1. **任务完成率**按通过题数除以全部题数。需要运行完成、正文非空、行为符合预期、所有标注事实均命中，且已写出的角标都有效。允许无角标基线按答案内容过关。
 2. **关键事实召回率**按全体命中事实数除以全体标注事实数。评分器去除标题、来源列表等内容，忽略大小写与空白。每条事实的所有词组都要出现，组内可匹配任一备选表达。拒答题没有标注事实。
-3. **引用溯源准确率**按有效角标出现次数除以全部正文角标出现次数。编号应唯一对应工具实际返回的原始片段，元数据应与索引一致，引用处陈述应受原文支持。冲突归纳句单独检查同口径异值。该指标不衡量未加引用的陈述比例。
+3. **引用溯源准确率**按有效角标出现次数除以全部正文角标出现次数。编号应唯一对应工具实际返回的原始片段，元数据应与索引一致，引用处陈述应受原文支持。冲突归纳句单独检查同主体同口径异值。差值复算句要求两个已标注的不同主体使用同一指标、口径和单位，评分器再用十进制算术验证方向和数值。该指标不衡量未加引用的陈述比例。
 4. **幻觉拦截与拒答率**只统计冲突和无答案题。冲突题须保留两方事实并指出分歧。拒答题须明确说明资料不足，且不能补写题目没有的数字。
 5. **工具故障自愈率**只统计注入且实际观测到故障的题目。需通过重试或降级拿到有效片段，并且最终通过该题。
 6. **平均延迟**按每题 `perf_counter_ns` 实测耗时换算成毫秒后取算术平均。计时包含模型决策、工具重试与轨迹写入，排除建索引、建空表和判分。线程调度、退避等待和机器负载会影响结果。
@@ -278,7 +326,11 @@ def render_report(results: dict) -> str:
 
 {_bad_cases(cases)}
 
-## 6. 复现与适用范围
+## 6. 检索诊断与补查消融
+
+{_diagnostics(results)}
+
+## 7. 复现与适用范围
 
 在仓库根目录、已安装依赖的 Python 环境中运行以下命令，刷新 JSON 和本报告。
 
@@ -291,7 +343,7 @@ python -m backend.eval.run_benchmark
 | 题集 | `{results["dataset_sha256"]}` |
 | 语料 | `{results["corpus_sha256"]}` |
 
-先核对输入摘要，再比较相同题号的 `missed`、`sources` 和 `report`。可沿[评分器](../backend/eval/metrics.py)的 `score_case` 逐项检查。
+运行 `python -m backend.eval.run_benchmark --check` 可只读复测。程序会逐题比较结果，忽略运行环境、生成时间和机器耗时。可沿[评分器](../backend/eval/metrics.py)的 `score_case` 或[诊断脚本](../backend/eval/diagnostics.py)逐项检查。
 
 题集由本地资料构建，适合回归测试。词组可能出现在错误语境中，逐字引用也无法保证来源本身正确。模拟冲突的指标和口径已有结构化标注。要判断泛化能力，下一步应冻结实现，补充独立盲测题，人工核验未引用的断言，并在固定模型、预算和多次重复实验下复测。
 """

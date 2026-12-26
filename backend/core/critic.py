@@ -15,6 +15,7 @@ from backend.core.intent import (
     missing_entities,
     relevance,
 )
+from backend.core.scope import scope_gaps
 from backend.core.session import Session
 from backend.llm import LLMError
 from backend.models import Claim, Contract, Feedback, Hit, Review
@@ -37,16 +38,16 @@ def detect_conflicts(hits: list[Hit]) -> list[Feedback]:
     groups = defaultdict(dict)
     for hit in hits:
         for value in hit.measurements:
-            key = (value.metric, value.scope, value.unit)
+            key = (value.subject, value.metric, value.scope, value.unit)
             groups[key][hit.chunk_id] = value.value
     found = []
-    for (metric, scope, unit), rows in groups.items():
+    for (subject, metric, scope, unit), rows in groups.items():
         if len(set(rows.values())) > 1:
             numbers = "、".join(f"{value:g} {unit}" for value in sorted(set(rows.values())))
             found.append(
                 Feedback(
                     issue="conflict",
-                    reason=f"{scope} 的{metric}出现互斥数值（{numbers}），需要原始明细或独立复核。",
+                    reason=f"{subject}{scope} 的{metric}出现互斥数值（{numbers}），需要原始明细或独立复核。",
                     query=f"{scope} {metric} 核验",
                     chunk_ids=list(rows),
                 )
@@ -94,6 +95,7 @@ def check_evidence(session: Session) -> Review:
     accepted: dict[str, Claim] = {}
     subjects = facets(question, session.index.documents)
     by_id = {doc.id: doc for doc in session.index.documents}
+    topics = {doc.topic for doc in by_id.values() if set(subjects).intersection(doc.keywords)}
     for claim in session.claims:
         hit = evidence.get(claim.chunk_id)
         if not is_grounded(claim, hit):
@@ -111,8 +113,9 @@ def check_evidence(session: Session) -> Review:
         assert hit is not None
         known = by_id.get(hit.doc_id)
         tied = known and set(subjects).intersection(known.keywords)
-        related = len(content_terms(question) & content_terms(hit.text + hit.title))
-        if not tied and subjects and related < 2 and not hit.measurements:
+        # 仅年份、泛用动词或相同单位匹配时，禁止把无关领域文献引进结论。
+        mention = any(compact(term) in compact(hit.text + hit.title) for term in subjects)
+        if (subjects and not (tied or mention)) or (known and topics and known.topic not in topics):
             continue
         if relevance(question, hit) > 0 or any(t.startswith("~") for t in hit.matched_terms):
             accepted.setdefault(claim.chunk_id, claim)
@@ -126,9 +129,12 @@ def check_evidence(session: Session) -> Review:
                 query=question,
             )
         )
-    review.feedback.extend(detect_conflicts(list(evidence.values())))
     hits = [evidence[key] for key in accepted]
-    missing = missing_entities(question, hits)
+    missing = list(
+        dict.fromkeys(
+            missing_entities(question, hits) + scope_gaps(question, hits, subjects, by_id)
+        )
+    )
     # 专名和年份缺失时，相关背景资料不能充当所求事实。例如后一年发布的年报
     # 不会自动成为后一年度的销量，检查以正文和标题为准。
     if missing:
@@ -139,6 +145,14 @@ def check_evidence(session: Session) -> Review:
     if not hits or _coverage(question, hits) < (0.16 if subjects else 0.34):
         review.feedback.append(_gap(question, "当前证据不足以回答原问题，需要补查具体对象和指标。"))
         return review
+
+    # 先核对用户指定的范围，再报告范围内的冲突。不同型号的冲突与当前课题无关。
+    # 只要被选中的测量在观察池里有同口径反证，即使模型漏选了反证也不能放行。
+    review.feedback.extend(
+        conflict
+        for conflict in detect_conflicts(list(evidence.values()))
+        if any(key in accepted for key in conflict.chunk_ids)
+    )
 
     # 对有多个具名对象的比较，每个角度至少应有一个能回溯到该主题的片段。
     for subject in subjects[:6]:

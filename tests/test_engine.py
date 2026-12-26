@@ -202,6 +202,50 @@ async def test_cancel_during_approval_closes_waiting_state(engine):
     )
 
 
+async def test_cancel_during_stream_limits_history_to_published_content(engine, monkeypatch):
+    session = engine.prepare(offline("RRF 如何融合名次？"))
+    published = asyncio.Event()
+    emit = session.trace.emit
+
+    def observe(kind, **data):
+        result = emit(kind, **data)
+        if kind == "report_delta":
+            published.set()
+        return result
+
+    monkeypatch.setattr(session.trace, "emit", observe)
+    job = asyncio.create_task(engine.execute(session, stream_delay=1))
+    await asyncio.wait_for(published.wait(), timeout=4)
+    job.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await job
+    trace_id = session.run.trace_id
+    (delta,) = records(engine.repository.events(trace_id), "report_delta")
+    saved = engine.repository.get_run(trace_id)
+    assert saved["state"] == "FAILED" and saved["report"] == delta["text"]
+    assert saved["citations"] and not engine.repository.get_memory("research:" + trace_id)
+
+
+async def test_secret_crossing_chunk_boundary_is_redacted_before_streaming(engine, monkeypatch):
+    marker = "sk-" + "illustrativefakedata"
+    session = engine.prepare(offline(f"RRF 如何融合名次？ {marker}"))
+    assert marker not in session.run.question
+    original = engine.writer.write
+
+    async def write_with_marker(s, review):
+        await original(s, review)
+        # 故意安排在第一片与第二片交界处，逐片正则均无法识别。
+        s.run.report = "A" * 81 + " " + marker + " " + s.run.report
+
+    monkeypatch.setattr(engine.writer, "write", write_with_marker)
+    run = await engine.execute(session, raise_errors=True)
+    events = engine.repository.events(run.trace_id)
+    report = "".join(e["text"] for e in records(events, "report_delta"))
+    assert report == engine.repository.get_run(run.trace_id)["report"] == run.report
+    assert marker not in report and marker not in str(events)
+    assert "[REDACTED]" in report
+
+
 async def test_critic_gap_triggers_new_lookup_before_writer(engine, monkeypatch):
     # 给首次检索注入空结果，后续轮次仍从真实索引取证。
     original = engine.researcher.research

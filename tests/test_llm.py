@@ -65,6 +65,8 @@ def test_endpoint_and_key_stay_paired(isolated_env, monkeypatch):
     assert own.api_key.get_secret_value() == "own-key"
     monkeypatch.setenv("OPENAI_API_KEY", "process-key")
     assert LLMConfig.from_env().base_url == "https://unrelated.example"
+    # 页面的临时密钥不能被默默发往宿主机已有的其他网关。
+    assert LLMConfig.from_env(api_key="temporary-key").base_url == "https://api.openai.com/v1"
 
 
 @pytest.mark.parametrize(

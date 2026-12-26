@@ -26,12 +26,16 @@ const pages = [
 ] as const
 type Page = typeof pages[number]['id']
 const repository = 'https://github.com/eason20050822/deepresearch-agent-studio'
-const readRoute = () => pages.find(p => location.hash === '#/' + p.id)?.id ?? 'studio'
+function readRoute() {
+  const [path, query] = location.hash.split('?', 2)
+  const page: Page = pages.find(p => path === '#/' + p.id)?.id ?? 'studio'
+  return {page, params: new URLSearchParams(query)}
+}
 const Loading = () => <div className="studio-loading" role="status"><LoaderCircle className="spin" size={20}/>加载中</div>
 
 export default function App() {
   const s = useResearch()
-  const [page, setPage] = useState<Page>(readRoute)
+  const [{page, params}, setRoute] = useState(readRoute)
   const [role, setRole] = useState('')
   const [dialog, setDialog] = useState<'settings' | 'history' | null>(null)
   const [connected, setConnected] = useState<boolean | null>(null)
@@ -41,7 +45,7 @@ export default function App() {
 
   useEffect(() => {
     const change = () => {
-      setPage(readRoute())
+      setRoute(readRoute())
       window.scrollTo({ top: 0 })
     }
     window.addEventListener('hashchange', change)
@@ -74,7 +78,7 @@ export default function App() {
     if (mode === 'real' && !s.settings.api_key && !s.settings.base_url) onSettings()
   }
   const approval = s.approval && data?.run.plan
-  const resume = s.phase === 'paused' && s.hitl && s.data?.run.state === 'PLANNING'
+  const resume = s.phase === 'paused' && s.hitl && data?.run.plan && data.run.state === 'PLANNING'
   const waiting = data?.run.awaiting_approval || resume
 
   return (
@@ -144,8 +148,10 @@ export default function App() {
               <AgentGraph research={s} onRole={goToTrace} full/>
               <TraceView run={data.run} events={data.events} focus={role}/>
             </div> : <Loading/>)}
-          {page === 'eval' && <EvalView local={local && connected === true}/>}
-          {page === 'knowledge' && <KnowledgeView local={local && connected === true} onSettings={onSettings}/>}
+          {page === 'eval' && <EvalView local={local && connected === true}
+            diagnostics={params.get('lab') === 'diagnostics'} caseId={params.get('case') ?? ''}/>}
+          {page === 'knowledge' && <KnowledgeView local={local && connected === true}
+            initialQuery={params.get('q')?.trim().slice(0, 600)} onSettings={onSettings}/>}
         </Suspense>
       </main>
       {dialog === 'settings' && <Settings research={s} onClose={close}/>}

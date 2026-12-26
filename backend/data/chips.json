@@ -32,6 +32,10 @@
     "authority": 0.97,
     "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi325x.html",
     "source": "AMD Instinct 产品规格",
+    "measurements": [
+      {"subject": "MI325X", "metric": "HBM 容量", "scope": "单加速器标称规格", "value": 256, "unit": "GB", "paragraph": 1},
+      {"subject": "MI325X", "metric": "内存带宽", "scope": "单加速器标称规格", "value": 6, "unit": "TB/s", "paragraph": 1}
+    ],
     "keywords": [
       "AMD",
       "MI325X",
@@ -58,6 +62,10 @@
     "authority": 0.96,
     "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/",
     "source": "Google · Ironwood 发布说明",
+    "measurements": [
+      {"subject": "Ironwood", "metric": "HBM 容量", "scope": "单加速器标称规格", "value": 192, "unit": "GB", "paragraph": 1},
+      {"subject": "Ironwood", "metric": "内存带宽", "scope": "单加速器标称规格", "value": 7.37, "unit": "TB/s", "paragraph": 1}
+    ],
     "keywords": [
       "Google",
       "Ironwood",

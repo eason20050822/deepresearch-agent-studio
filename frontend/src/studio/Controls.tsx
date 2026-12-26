@@ -95,7 +95,7 @@ export default function Controls({ research: s, onSettings, onHistory, onTrace, 
         </div>
         <div className="mode-picker">
           <selected.icon size={17}/><b>{selected.label}</b>
-          <span>{selected.hint}</span><ChevronDown size={15}/>
+          <span>{s.mode !== 'replay' && s.settings.web ? '联网补查已开' : selected.hint}</span><ChevronDown size={15}/>
           <select aria-label="运行模式" value={s.mode} disabled={s.busy} onChange={e => onMode(e.target.value as Mode)}>
             {modeList.map(m => <option key={m.id} value={m.id}>{m.label} · {m.hint}</option>)}
           </select>

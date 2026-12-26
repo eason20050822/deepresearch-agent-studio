@@ -6,6 +6,7 @@ import re
 from collections.abc import Iterable
 
 from backend.models import Document, Hit
+from backend.rag.text import STOP_WORDS
 
 # 用于查出未覆盖的明确实体，例如用户指定的型号、年份、引号中的专名。
 _LATIN = re.compile(r"[A-Za-z][A-Za-z0-9@^./_+-]*[A-Za-z0-9]|20\d\d(?=\s*年)")
@@ -15,7 +16,27 @@ _MEASURE = re.compile(
     r"\s*(?:=|为|是)?\s*\d+(?:\.\d+)?"
 )
 _PRIVATE = re.compile(r"本公司|本团队|本校|我司|我校|我院|我们(?:公司|团队|内部|自己的)|本人的?")
-_COMMON = {"ai", "llm", "llms", "agent", "agents", "vs", "and", "or", "the", "top", "api"}
+_COMMON = STOP_WORDS | {
+    "ai",
+    "llm",
+    "llms",
+    "agent",
+    "agents",
+    "vs",
+    "top",
+    "api",
+    "do",
+    "explain",
+    "can",
+    "did",
+    "using",
+    "are",
+    "was",
+    "please",
+    "why",
+    "would",
+    "should",
+}
 _GENERIC = {"答案", "研究", "工具", "事实", "时间", "方法", "机制", "比较", "实验", "结论", "关键"}
 
 
@@ -63,7 +84,14 @@ def facets(question: str, documents: list[Document]) -> list[str]:
 def missing_entities(question: str, hits: list[Hit]) -> list[str]:
     """严格核对显式约束，年份须见于所述事实，网页的发布日期无法替代。"""
     all_text = compact(" ".join(f"{h.text} {h.title} {h.source}" for h in hits))
-    requested = _LATIN.findall(question) + _QUOTED.findall(question) + _PRIVATE.findall(question)
+    # 专名、缩写和型号是强约束。英文问句里的普通词不应逐个要求逐字复现。
+    english = not re.search("[一-鿿]", question)
+    explicit = [
+        token
+        for token in _LATIN.findall(question)
+        if not english or token.isupper() or any(c.isdigit() or c.isupper() for c in token[1:])
+    ]
+    requested = explicit + _QUOTED.findall(question) + _PRIVATE.findall(question)
     missing = [
         term
         for term in dict.fromkeys(requested)

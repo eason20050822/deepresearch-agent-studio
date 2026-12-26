@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from decimal import Decimal
 
 from backend.models import Hit, Run, State
 from backend.rag import HybridIndex
@@ -108,7 +109,7 @@ def _conflict_supported(text: str, hits: list[Hit]) -> bool:
     if len(hits) < 2 or any(not h.measurements for h in hits):
         return False
     measures = [m for hit in hits for m in hit.measurements]
-    if len({(m.metric, m.scope, m.unit) for m in measures}) != 1:
+    if len({(m.subject, m.metric, m.scope, m.unit) for m in measures}) != 1:
         return False
     values = {m.value for m in measures}
     if len(values) < 2:
@@ -124,6 +125,28 @@ def _conflict_supported(text: str, hits: list[Hit]) -> bool:
     return all(_contains(text, part) for part in facts) and set(re.findall(numbers, text)) <= set(
         re.findall(numbers, "".join(facts))
     )
+
+
+def _difference_supported(text: str, hits: list[Hit]) -> bool:
+    """复算句用两段证据共同支撑。独立检查被减数、减数、单位、方向和十进制差值。"""
+    if len(hits) != 2 or "相差" not in text:
+        return False
+    for left in hits[0].measurements:
+        for right in hits[1].measurements:
+            if not left.subject or not right.subject or left.subject == right.subject:
+                continue
+            key = (left.metric, left.scope, left.unit)
+            if key != (right.metric, right.scope, right.unit) or left.value <= right.value:
+                continue
+            diff = Decimal(str(left.value)) - Decimal(str(right.value))
+            unit = left.unit
+            expected = (
+                f"{left.metric}相差{diff.normalize():f}{unit}。"
+                f"{left.subject}（{left.value:g}{unit}）高于{right.subject}（{right.value:g}{unit}）"
+            )
+            if text == _compact(expected):
+                return True
+    return False
 
 
 def _citations(
@@ -149,7 +172,7 @@ def _citations(
             refs = [int(value) for value in re.findall(r"\d+", group[0])]
             total += len(refs)
             support = [verified[n] for n in refs if n in verified]
-            if _conflict_supported(statement, support):
+            if _conflict_supported(statement, support) or _difference_supported(statement, support):
                 valid += len(support)
             elif statement:
                 valid += sum(_contains(_compact(h.text), statement) for h in support)

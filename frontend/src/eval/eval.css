@@ -20,6 +20,35 @@
 .ev-empty { padding: 30px var(--ev-gutter); text-align: center; color: var(--muted) }
 .ev-empty button { margin-left: 8px; color: var(--accent) }
 
+/* 检索覆盖与反思开销使用各自的分母，配对实验不混入主榜。 */
+.ev-diagnostics {
+  display: grid; grid-template-columns: 1fr 1fr; padding: 22px 0; font-size: 13px;
+  color: var(--text); line-height: 1.65
+}
+.ev-diagnostics section { min-width: 0; padding: 0 var(--ev-gutter) }
+.ev-diagnostics section + section { border-left: 1px solid var(--line) }
+.ev-diagnostics p { margin: 10px 0; color: var(--muted); font-size: 12px }
+.ev-diagnostics table { width: 100%; text-align: right; margin: 14px 0; font-size: 13px }
+.ev-diagnostics :is(th, td) { padding: 8px 4px; font-weight: 500; border-bottom: 1px solid var(--line-soft) }
+.ev-diagnostics td { font-family: var(--mono) }
+.ev-diagnostics thead { background: var(--surface); color: var(--muted); font-size: 12px }
+.ev-diagnostics th:first-child { text-align: left; padding-left: 10px }
+.ev-diagnostics :is(td, th):last-child { padding-right: 10px }
+.ev-ranking > div { display: grid; grid-template-columns: 60px 1fr 48px 54px; align-items: center; gap: 10px; padding: 4px 0 }
+.ev-ranking code, .ev-ranking strong { font: 12px var(--mono); text-align: right }
+.ev-ranking code { color: var(--muted) }
+.ev-ranking span, .ev-ranking i { background: var(--line); display: block; height: 7px; border-radius: 4px }
+.ev-miss { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-size: 12px; margin-top: 10px }
+.ev-miss:hover { text-decoration: underline }
+.ev-case { scroll-margin-top: 88px }
+@media (max-width: 920px) {
+  .ev-diagnostics { grid-template-columns: minmax(0, 1fr); gap: 16px }
+  .ev-diagnostics section + section { padding-top: 16px; border: 0; border-top: 1px solid var(--line) }
+  .ev-diagnostics table, .ev-diagnostics thead { font-size: 11px }
+  .ev-diagnostics h2 { font-size: 15px }
+  .ev-case { scroll-margin-top: 120px }
+}
+
 /* 比率和资源消耗分开绘制，避免把不同单位放到一条数轴上。 */
 .ev-overview-head, .ev-matrix-head { padding: 18px var(--ev-gutter) 0 }
 .ev-legend { gap: clamp(5px, 1.2vw, 16px); font-size: 13px; font-weight: 600 }

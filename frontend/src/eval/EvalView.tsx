@@ -1,9 +1,10 @@
-import { Download, Info, RotateCcw } from 'lucide-react'
+import { Download, Info, RotateCcw, SlidersHorizontal } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { api, demo } from '../lib/transport'
 import type { Benchmark } from '../types'
 import Charts from './Charts'
 import CaseMatrix from './CaseMatrix'
+import Diagnostics from './Diagnostics'
 import './eval.css'
 
 function download(data: Benchmark) {
@@ -30,7 +31,9 @@ function Method({data}: {data: Benchmark}) {
   </section>
 }
 
-export default function EvalView({ local }: { local: boolean }) {
+interface Props { local: boolean; diagnostics: boolean; caseId: string }
+
+export default function EvalView({ local, diagnostics, caseId }: Props) {
   const [data, setData] = useState<Benchmark | null>(null)
   const [error, setError] = useState('')
   const [revision, setRevision] = useState(0)
@@ -71,6 +74,11 @@ export default function EvalView({ local }: { local: boolean }) {
       {data && <div className="ev-actions">
         {local && <button className="icon-btn" title="重新加载评测结果" aria-label="重新加载评测结果"
           onClick={() => setRevision(n => n + 1)}><RotateCcw size={15} /></button>}
+        {data.retrieval && data.refinement && <a className="btn" aria-expanded={diagnostics}
+          aria-controls={diagnostics ? 'ev-diagnostics' : undefined}
+          href={diagnostics ? '#/eval' : '#/eval?lab=diagnostics'}>
+          <SlidersHorizontal size={15}/>检索与消融
+        </a>}
         <button className="btn" aria-expanded={method} aria-controls={method ? 'ev-method' : undefined}
           onClick={() => setMethod(!method)}><Info size={15} />评分口径</button>
         <button className="btn" onClick={() => download(data)}><Download size={15} />导出 JSON</button>
@@ -80,8 +88,9 @@ export default function EvalView({ local }: { local: boolean }) {
       {error}<button onClick={() => setRevision(n => n + 1)}>重试</button>
     </section> : data ? <>
       {method && <Method data={data} />}
+      {diagnostics && data.retrieval && data.refinement && <Diagnostics data={data}/>}
       <Charts architectures={data.architectures} />
-      <CaseMatrix architectures={data.architectures} />
+      <CaseMatrix key={caseId} architectures={data.architectures} initialCase={caseId}/>
     </> : <div className="panel ev-empty" role="status">正在读取评测结果…</div>}
   </div>
 }

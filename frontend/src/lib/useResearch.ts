@@ -183,8 +183,8 @@ export function useResearch() {
   const switchMode = (next: Mode) => {
     setError('')
     setMode(next)
-    if (next === 'replay' && manifest && !manifest.examples.some(e => e.question === question)) {
-      void pick(manifest.examples[0])
+    if (next === 'replay' && manifest) {
+      void pick(manifest.examples.find(e => e.question === question.trim()) ?? manifest.examples[0])
     }
   }
 

@@ -38,6 +38,15 @@ class RunManager:
             return
         timestamp = utc_now()
         trace_id = snapshot["trace_id"]
+        if snapshot["state"] == State.SYNTHESIZING.value:
+            # 进程异常退出时，最后的快照可能早于已推送的报告。只重建持久化过的内容。
+            events = self.repository.events(trace_id)
+            snapshot["report"] = "".join(
+                e["data"]["text"] for e in events if e["kind"] == "report_delta"
+            )
+            for e in events:
+                if e["kind"] == "sources":
+                    snapshot["citations"] = e["data"]["citations"]
         snapshot.update(
             state=State.FAILED.value,
             outcome="failed",

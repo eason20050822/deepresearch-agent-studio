@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Preference(Contract):
-    value: str = Field(min_length=1, max_length=500)
+    value: str = Field(max_length=500, description="传入空字符串可清除偏好")
 
 
 def create_app(

@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { Check, ChevronDown, CircleCheck, CircleX, Search, TriangleAlert, X } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { ArrowUpRight, Check, ChevronDown, CircleCheck, CircleX, Search, TriangleAlert, X } from 'lucide-react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { Architecture, CaseResult } from '../types'
@@ -61,6 +61,9 @@ function Review({items, preferred}: {items: Group[]; preferred: string}) {
             : <Check size={16} color="var(--accent)" aria-label="命中" />}
           <span>{f.label}<code>{f.doc_id} · 第 {f.paragraph} 段</code></span>
         </div>)}
+        <a className="ev-miss" href={'#/knowledge?q=' + encodeURIComponent(r.question)}>
+          对比原题的四路检索 <ArrowUpRight size={14}/>
+        </a>
       </section>
     </div>
     <details className="ev-answer" key={active.strategy}>
@@ -78,12 +81,15 @@ function Review({items, preferred}: {items: Group[]; preferred: string}) {
   </div>
 }
 
-export default function CaseMatrix({architectures}: {architectures: Architecture[]}) {
+export default function CaseMatrix({architectures, initialCase}: {architectures: Architecture[]; initialCase: string}) {
   const [tier, setTier] = useState<Tier>('all')
   const [search, setSearch] = useState('')
   const [errorsOnly, setErrorsOnly] = useState(false)
   const [failedIn, setFailedIn] = useState('all')
-  const [expanded, setExpanded] = useState('')
+  const [expanded, setExpanded] = useState(initialCase)
+  useEffect(() => {
+    if (initialCase) document.getElementById('ev-detail-' + initialCase)?.parentElement?.scrollIntoView()
+  }, [initialCase])
   // 题号是稳定标识。切换本地与演示数据、改变用例顺序后仍逐题对应。
   const rows = useMemo(() => architectures[0].cases.map(({id}) =>
     architectures.map(a => ({ strategy: a.id, result: a.cases.find(c => c.id === id)! })),
