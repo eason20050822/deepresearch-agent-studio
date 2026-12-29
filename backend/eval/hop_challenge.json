@@ -1,0 +1,325 @@
+[
+  {
+    "id": "H01",
+    "tier": "hop",
+    "topic": "literature",
+    "question": "Whisper 仓库关于语音识别的论文编号是什么？跨语言训练音频合计多长时间？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "预印本编号",
+        "doc_id": "repo-whisper",
+        "paragraph": 1,
+        "terms": [
+          "2212.04356"
+        ]
+      },
+      {
+        "label": "监督时长",
+        "doc_id": "abs-221204356",
+        "paragraph": 1,
+        "terms": [
+          "68万小时|680000小时|680,000小时|680000hours|680,000hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H02",
+    "tier": "hop",
+    "topic": "literature",
+    "question": "追溯 BERT 仓库所列的原作，给出预印本编号、通用语言理解评测的综合得分及绝对提升。",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "预印本编号",
+        "doc_id": "repo-bert",
+        "paragraph": 1,
+        "terms": [
+          "1810.04805"
+        ]
+      },
+      {
+        "label": "GLUE 分数与增幅",
+        "doc_id": "abs-181004805",
+        "paragraph": 1,
+        "terms": [
+          "GLUE",
+          "80.5%|80.5％",
+          "7.7个百分点|7.7%point|7.7pp"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H03",
+    "tier": "hop",
+    "topic": "literature",
+    "question": "Faiss 仓库里十亿级近邻搜索一文的编号是什么？选取最小若干项的内核最高用到了理论算力的几成？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "预印本编号",
+        "doc_id": "repo-faiss",
+        "paragraph": 1,
+        "terms": [
+          "1702.08734"
+        ]
+      },
+      {
+        "label": "选择内核峰值比例",
+        "doc_id": "abs-170208734",
+        "paragraph": 1,
+        "terms": [
+          "55%|55％|五成半|5.5成"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H04",
+    "tier": "hop",
+    "topic": "literature",
+    "question": "沿 vLLM 仓库的分页管理论文入口查证，预印本编号是什么？响应时间持平时单位时间处理量的改善区间是多少？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "预印本编号",
+        "doc_id": "repo-vllm",
+        "paragraph": 1,
+        "terms": [
+          "2309.06180"
+        ]
+      },
+      {
+        "label": "等延迟下的倍数区间",
+        "doc_id": "abs-230906180",
+        "paragraph": 1,
+        "terms": [
+          "2至4倍|2到4倍|2-4倍|2–4倍|2~4倍|2～4倍|2-4x|2×至4×"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H05",
+    "tier": "hop",
+    "topic": "literature",
+    "question": "SWE-bench 仓库所列首篇基准论文的编号是什么？最初的题库包含几道任务，取自几个开源项目？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "预印本编号",
+        "doc_id": "repo-swe-bench",
+        "paragraph": 1,
+        "terms": [
+          "2310.06770"
+        ]
+      },
+      {
+        "label": "问题数与仓库数",
+        "doc_id": "abs-231006770",
+        "paragraph": 1,
+        "terms": [
+          "2294|2,294",
+          "12"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H06",
+    "tier": "hop",
+    "topic": "literature",
+    "question": "查 Segment Anything 仓库推荐的预印本编号。构建的数据集里有多少幅原图，生成的标注掩码突破了什么量级？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "预印本编号",
+        "doc_id": "repo-segment-anything",
+        "paragraph": 1,
+        "terms": [
+          "2304.02643"
+        ]
+      },
+      {
+        "label": "原图与掩码数量",
+        "doc_id": "abs-230402643",
+        "paragraph": 1,
+        "terms": [
+          "1100万|1,100万|11million|11m|11000000|11,000,000",
+          "10亿|十亿|1billion|1b|1000000000|1,000,000,000"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H07",
+    "tier": "hop",
+    "topic": "literature",
+    "question": "从 CLIP 仓库的论文入口出发，找出预印本编号和网络图文配对训练集规模。",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "预印本编号",
+        "doc_id": "repo-clip",
+        "paragraph": 1,
+        "terms": [
+          "2103.00020"
+        ]
+      },
+      {
+        "label": "图文对数量",
+        "doc_id": "abs-210300020",
+        "paragraph": 1,
+        "terms": [
+          "4亿|四亿|400million|400m|400000000|400,000,000"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H08",
+    "tier": "hop",
+    "topic": "literature",
+    "question": "Megatron-LM 仓库里早期层内并行那篇论文编号是什么？最大模型有多少参数，训练动用了几块加速卡？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "预印本编号",
+        "doc_id": "repo-megatron-lm",
+        "paragraph": 1,
+        "terms": [
+          "1909.08053"
+        ]
+      },
+      {
+        "label": "规模与设备数",
+        "doc_id": "abs-190908053",
+        "paragraph": 1,
+        "terms": [
+          "83亿|8.3b|8.3billion|8300000000",
+          "512"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H09",
+    "tier": "hop",
+    "topic": "literature",
+    "question": "在 Consistency Models 仓库查论文编号，并给出一次采样时小型十类彩色图片基准与六十四像素自然图基准的生成质量分数。",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "预印本编号",
+        "doc_id": "repo-consistency-models",
+        "paragraph": 1,
+        "terms": [
+          "2303.01469"
+        ]
+      },
+      {
+        "label": "两个数据集的一步 FID",
+        "doc_id": "abs-230301469",
+        "paragraph": 1,
+        "terms": [
+          "3.55",
+          "6.20|6.2",
+          "FID"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H10",
+    "tier": "hop",
+    "topic": "literature",
+    "question": "查 FastChat 仓库有关对话裁判的论文编号。它公开的专家投票、带有人类偏好的会话各有多少？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "预印本编号",
+        "doc_id": "repo-fastchat",
+        "paragraph": 1,
+        "terms": [
+          "2306.05685"
+        ]
+      },
+      {
+        "label": "专家票与对话数",
+        "doc_id": "abs-230605685",
+        "paragraph": 1,
+        "terms": [
+          "3000|3,000|3k|三千",
+          "30000|30,000|30k|3万|三万"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H11",
+    "tier": "hop",
+    "topic": "literature",
+    "question": "沿 DeepSeek-V3 仓库追到技术报告，给出论文编号以及完整训练消耗的卡时总量和芯片型号。",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "预印本编号",
+        "doc_id": "repo-deepseek-v3",
+        "paragraph": 1,
+        "terms": [
+          "2412.19437"
+        ]
+      },
+      {
+        "label": "完整训练算力消耗",
+        "doc_id": "abs-241219437",
+        "paragraph": 1,
+        "terms": [
+          "278.8万|2.788m|2788000|2,788,000",
+          "H800"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H12",
+    "tier": "hop",
+    "topic": "literature",
+    "question": "GraphRAG 仓库指向的原始论文编号是什么？文中做全局问题对照的语料大约有多大，答案在哪两个维度上改善？",
+    "expected": "answer",
+    "failures": 0,
+    "facts": [
+      {
+        "label": "预印本编号",
+        "doc_id": "repo-graphrag",
+        "paragraph": 1,
+        "terms": [
+          "2404.16130"
+        ]
+      },
+      {
+        "label": "规模与两个改善维度",
+        "doc_id": "abs-240416130",
+        "paragraph": 1,
+        "terms": [
+          "100万|百万|1million|1m|1000000|1,000,000",
+          "全面性|完整性|comprehensiveness",
+          "多样性|diversity"
+        ]
+      }
+    ]
+  }
+]

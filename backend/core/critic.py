@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from collections.abc import Callable
 
 from pydantic import Field, ValidationError
 
@@ -182,8 +183,11 @@ def check_evidence(session: Session) -> Review:
 
 
 class CriticAgent:
+    def __init__(self, verify: Callable[[Session], Review] = check_evidence):
+        self.verify = verify
+
     async def review(self, session: Session) -> Review:
-        review = check_evidence(session)
+        review = self.verify(session)
         payload = {
             "question": session.run.question,
             "claims": [c.model_dump() for c in review.accepted],

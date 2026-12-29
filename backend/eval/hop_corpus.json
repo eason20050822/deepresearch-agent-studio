@@ -1,0 +1,482 @@
+[
+  {
+    "id": "abs-170208734",
+    "topic": "finding",
+    "title": "实验摘要 · 1702.08734",
+    "published_at": "2017-02-28",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/1702.08734v1",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "1702.08734"
+    ],
+    "paragraphs": [
+      "1702.08734 的作者报告，k-selection 最快达到硬件峰值性能的 55%。"
+    ]
+  },
+  {
+    "id": "abs-181004805",
+    "topic": "finding",
+    "title": "实验摘要 · 1810.04805",
+    "published_at": "2018-10-11",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/1810.04805v2",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "1810.04805"
+    ],
+    "paragraphs": [
+      "1810.04805 的作者报告，GLUE 分数达到 80.5%，较此前结果高出 7.7 个百分点。"
+    ]
+  },
+  {
+    "id": "abs-190908053",
+    "topic": "finding",
+    "title": "实验摘要 · 1909.08053",
+    "published_at": "2019-09-17",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/1909.08053v4",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "1909.08053"
+    ],
+    "paragraphs": [
+      "1909.08053 的作者报告，实验用 512 张 GPU 使规模达到 83 亿权重的 Transformer 收敛。"
+    ]
+  },
+  {
+    "id": "abs-210300020",
+    "topic": "finding",
+    "title": "实验摘要 · 2103.00020",
+    "published_at": "2021-02-26",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/2103.00020v1",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "2103.00020"
+    ],
+    "paragraphs": [
+      "2103.00020 的作者报告，互联网采集的图片与文字描述共组成 4 亿对样本。"
+    ]
+  },
+  {
+    "id": "abs-221204356",
+    "topic": "finding",
+    "title": "实验摘要 · 2212.04356",
+    "published_at": "2022-12-06",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/2212.04356v1",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "2212.04356"
+    ],
+    "paragraphs": [
+      "2212.04356 的作者报告，多语种、多任务监督数据累计 68 万小时。"
+    ]
+  },
+  {
+    "id": "abs-230301469",
+    "topic": "finding",
+    "title": "实验摘要 · 2303.01469",
+    "published_at": "2023-03-02",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/2303.01469v2",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "2303.01469"
+    ],
+    "paragraphs": [
+      "2303.01469 的作者报告，单步合成的 FID 在 CIFAR-10 上为 3.55，在 ImageNet 64×64 上为 6.20。"
+    ]
+  },
+  {
+    "id": "abs-230402643",
+    "topic": "finding",
+    "title": "实验摘要 · 2304.02643",
+    "published_at": "2023-04-05",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/2304.02643v1",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "2304.02643"
+    ],
+    "paragraphs": [
+      "2304.02643 的作者报告，在 1100 万张获许可的图像上，分割蒙版超过 10 亿个。"
+    ]
+  },
+  {
+    "id": "abs-230407193",
+    "topic": "finding",
+    "title": "实验摘要 · 2304.07193",
+    "published_at": "2023-04-14",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/2304.07193v2",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "2304.07193"
+    ],
+    "paragraphs": [
+      "2304.07193 的作者报告，蒸馏前的 ViT 有 10 亿参数。"
+    ]
+  },
+  {
+    "id": "abs-230605685",
+    "topic": "finding",
+    "title": "实验摘要 · 2306.05685",
+    "published_at": "2023-06-09",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/2306.05685v4",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "2306.05685"
+    ],
+    "paragraphs": [
+      "2306.05685 的作者报告，发布材料包括 3000 份专业评审票和 30000 段经用户选择标注的聊天记录。"
+    ]
+  },
+  {
+    "id": "abs-230906180",
+    "topic": "finding",
+    "title": "实验摘要 · 2309.06180",
+    "published_at": "2023-09-12",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/2309.06180v1",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "2309.06180"
+    ],
+    "paragraphs": [
+      "2309.06180 的作者报告，与 FasterTransformer、Orca 等系统相比，同等延迟下吞吐量为对照的 2 至 4 倍。"
+    ]
+  },
+  {
+    "id": "abs-231006770",
+    "topic": "finding",
+    "title": "实验摘要 · 2310.06770",
+    "published_at": "2023-10-10",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/2310.06770v3",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "2310.06770"
+    ],
+    "paragraphs": [
+      "2310.06770 的作者报告，原版收录 2294 个软件工程问题，覆盖 12 个 Python 代码库。"
+    ]
+  },
+  {
+    "id": "abs-231203687",
+    "topic": "finding",
+    "title": "实验摘要 · 2312.03687",
+    "published_at": "2023-12-06",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/2312.03687v2",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "2312.03687"
+    ],
+    "paragraphs": [
+      "2312.03687 的作者报告，相较于先前生成方法，新颖且稳定的结构出现概率超过两倍。"
+    ]
+  },
+  {
+    "id": "abs-240416130",
+    "topic": "finding",
+    "title": "实验摘要 · 2404.16130",
+    "published_at": "2024-04-24",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/2404.16130v2",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "2404.16130"
+    ],
+    "paragraphs": [
+      "2404.16130 的作者报告，在约 100 万 token 的数据集上，相比常规 RAG，回答的全面性和多样性均显著提高。"
+    ]
+  },
+  {
+    "id": "abs-240800714",
+    "topic": "finding",
+    "title": "实验摘要 · 2408.00714",
+    "published_at": "2024-08-01",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/2408.00714v2",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "2408.00714"
+    ],
+    "paragraphs": [
+      "2408.00714 的作者报告，图片分割比初代 SAM 快 6 倍，精度也有提升。"
+    ]
+  },
+  {
+    "id": "abs-241016144",
+    "topic": "finding",
+    "title": "实验摘要 · 2410.16144",
+    "published_at": "2024-10-21",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/2410.16144v2",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "2410.16144"
+    ],
+    "paragraphs": [
+      "2410.16144 的作者报告，在 x86 处理器上测到 2.37 至 6.17 倍的加速。"
+    ]
+  },
+  {
+    "id": "abs-241219437",
+    "topic": "finding",
+    "title": "实验摘要 · 2412.19437",
+    "published_at": "2024-12-27",
+    "authority": 1,
+    "url": "https://arxiv.org/abs/2412.19437v2",
+    "source": "arXiv · 作者摘要",
+    "keywords": [
+      "2412.19437"
+    ],
+    "paragraphs": [
+      "2412.19437 的作者报告，全程共使用 278.8 万 H800 GPU 小时。"
+    ]
+  },
+  {
+    "id": "repo-bert",
+    "topic": "bibliography",
+    "title": "BERT",
+    "published_at": "2020-03-11",
+    "authority": 1,
+    "url": "https://github.com/google-research/bert/blob/eedf5716ce1268e56f0a50264a88cafad334ac61/README.md#L191",
+    "source": "google-research/bert · README",
+    "keywords": [
+      "BERT"
+    ],
+    "paragraphs": [
+      "BERT 仓库中，双向预训练工作的论文链接指向 arXiv:1810.04805。"
+    ]
+  },
+  {
+    "id": "repo-bitnet",
+    "topic": "bibliography",
+    "title": "BitNet",
+    "published_at": "2026-07-27",
+    "authority": 1,
+    "url": "https://github.com/microsoft/BitNet/blob/0b341e582afbf9e1011f24744b554c96a3477eb5/README.md#L38",
+    "source": "microsoft/BitNet · README",
+    "keywords": [
+      "BitNet"
+    ],
+    "paragraphs": [
+      "BitNet 仓库中，CPU 推理内核技术报告指向 arXiv:2410.16144。"
+    ]
+  },
+  {
+    "id": "repo-clip",
+    "topic": "bibliography",
+    "title": "CLIP",
+    "published_at": "2026-03-25",
+    "authority": 1,
+    "url": "https://github.com/openai/CLIP/blob/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/README.md#L3",
+    "source": "openai/CLIP · README",
+    "keywords": [
+      "CLIP"
+    ],
+    "paragraphs": [
+      "CLIP 仓库中，视觉表征项目给出的 Paper 链接指向 arXiv:2103.00020。"
+    ]
+  },
+  {
+    "id": "repo-consistency-models",
+    "topic": "bibliography",
+    "title": "Consistency Models",
+    "published_at": "2023-08-12",
+    "authority": 1,
+    "url": "https://github.com/openai/consistency_models/blob/e32b69ee436d518377db86fb2127a3972d0d8716/README.md#L3",
+    "source": "openai/consistency_models · README",
+    "keywords": [
+      "Consistency Models"
+    ],
+    "paragraphs": [
+      "Consistency Models 仓库中，单步生成研究的代码出处指向 arXiv:2303.01469。"
+    ]
+  },
+  {
+    "id": "repo-deepseek-v3",
+    "topic": "bibliography",
+    "title": "DeepSeek-V3",
+    "published_at": "2025-08-28",
+    "authority": 1,
+    "url": "https://github.com/DeepSeek-AI/DeepSeek-V3/blob/9b4e9788e4a3a731f7567338ed15d3ec549ce03b/README.md#L29",
+    "source": "DeepSeek-AI/DeepSeek-V3 · README",
+    "keywords": [
+      "DeepSeek-V3"
+    ],
+    "paragraphs": [
+      "DeepSeek-V3 仓库中，混合专家模型的技术报告链接指向 arXiv:2412.19437。"
+    ]
+  },
+  {
+    "id": "repo-dinov2",
+    "topic": "bibliography",
+    "title": "DINOv2",
+    "published_at": "2026-06-03",
+    "authority": 1,
+    "url": "https://github.com/facebookresearch/dinov2/blob/7764ea0f912e53c92e82eb78a2a1631e92725fc8/README.md#L27",
+    "source": "facebookresearch/dinov2 · README",
+    "keywords": [
+      "DINOv2"
+    ],
+    "paragraphs": [
+      "DINOv2 仓库中，第一篇视觉表征论文指向 arXiv:2304.07193。"
+    ]
+  },
+  {
+    "id": "repo-faiss",
+    "topic": "bibliography",
+    "title": "Faiss",
+    "published_at": "2026-12-28",
+    "authority": 1,
+    "url": "https://github.com/facebookresearch/faiss/blob/347fd528fb424e219a90a7a16a5ea2a613b99fad/README.md#L45",
+    "source": "facebookresearch/faiss · README",
+    "keywords": [
+      "Faiss"
+    ],
+    "paragraphs": [
+      "Faiss 仓库中，基准复现说明中对应十亿级相似性搜索的论文指向 arXiv:1702.08734。"
+    ]
+  },
+  {
+    "id": "repo-fastchat",
+    "topic": "bibliography",
+    "title": "FastChat",
+    "published_at": "2025-06-02",
+    "authority": 1,
+    "url": "https://github.com/lm-sys/FastChat/blob/587d5cfa1609a43d192cedb8441cac3c17db105d/README.md#L374",
+    "source": "lm-sys/FastChat · README",
+    "keywords": [
+      "FastChat"
+    ],
+    "paragraphs": [
+      "FastChat 仓库中，评判聊天助手的 MT-Bench 与竞技场论文指向 arXiv:2306.05685。"
+    ]
+  },
+  {
+    "id": "repo-graphrag",
+    "topic": "bibliography",
+    "title": "GraphRAG",
+    "published_at": "2026-12-14",
+    "authority": 1,
+    "url": "https://github.com/microsoft/graphrag/blob/9f837908c0cac04e3673f52db5f64800ac1cadb9/README.md#L8",
+    "source": "microsoft/graphrag · README",
+    "keywords": [
+      "GraphRAG"
+    ],
+    "paragraphs": [
+      "GraphRAG 仓库中，从局部到全局的查询式摘要研究指向 arXiv:2404.16130。"
+    ]
+  },
+  {
+    "id": "repo-mattergen",
+    "topic": "bibliography",
+    "title": "MatterGen",
+    "published_at": "2026-12-16",
+    "authority": 1,
+    "url": "https://github.com/microsoft/MatterGen/blob/2a562b60d1f9d09ca23bad17fc91d8cc062fecec/README.md#L11",
+    "source": "microsoft/MatterGen · README",
+    "keywords": [
+      "MatterGen"
+    ],
+    "paragraphs": [
+      "MatterGen 仓库中，生成无机材料的原始研究指向 arXiv:2312.03687。"
+    ]
+  },
+  {
+    "id": "repo-megatron-lm",
+    "topic": "bibliography",
+    "title": "Megatron-LM",
+    "published_at": "2026-12-29",
+    "authority": 1,
+    "url": "https://github.com/NVIDIA/Megatron-LM/blob/d10c3d451fe82c8b1e2fb3b43677d4db2bcb230d/README.md#L149",
+    "source": "NVIDIA/Megatron-LM · README",
+    "keywords": [
+      "Megatron-LM"
+    ],
+    "paragraphs": [
+      "Megatron-LM 仓库中，层内模型并行原始研究的引文指向 arXiv:1909.08053。"
+    ]
+  },
+  {
+    "id": "repo-sam2",
+    "topic": "bibliography",
+    "title": "SAM 2",
+    "published_at": "2024-12-16",
+    "authority": 1,
+    "url": "https://github.com/facebookresearch/sam2/blob/2b90b9f5ceec907a1c18123530e92e794ad901a4/README.md#L220",
+    "source": "facebookresearch/sam2 · README",
+    "keywords": [
+      "SAM 2"
+    ],
+    "paragraphs": [
+      "SAM 2 仓库中，视频与图像分割的推荐引文指向 arXiv:2408.00714。"
+    ]
+  },
+  {
+    "id": "repo-segment-anything",
+    "topic": "bibliography",
+    "title": "Segment Anything",
+    "published_at": "2024-09-18",
+    "authority": 1,
+    "url": "https://github.com/facebookresearch/segment-anything/blob/dca509fe793f601edb92606367a655c15ac00fdf/README.md#L180",
+    "source": "facebookresearch/segment-anything · README",
+    "keywords": [
+      "Segment Anything"
+    ],
+    "paragraphs": [
+      "Segment Anything 仓库中，可提示分割项目的推荐引文指向 arXiv:2304.02643。"
+    ]
+  },
+  {
+    "id": "repo-swe-bench",
+    "topic": "bibliography",
+    "title": "SWE-bench",
+    "published_at": "2026-09-02",
+    "authority": 1,
+    "url": "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/README.md#L31",
+    "source": "SWE-bench/SWE-bench · README",
+    "keywords": [
+      "SWE-bench"
+    ],
+    "paragraphs": [
+      "SWE-bench 仓库中，解决真实软件问题的 ICLR 原始论文指向 arXiv:2310.06770。"
+    ]
+  },
+  {
+    "id": "repo-vllm",
+    "topic": "bibliography",
+    "title": "vLLM",
+    "published_at": "2026-12-29",
+    "authority": 1,
+    "url": "https://github.com/vllm-project/vllm/blob/8c0310e5b47e3f817a4bb873bd8540bf503c3c5d/README.md#L14",
+    "source": "vllm-project/vllm · README",
+    "keywords": [
+      "vLLM"
+    ],
+    "paragraphs": [
+      "vLLM 仓库中，服务系统介绍中关于分页式缓存管理的论文指向 arXiv:2309.06180。"
+    ]
+  },
+  {
+    "id": "repo-whisper",
+    "topic": "bibliography",
+    "title": "Whisper",
+    "published_at": "2026-08-31",
+    "authority": 1,
+    "url": "https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/README.md#L4",
+    "source": "openai/whisper · README",
+    "keywords": [
+      "Whisper"
+    ],
+    "paragraphs": [
+      "Whisper 仓库中，语音识别项目的 Paper 入口指向 arXiv:2212.04356。"
+    ]
+  }
+]
