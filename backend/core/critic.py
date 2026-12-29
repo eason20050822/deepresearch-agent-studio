@@ -42,8 +42,9 @@ def detect_conflicts(hits: list[Hit]) -> list[Feedback]:
             groups[key][hit.chunk_id] = value.value
     found = []
     for (subject, metric, scope, unit), rows in groups.items():
-        if len(set(rows.values())) > 1:
-            numbers = "、".join(f"{value:g} {unit}" for value in sorted(set(rows.values())))
+        values = set(rows.values())
+        if len(values) > 1:
+            numbers = "、".join(f"{value:g} {unit}" for value in sorted(values))
             found.append(
                 Feedback(
                     issue="conflict",
@@ -95,7 +96,8 @@ def check_evidence(session: Session) -> Review:
     accepted: dict[str, Claim] = {}
     subjects = facets(question, session.index.documents)
     by_id = {doc.id: doc for doc in session.index.documents}
-    topics = {doc.topic for doc in by_id.values() if set(subjects).intersection(doc.keywords)}
+    subject_set = set(subjects)
+    topics = {doc.topic for doc in by_id.values() if not subject_set.isdisjoint(doc.keywords)}
     for claim in session.claims:
         hit = evidence.get(claim.chunk_id)
         if not is_grounded(claim, hit):
@@ -112,11 +114,13 @@ def check_evidence(session: Session) -> Review:
         # 不能仅凭高检索分数就放行。标题、正文与跨语言主题都没有交集时舍弃。
         assert hit is not None
         known = by_id.get(hit.doc_id)
-        tied = known and set(subjects).intersection(known.keywords)
         # 仅年份、泛用动词或相同单位匹配时，禁止把无关领域文献引进结论。
-        mention = any(compact(term) in compact(hit.text + hit.title) for term in subjects)
-        if (subjects and not (tied or mention)) or (known and topics and known.topic not in topics):
+        if known and topics and known.topic not in topics:
             continue
+        if subjects and (not known or subject_set.isdisjoint(known.keywords)):
+            text = compact(hit.text + hit.title)
+            if not any(compact(term) in text for term in subjects):
+                continue
         if relevance(question, hit) > 0 or any(t.startswith("~") for t in hit.matched_terms):
             accepted.setdefault(claim.chunk_id, claim)
 

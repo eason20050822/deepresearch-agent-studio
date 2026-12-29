@@ -12,7 +12,7 @@ import './controls.css'
 const topics: Record<Topic, LucideIcon> = {
   agents: BrainCircuit, rag: Database, chips: Cpu, ev: CarFront, quantum: Atom,
 }
-export const modeList = [
+const modeList = [
   { id: 'replay', label: '静态回放', hint: '5 份离线研究记录', icon: MonitorPlay },
   { id: 'offline', label: '本机离线', hint: '无需密钥', icon: Laptop },
   { id: 'real', label: '真实 API', hint: 'OpenAI 兼容接口', icon: Network },

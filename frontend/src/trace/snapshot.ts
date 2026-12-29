@@ -1,6 +1,6 @@
 import type { EventData, TraceEvent } from '../types'
 
-export const roleColors: Record<string, string> = {
+const roleColors: Record<string, string> = {
   Planner: 'var(--purple)', Researcher: 'var(--blue)', Critic: 'var(--amber)',
   Writer: 'var(--accent)', Human: '#fa9bbc', Runtime: '#9aadc7',
 }

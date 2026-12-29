@@ -3,9 +3,9 @@ export type Topic = 'agents' | 'rag' | 'chips' | 'ev' | 'quantum'
 export type SearchMode = 'bm25' | 'vector' | 'rrf' | 'hybrid'
 export type State = 'IDLE' | 'PLANNING' | 'RESEARCHING' | 'CRITIC_REVIEW' | 'REFINING' | 'SYNTHESIZING' | 'COMPLETED' | 'FAILED'
 export type Mode = 'replay' | 'offline' | 'real'
-export type Outcome = 'answered' | 'partial' | 'conflict' | 'abstained' | 'failed'
+type Outcome = 'answered' | 'partial' | 'conflict' | 'abstained' | 'failed'
 
-export interface Measurement {
+interface Measurement {
   subject?: string
   metric: string
   scope: string
@@ -56,8 +56,8 @@ export interface Example { id: Topic; title: string; question: string }
 export interface Manifest { examples: Example[]; documents: number; chunks: number }
 export interface Subtask { id: string; question: string; priority: number; depends_on: string[] }
 export interface Plan { tasks: Subtask[] }
-export interface Claim { text: string; chunk_id: string; task_id: string }
-export interface Feedback {
+interface Claim { text: string; chunk_id: string; task_id: string }
+interface Feedback {
   issue: 'gap' | 'unsupported' | 'conflict' | 'tool_failure'
   reason: string
   query: string
@@ -189,8 +189,8 @@ export interface Architecture {
   summary: MetricSummary
   cases: CaseResult[]
 }
-export interface PairedScore { passed: number; tokens: number; tools: number }
-export interface EvidenceOrder {
+interface PairedScore { passed: number; tokens: number; tools: number }
+interface EvidenceOrder {
   targets: number
   first_two: number
   found: number

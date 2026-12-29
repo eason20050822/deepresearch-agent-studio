@@ -22,7 +22,7 @@ export const stateLabels: Record<State, string> = {
   CRITIC_REVIEW: '核查中', SYNTHESIZING: '撰写中', COMPLETED: '已完成', FAILED: '已停止',
 }
 export const formatNumber = (n: number) => n.toLocaleString('en-US')
-export const formatTime = (ms: number) => ms >= 1000 ? (ms / 1000).toFixed(2) + ' s' : ms.toFixed(1) + ' ms'
+const formatTime = (ms: number) => ms >= 1000 ? (ms / 1000).toFixed(2) + ' s' : ms.toFixed(1) + ' ms'
 
 function countParallel(events: TraceEvent[]) {
   const batches = events.filter(e => e.kind === 'batch')
