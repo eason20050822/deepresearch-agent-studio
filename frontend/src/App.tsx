@@ -45,9 +45,10 @@ export default function App() {
   const data = s.data
 
   useEffect(() => {
-    const change = () => {
+    const change = (event: HashChangeEvent) => {
       setRoute(readRoute())
-      window.scrollTo({ top: 0 })
+      const lab = (url: string) => new URL(url).hash.match(/^#\/eval\?lab=(hop|real)(?:&|$)/)?.[1]
+      if (!lab(event.newURL) || lab(event.oldURL) !== lab(event.newURL)) window.scrollTo({ top: 0 })
     }
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
@@ -150,7 +151,8 @@ export default function App() {
               <TraceView run={data.run} events={data.events} focus={role}/>
             </div> : <Loading/>)}
           {page === 'eval' && <EvalView local={local && connected === true}
-            diagnostics={params.get('lab') === 'diagnostics'} caseId={params.get('case') ?? ''}
+            lab={params.get('lab') ?? ''} caseId={params.get('case') ?? ''}
+            control={params.get('control') === '1'}
             arch={params.get('arch') ?? ''}/>}
           {page === 'knowledge' && <KnowledgeView local={local && connected === true}
             initialQuery={params.get('q')?.trim().slice(0, 600)} onSettings={onSettings}/>}

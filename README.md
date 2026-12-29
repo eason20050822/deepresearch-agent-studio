@@ -7,25 +7,25 @@
 ![FastAPI 与 SSE](https://img.shields.io/badge/FastAPI-SSE-007F73?logo=fastapi&logoColor=white)
 ![React 与 TypeScript](https://img.shields.io/badge/React-TypeScript-1769aa?logo=react&logoColor=white)
 
-用纯 Python 手写状态机协调规划、并行检索、核查和写作，让每个引文能追溯到段落，每次补查或拒答都能查明原因。
+纯 Python 手写多智能体研究系统。沿检索原文、Critic 反馈和模型回包，复查一份报告为什么能回答、何时该补查、何时必须拒答。
 
 **[在线 Demo](https://eason20050822.github.io/deepresearch-agent-studio/)** · [运行轨迹](https://eason20050822.github.io/deepresearch-agent-studio/#/trace) · [评测看板](https://eason20050822.github.io/deepresearch-agent-studio/#/eval) · [知识库与工具](https://eason20050822.github.io/deepresearch-agent-studio/#/knowledge) · **[下载单文件离线包](https://eason20050822.github.io/deepresearch-agent-studio/standalone/DeepResearch-Studio.zip)** · [3 天上手](docs/STUDY_PLAN_3DAYS.md)
 
-- **30/30 题通过**。在同一套离线回归题上，完整流程比 Single-ReAct 多通过 8 题，每题估算 Token 约为其 **4.88 倍**。
-- **204 次行内引用**均可追溯到检索片段，题集中的 **6 道冲突或拒答题**全部通过。
-- **5 份完整回放**和 158 个可检索片段装进一个 HTML。断网也能查证据、看调用树、对照逐题回答并导出报告。
+- **[原 30 题](https://eason20050822.github.io/deepresearch-agent-studio/#/eval)**　完整流程 30/30，Single-ReAct 22/30。204 次角标均有原文支持，关闭补查也通过 30/30。
+- **[独立二跳消融](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?lab=hop&case=H01)**　关闭补查 0/12，等次数重搜原题 0/12，沿论文编号补查 12/12。比关闭补查每题多约 1,768 个估算 Token。
+- **[本机 Qwen 7B 实测](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?lab=real)**　首批闭卷 2/12，Harness 4/12。[同题修复复测](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?lab=real&control=1&case=A01)中，宿主直接执行补查词后通过 11/12。两批共 563 次真实请求可查。
 
 [![研究工作台实拍。四路检索汇入 Critic，补查一轮后生成带引用的报告](docs/assets/studio.png)](https://eason20050822.github.io/deepresearch-agent-studio/)
 
 ## 90 秒在线体验
 
 1. **0–30 秒**　打开 [A04 的单智能体回答](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?case=A04&arch=react)。题目要比亚迪 **2032 年**实际销量，三条引用只支持 **2025 年**的销量。切换到「Multi-Agent」，看它如何指出年份缺口。
-2. **30–60 秒**　在[研究工作台](https://eason20050822.github.io/deepresearch-agent-studio/)回放默认课题。结束后点 Critic，查看“上下文压缩”的证据缺口。把筛选切回「全部角色」，检查补查分支 `r1_1`。
-3. **60–90 秒**　打开[检索与消融](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?lab=diagnostics)。原题混合检索前五名漏掉 M10 的一个段落，拆题后它出现在 [M10 成稿的第 3 条来源](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?case=M10&arch=multi)。
+2. **30–60 秒**　在 [H01](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?lab=hop&case=H01) 切换「重搜原题」与「定向补查」。展开实际查询，查看论文编号如何把 Whisper 项目书目连到 68 万小时的结果。
+3. **60–90 秒**　打开 [A01 的真机复测](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?lab=real&control=1&case=A01)，对照原流程与宿主直发的核查反馈。再查 [A06](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?lab=real&control=1&case=A06) 第 15 次宿主直发组调用，解释为什么仍未通过。
 
 ## 断网演示或本机运行
 
-**只做演示**　下载 [ZIP](https://eason20050822.github.io/deepresearch-agent-studio/standalone/DeepResearch-Studio.zip)，解压并双击 `DeepResearch-Studio.html`。脚本、字体和数据都在文件内，无需启动服务。打开外部原文链接仍需联网。
+**只做演示**　5 份完整回放、158 个可检索片段和三个评测页面都在同一文件内。下载 [ZIP](https://eason20050822.github.io/deepresearch-agent-studio/standalone/DeepResearch-Studio.zip)，解压并双击 `DeepResearch-Studio.html`。脚本、字体和数据都在文件内，无需启动服务。打开外部原文链接仍需联网。
 
 **运行自己的课题**　准备 Python 3.10+ 和 Node.js 22.12+（推荐 24），在仓库根目录打开 PowerShell。
 
@@ -96,9 +96,19 @@ flowchart LR
 | Single-ReAct | 22/30 | 46/49 | 78/78 | 1/6 | 4/4 | 18.12 ms | 1,668.6 |
 | DeepResearch-MultiAgent | 30/30 | 49/49 | 204/204 | 6/6 | 4/4 | 32.92 ms | 8,137.3 |
 
-**补查带来了多少收益？** 关闭补查后仍通过 30 题，工具调用从 222 次降至 208 次。当前实验无法把多通过的 8 题归功于补查。完整成稿覆盖 38/38 个标注段落，只看前两条来源时覆盖 36/38。
+**补查带来了多少收益？** 关闭补查后仍通过 30 题，工具调用从 222 次降至 208 次。这组实验无法把多通过的 8 题归功于补查。完整流程每题估算 Token 约为 Single-ReAct 的 4.88 倍。完整成稿覆盖 38/38 个标注段落，只看前两条来源时覆盖 36/38。
 
-**如何解读分数？** 三组均采用确定性离线决策，Direct 使用有限的闭卷规则。标注事实按词组命中计，引用按角标出现次数核验，横线表示没有可计算的分母。这些数字用于固定语料回归，不能代表商业模型能力、开放域准确率或生产延迟。兼容接口通过本机模拟网关验证。
+**如何解读分数？** 三组均采用确定性离线决策，Direct 使用有限的闭卷规则。标注事实按词组命中计，引用按角标出现次数核验，横线表示没有可计算的分母。这些数字用于固定语料回归，不能代表商业模型能力、开放域准确率或生产延迟。
+
+### 两个独立实验
+
+| 问题 | 实测与边界 | 证据 |
+| --- | --- | --- |
+| 多搜一次是否就够了？ | 全部 32 份资料首轮可搜。12 题的原问题在四种模式下均未召回目标摘要。定向补查与重搜原题均执行 72 次检索，分别通过 12/12 和 0/12。语料特意保留书目依赖。 | [二跳报告](docs/HOP_ABLATION.md) · [四组记录](backend/eval/hop_results.json) |
+| 真模型要付出多少代价？ | 首批 12 题中，闭卷每题 283.17 Token、11.75 秒，研究流程每题 8,156.42 Token、122.90 秒。机器同时运行其他推理作业，两组的资料与调用预算也不同。 | [实测与失败复盘](docs/REAL_LLM_REPORT.md) · [原始输入输出](backend/eval/real_llm_results.json) |
+| 补查词要让模型再抄一遍吗？ | 复测同一批题，原 Harness 4/12，宿主直发 11/12。两者首轮检索与评审一致，后者少 17 次请求，总用量仅少 37 Token。这是看过失败后的同题诊断。 | [复测协议](docs/REAL_LLM_PROTOCOL.md) · [三组原始记录](backend/eval/real_refine_control.json) |
+
+[![H01 从项目书目到论文摘要的证据链](docs/assets/hop.png)](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?lab=hop&case=H01)
 
 ## 构建与复现
 
@@ -118,6 +128,9 @@ npm --prefix frontend run build:offline
 python -m ruff check
 python -m pytest -q
 python -m backend.eval.run_benchmark --check
+python -m backend.eval.run_hop_ablation --check
+python -m scripts.run_real_llm_eval --check
+python -m scripts.run_real_llm_eval --check --refine-control
 python -m scripts.export_demo --check
 cd frontend
 npm ci
@@ -129,11 +142,13 @@ npm run test:e2e
 npm run test:offline
 ```
 
+真模型的 `--check` 只读复核归档回包。需要重新推理时，按[本地权重和启动协议](docs/REAL_LLM_PROTOCOL.md)运行 `--run`。
+
 Linux 首次安装 Chromium 可加 `--with-deps`。`--check` 复跑后对照已有结果，不改写快照。另存实验可用 `python -m backend.eval.run_benchmark --output-root .local/retest`。推送 `main` 后，[Pages 工作流](.github/workflows/deploy-pages.yml)验证常规站点和断网单文件，发布网页与仅含 HTML 的 ZIP。
 
 </details>
 
-[3 天零基础手册](docs/STUDY_PLAN_3DAYS.md) · [完整架构与源码导读](docs/ARCHITECTURE_AND_WALKTHROUGH.md) · [3 套 STAR 简历与 25 道面试题](docs/INTERVIEW_PLAYBOOK.md) · [MIT 许可](LICENSE)
+[3 天零基础手册](docs/STUDY_PLAN_3DAYS.md) · [完整架构与源码导读](docs/ARCHITECTURE_AND_WALKTHROUGH.md) · [3 套 STAR 简历与 27 道面试题](docs/INTERVIEW_PLAYBOOK.md) · [MIT 许可](LICENSE)
 
 ## AI Agent 全栈作品集矩阵
 

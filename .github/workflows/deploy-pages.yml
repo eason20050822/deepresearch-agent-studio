@@ -31,12 +31,15 @@ jobs:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: requirements*.txt
-      - name: Verify the backend, 90 benchmark runs and 30 paired controls
+      - name: Verify the backend, original benchmark, two-hop ablation and both local model archives
         run: |
           python -m pip install -r requirements-dev.txt
           python -m ruff check backend scripts tests
           python -m pytest -q
           python -m backend.eval.run_benchmark --check
+          python -m backend.eval.run_hop_ablation --check
+          python -m scripts.run_real_llm_eval --check
+          python -m scripts.run_real_llm_eval --check --refine-control
           python -m scripts.export_demo --check
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

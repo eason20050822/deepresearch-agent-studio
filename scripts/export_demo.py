@@ -19,6 +19,12 @@ from backend.storage import Repository
 from backend.tools.catalog import build_registry
 
 DEFAULT = Path(__file__).resolve().parents[1] / "frontend/public/demo"
+EVAL = Path(__file__).resolve().parents[1] / "backend/eval"
+EXPERIMENTS = {
+    "hop": "hop_results.json",
+    "real": "real_llm_results.json",
+    "control": "real_refine_control.json",
+}
 _PRIVATE = re.compile(
     r'(?i)"(?:[\w-]*api[_-]?key|authorization|password|secret|access_token|base_url)"\s*:'
     r"|\bbearer\s+[\w.+/=-]+|\bsk-[\w-]{10,}|[a-z]:\\\\|file://|/(?:Users|home)/[^/]+/"
@@ -50,6 +56,7 @@ def _catalog(index: HybridIndex) -> dict[str, dict]:
             "concepts": [list(group) for group in CONCEPTS],
         },
         "tools": {"tools": tools},
+        **{name: json.loads((EVAL / file).read_bytes()) for name, file in EXPERIMENTS.items()},
     }
 
 
@@ -177,7 +184,7 @@ async def export_demo(output: Path = DEFAULT, *, check: bool = False) -> None:
             path = output / f"{key}.json"
             records[key] = json.loads(await asyncio.to_thread(path.read_bytes))
         if any(records[key] != data for key, data in catalog.items()):
-            raise ValueError("示例清单、语料或工具描述已过期，请重新录制")
+            raise ValueError("示例清单、语料、工具描述或实验档案已过期，请重新导出")
     else:
         records.update(catalog)
         for key, _, question in EXAMPLES:

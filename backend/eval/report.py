@@ -1,8 +1,10 @@
-"""只从本轮结果渲染报告，避免展示的数字与逐题记录脱节。"""
+"""主报告只读本轮基准。附录分别从各实验档案取数，不合并样本或计量。"""
 
 from __future__ import annotations
 
+import json
 from collections import Counter
+from pathlib import Path
 
 _TIERS = {"basic": "基础检索", "multi": "多跳对比", "adversarial": "对抗与故障"}
 _NAMES = {"direct": "Direct", "react": "ReAct", "multi": "多智能体"}
@@ -293,6 +295,54 @@ def _diagnostics(results: dict) -> str:
 {changed} 关闭补查仍然保留 Critic 的拒答和冲突判定，因此这项实验无法单独衡量核查器的贡献。"""
 
 
+def _experiments() -> str:
+    def summary(filename: str) -> dict:
+        return json.loads(Path(__file__).with_name(filename).read_bytes())["summary"]
+
+    hop = summary("hop_results.json")
+    groups, delta = hop["groups"], hop["delta"]
+    model = summary("real_llm_results.json")
+    direct, harness = model["direct"], model["harness"]
+    control = summary("real_refine_control.json")
+    base, pinned = control["harness"], control["pinned"]
+    return f"""## 独立实验 · 补查与本机模型
+
+以上 30 题的计分和对照保持原样。下面两个实验分别回答不同问题。它们的分母、Token 口径和计时独立，部分题目重用，不能相加。
+
+### 有中间线索时，定向补查比重复搜索多解决几题？
+
+[12 题挑战集](../backend/eval/hop_challenge.json)要求先从项目书目抽取论文编号，再找同编号的定量摘要。32 份资料在第一轮已全部可搜。BM25、向量、RRF 和混合重排逐题检查全部正分候选，原题都不能召回目标摘要。
+
+Single-ReAct 通过 {groups["react"]["passed"]}/12，关闭补查通过 {groups["no_refine"]["passed"]}/12，定向补查通过 {groups["full"]["passed"]}/12。重搜原题与定向补查都执行 {groups["full"]["searches"]} 次检索，重搜原题通过 {groups["repeat"]["passed"]}/12。定向补查相对关闭补查净增 {delta["percentage_points"]:g} 个百分点，每题多 {delta["tokens"]:,.2f} 个估算 Token 和 {delta["latency_ms"]:.3f} ms。
+
+这是控制词汇重叠的机制实验。能证明该策略在这些书目依赖题上补齐了证据，不能把原表多通过的 8 题归因于补查。[方法、逐题原文与局限](HOP_ABLATION.md) · [四组完整记录](../backend/eval/hop_results.json)
+
+### 真实 7B 模型接入后，质量和成本如何变化？
+
+使用同一份 Qwen2.5-Coder 7B Instruct Q4_K_M 权重，4 道多跳、4 道冲突或拒答、4 道二跳。主判分沿用事实词组、预期行为和已写角标的校验。闭卷回答没有引文时不扣分。研究流程的二跳双源核验另计 {harness["chain_supported"]}/4。
+
+| 路径 | 通过 | 请求总数 | 每题实际 Token | 每题平均墙钟 |
+| --- | ---: | ---: | ---: | ---: |
+| Real-LLM Direct | {direct["passed"]}/12 | {direct["requests"]} | {direct["mean_tokens"]:,.2f} | {direct["mean_ms"] / 1000:.2f} s |
+| Real-LLM + Harness | {harness["passed"]}/12 | {harness["requests"]} | {harness["mean_tokens"]:,.2f} | {harness["mean_ms"] / 1000:.2f} s |
+
+配对结果为 {model["wins"]} 胜、{model["losses"]} 负、{model["ties"]} 平。真实用量取服务端返回，包含重试。两臂访问资料和调用次数不同，无法单独归因给 Critic。[真实失败案例](REAL_LLM_REPORT.md) · [请求与回包](../backend/eval/real_llm_results.json)
+
+### 补查词已经确定，还需要模型复制一次吗？
+
+首批研究流程中，有 {harness["block_types"].get("query_drift", 0)} 次输出改写了指定补查词。保留首批所有失败，再对同一批题重新推理。仅在宿主直发组，第一次补查调用由宿主直接向工具传入 Critic 已确定的查询，检索后仍由真实模型选段。
+
+同批直连 {control["direct"]["passed"]}/12，原 Harness {base["passed"]}/12，宿主直发 {pinned["passed"]}/12。直发与原流程配对有 {control["wins"]} 胜、{control["losses"]} 负、{control["ties"]} 平。每题平均用量从 {base["mean_tokens"]:,.2f} 变为 {pinned["mean_tokens"]:,.2f} Token。这里针对已观察到的错误复测原题，不能当作独立盲测。两个批次的机器负载不同，不跨批比较耗时。[复测档案](../backend/eval/real_refine_control.json)
+
+```bash
+python -m backend.eval.run_hop_ablation --check
+python -m scripts.run_real_llm_eval --check
+python -m scripts.run_real_llm_eval --check --refine-control
+```
+
+第一条重跑离线消融。后两条以存档回包复核状态机和判分，不启动模型。真正重新推理请使用[本机复现实验协议](REAL_LLM_PROTOCOL.md)。"""
+
+
 def render_report(results: dict) -> str:
     """与 results.json 使用同一次运行的分子、分母、原始输出和计时。"""
     by_id = {a["id"]: a for a in results["architectures"]}
@@ -384,4 +434,6 @@ python -m backend.eval.run_benchmark
 运行 `python -m backend.eval.run_benchmark --check` 可只读复测。程序会逐题比较结果，忽略运行环境、生成时间和机器耗时。可沿[评分器](../backend/eval/metrics.py)的 `score_case` 或[诊断脚本](../backend/eval/diagnostics.py)逐项检查。
 
 题集由本地资料构建，适合回归测试。词组可能出现在错误语境中，逐字引用也无法保证来源本身正确。模拟冲突的指标和口径已有结构化标注。要判断泛化能力，下一步应冻结实现，补充独立盲测题，人工核验未引用的断言，并在固定模型、预算和多次重复实验下复测。
+
+{_experiments()}
 """

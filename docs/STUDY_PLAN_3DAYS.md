@@ -74,6 +74,8 @@ Get-Location
 
 ## Day 3 · 从模拟网关到 DeepSeek
 
+**先看真实回包。** 打开[本机 Qwen 7B 的配对档案](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?lab=real&case=A01)，切换 Direct 与 Harness，检查同一题的原始回答和交付结果。运行 `python -m scripts.run_real_llm_eval --check` 可以在没有显卡和密钥的机器上复核档案。这个命令不重新推理。[真机实测报告](REAL_LLM_REPORT.md)
+
 **⑥ [llm/client.py](../backend/llm/client.py)**　从 `LLMClient.complete` 找到离线与真实请求的分支。`_request` 向配置地址追加 `/chat/completions`，`_decode` 要求回答是 JSON 对象。真实请求失败会报错。
 
 ### 实验 4 · 取消一次格式兼容重试
@@ -106,4 +108,4 @@ Pop-Location
 - **多通过 8 题，全靠补查吗？** 固定离线题上，单智能体 22/30，完整流程 30/30。关闭补查仍是 30/30，工具调用从 222 降至 208。这个实验不能把增益单独归给补查。
 - **100% 能写进简历吗？** 写清“固定 30 题离线回归通过 30 题”，同时给出单题估算 Token 约为单智能体的 4.88 倍。真实模型单题试跑另记。
 
-[继续读源码](ARCHITECTURE_AND_WALKTHROUGH.md) · [核对原始评测](EVAL_REPORT.md) · [练习 25 道追问](INTERVIEW_PLAYBOOK.md)
+[继续读源码](ARCHITECTURE_AND_WALKTHROUGH.md) · [核对原始评测](EVAL_REPORT.md) · [练习 27 道追问](INTERVIEW_PLAYBOOK.md)

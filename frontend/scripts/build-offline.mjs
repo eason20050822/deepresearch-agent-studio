@@ -32,7 +32,7 @@ for (const [, url] of styles.source.matchAll(/url\(\s*["']?([^"')]+)/gi)) {
 
 const readDemo = async file => JSON.parse(await readFile(resolve(root, 'public/demo', file), 'utf8'))
 const manifest = await readDemo('manifest.json')
-const files = ['manifest.json', 'corpus.json', 'eval.json', 'tools.json']
+const files = ['manifest.json', 'corpus.json', 'eval.json', 'tools.json', 'hop.json', 'real.json', 'control.json']
 for (const { id } of manifest.examples) {
   assert.match(id, /^[a-z0-9_-]+$/)
   files.push(id + '.json')

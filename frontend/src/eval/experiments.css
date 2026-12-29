@@ -1,0 +1,121 @@
+.ev-tabs {
+  display: flex; align-items: stretch; width: max-content; max-width: 100%; gap: 4px;
+  padding: 4px; border-radius: 12px; background: var(--input); border: 1px solid var(--line)
+}
+.ev-tabs a, .xp-title nav a, .xp-pick button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  color: var(--muted); font-size: 13px; font-weight: 620; border-radius: 8px; padding: 7px 16px
+}
+.ev-tabs a:hover, .xp-pick button:hover, .xp-title nav a:hover {
+  color: var(--text); background: var(--surface)
+}
+.ev-tabs [aria-current], .xp-pick [aria-pressed=true], .xp-title nav a[aria-current] {
+  background: #61e7d315; color: var(--accent); box-shadow: inset 0 0 0 1px #61e7d32e
+}
+.xp-comparison, .xp-cases, .xp-cost { padding: 22px var(--ev-gutter); font-size: 13px }
+.xp-cases { scroll-margin-top: 106px }
+.xp-comparison { display: grid; grid-template-columns: minmax(280px, .75fr) minmax(0, 1.8fr); align-items: center; gap: var(--ev-gutter) }
+.xp-comparison-body { border-left: 1px solid var(--line); padding-left: var(--ev-gutter); min-width: 0 }
+.xp-change, .xp-pair, .xp-title, .xp-title nav, .xp-pick, .xp-meta, .xp-choose, .xp-pass, .xp-fail,
+.xp-chain :is(h4, a), .xp-inspector h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
+.xp-change { gap: 18px; font-size: clamp(32px, 3vw, 44px); font-weight: 750; margin: 12px 0; line-height: 1.2 }
+.xp-change small { color: var(--muted); font-size: .58em; font-weight: 500; letter-spacing: -1px }
+.xp-change svg { color: var(--faint) }
+.xp-change strong, .xp-em, .xp-pair b, .xp-pass { color: var(--accent) }
+.xp-pair { font-size: 12px; color: var(--muted); gap: 12px }
+.xp-pair b { background: #61e7d311; padding: 5px 8px; border-radius: 6px }
+.xp-table { width: 100%; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums }
+.xp-table :is(th, td) { padding: 8px 4px; border-bottom: 1px solid var(--line-soft); font-weight: 500 }
+.xp-table th:first-child { text-align: left; padding-left: 0 }
+.xp-table thead { color: var(--muted); font-size: 12px }
+.xp-table thead th { padding-top: 0 }
+.xp-table td { font-family: var(--mono) }
+.xp-table tbody tr:last-child > * { border-bottom: 0 }
+.xp-table tbody tr:hover { background: #99aabd08 }
+.xp-note, .xp-meta, .xp-raw, .xp-warn { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; line-height: 1.75 }
+.xp-table + .xp-note, .xp-meta + .xp-note, .xp-warn, .xp-raw { margin-top: 9px }
+.xp-note + .xp-table { margin-top: 18px }
+.xp-title { justify-content: space-between; gap: 14px }
+.xp-title nav, .xp-pick { gap: 5px }
+.xp-title nav a, .xp-pick button {
+  padding: 5px 10px; font-size: 12px; background: var(--surface); border-radius: 6px;
+}
+.xp-title nav a { font: 500 12px/1.6 var(--mono) }
+.xp-question { font-size: 16px; letter-spacing: .05px; font-weight: 570; margin: 20px 0 16px; line-height: 1.75 }
+.xp-question code { color: var(--accent); font-size: 13px; margin-right: 12px }
+.xp-chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; background: var(--input) }
+.xp-chain section { display: flex; flex-direction: column; gap: 10px; padding: 18px; min-width: 0 }
+.xp-chain section + section { border-left: 1px solid var(--line) }
+.xp-chain section:nth-child(2) { background: #b19aff07 }
+.xp-chain section:first-child :is(a, svg) { color: var(--blue) }
+.xp-chain section:last-child :is(a, svg) { color: var(--accent) }
+.xp-chain section:nth-child(2) :is(code, svg) { color: var(--purple) }
+.xp-chain h4, .xp-grid h3, .xp-inspector h3 { font-size: 14px; font-weight: 670 }
+.xp-chain :is(a, code) { margin-top: auto; font-size: 12px; overflow-wrap: anywhere; gap: 4px }
+.xp-chain a:hover { text-decoration: underline }
+.xp-chain p, .xp-output { line-height: 1.8; color: #c5d2e0; overflow-wrap: anywhere }
+.xp-grid, .xp-call { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 22px 0 4px; gap: var(--ev-gutter) }
+.xp-grid > section + section { border-left: 1px solid var(--line); padding-left: var(--ev-gutter) }
+.xp-grid h3 + :is(.xp-note, .xp-pick) { margin-top: 9px }
+.xp-meta { gap: 5px 16px; margin-top: 12px }
+.xp-meta b { color: var(--text); font-size: 14px; font-weight: 640 }
+.xp-pass, .xp-fail { gap: 4px; font-weight: 600 }
+.xp-fail, .xp-warn { color: var(--amber) }
+.xp-raw { border-top: 1px solid var(--line-soft) }
+.xp-raw summary { padding: 10px 0 0; width: fit-content }
+.xp-raw summary:hover, .xp-raw[open] summary { color: var(--accent) }
+.xp-raw pre, .xp-call pre {
+  color: #c7d8e8; background: var(--input); border-radius: 8px; font-size: 12px; line-height: 1.75;
+  padding: 12px; margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 350px; overflow: auto
+}
+.xp-meter { height: 5px; border-radius: 3px; background: var(--line); margin-top: 12px }
+.xp-meter i { display: block; min-width: 2px; border-radius: inherit; height: 100%; background: var(--blue) }
+.xp-grid section + section .xp-meter i { background: var(--accent) }
+.xp-cost .xp-raw { margin-top: 14px }
+.xp-pairs table { margin: 12px 0 6px }
+.xp-pairs th a { color: var(--blue); font-family: var(--mono); text-decoration: underline; text-underline-offset: 3px }
+.xp-pairs td > span { justify-content: flex-end; font-family: var(--sans) }
+.xp-output { margin-top: 10px; white-space: pre-wrap; font-size: 13px }
+.xp-inspector { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line) }
+.xp-choose { margin: 14px 0; gap: 12px }
+.xp-choose select { background: var(--input); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; max-width: 100% }
+.xp-choose .xp-meta { margin: 0 }
+.xp-mode { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 12px }
+.xp-mode span { padding-left: 6px }
+.xp-mode a { padding: 6px 13px; border-radius: 7px; border: 1px solid var(--line); font-size: 13px }
+.xp-mode a[aria-current] { background: #79adff19; border-color: #79adff55; color: var(--blue) }
+.xp-mode a:hover { color: var(--text) }
+.xp-three { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.xp-three > section:nth-child(2) .xp-meter i { background: var(--purple) }
+.xp-call { margin-top: 16px }
+.xp-call h4 { color: var(--muted); font-size: 12px }
+.xp-call pre { min-height: 90px }
+
+@media (max-width: 960px) {
+  .xp-comparison, .xp-cases .xp-grid, .xp-three { grid-template-columns: minmax(0, 1fr) }
+  .xp-comparison-body, .xp-cases .xp-grid > section + section, .xp-three > section + section {
+    padding: 18px 0 0; border: none; border-top: 1px solid var(--line)
+  }
+  .xp-comparison > div:first-child { display: flex; align-items: center; flex-wrap: wrap; gap: 16px }
+  .xp-change { margin: 0; gap: 12px }
+  .xp-chain section { padding: 14px }
+}
+@media (max-width: 720px) {
+  .ev-tabs { width: 100%; gap: 2px }
+  .ev-tabs a { flex: 1 0 auto; font-size: 12px; padding: 8px 2px }
+  .ev-tabs svg { display: none }
+  .xp-grid, .xp-call, .xp-chain { grid-template-columns: minmax(0, 1fr) }
+  .xp-grid > section + section, .xp-chain section + section { border: none; border-top: 1px solid var(--line) }
+  .xp-grid > section + section { padding: 14px 0 0 }
+  .xp-chain section { gap: 6px }
+  .xp-title nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100% }
+  .xp-pick button { padding: 6px; font-size: 11px }
+  .xp-table, .xp-table thead { font-size: clamp(10px, 2.8vw, 12px) }
+  .xp-table :is(th, td) { padding-inline: 2px }
+  .xp-question { margin-top: 15px; font-size: 14px }
+  .xp-comparison, .xp-cases, .xp-cost { padding-block: 16px }
+  .xp-choose select { flex: 1 1 auto; min-width: 0; font-size: 12px }
+  .xp-mode span { padding-left: 0 }
+  .xp-pairs td > span { gap: 2px }
+  .xp-pairs td svg { display: none }
+}

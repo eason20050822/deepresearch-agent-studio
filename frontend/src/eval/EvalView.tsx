@@ -1,16 +1,20 @@
-import { Download, Info, RotateCcw, SlidersHorizontal } from 'lucide-react'
+import { ChartColumn, Cpu, Download, GitBranch, Info, RotateCcw, SlidersHorizontal } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { api, demo } from '../lib/transport'
 import type { Benchmark } from '../types'
 import Charts from './Charts'
 import CaseMatrix from './CaseMatrix'
 import Diagnostics from './Diagnostics'
+import HopLab from './HopLab'
+import RealLab from './RealLab'
+import type { HopData, RealData } from './experiments'
 import './eval.css'
+import './experiments.css'
 
-function download(data: Benchmark) {
+function download(data: unknown, filename: string) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
   const link = document.createElement('a')
-  link.download = 'eval-' + data.generated_at.slice(0, 10) + '.json'
+  link.download = filename
   link.href = url
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
@@ -31,9 +35,74 @@ function Method({data}: {data: Benchmark}) {
   </section>
 }
 
-interface Props { local: boolean; diagnostics: boolean; caseId: string; arch: string }
+interface Props { local: boolean; lab: string; caseId: string; arch: string; control: boolean }
 
-export default function EvalView({ local, diagnostics, caseId, arch }: Props) {
+function Tabs({ active }: { active: string }) {
+  return <nav className="ev-tabs" aria-label="评测分组">
+    {[
+      {id: '', name: '30 题主表', Icon: ChartColumn},
+      {id: 'hop', name: '二跳补查消融', Icon: GitBranch},
+      {id: 'real', name: '本机真模型实测', Icon: Cpu},
+    ].map(({id, name, Icon}) => <a key={id} aria-current={active === id ? 'page' : undefined}
+      href={'#/eval' + (id ? '?lab=' + id : '')}><Icon size={16}/>{name}</a>)}
+  </nav>
+}
+
+function Experiment({ lab, caseId, control }: { lab: 'hop' | 'real'; caseId: string; control: boolean }) {
+  const name = lab === 'real' && control ? 'control' : lab
+  const [data, setData] = useState<HopData | RealData>()
+  const [error, setError] = useState('')
+  const [revision, setRevision] = useState(0)
+  useEffect(() => {
+    let active = true
+    setError('')
+    demo<HopData | RealData>(name + '.json').then(result => {
+      if (!active) return
+      if (result.cases?.length !== 12 || !result.summary || (lab === 'real') !== ('model' in result)) {
+        throw new Error('实验数据缺少完整的 12 组记录。')
+      }
+      if ('model' in result && (result.schema_version !== (control ? 2 : 1)
+        || (control && (!result.summary.pinned || result.cases.some(row => !row.pinned))))) {
+        throw new Error('实测批次与归档不符。')
+      }
+      setData(result)
+    }).catch(e => { if (active) setError(e instanceof Error ? e.message : '实验记录读取失败。') })
+    return () => { active = false }
+  }, [lab, name, control, revision])
+
+  return <div className="ev-lab">
+    <header className="ev-heading">
+      <div>
+        <h1 className="page-title">评测实验室</h1>
+        <p>{lab === 'hop' ? '独立挑战集 · 确定性策略 · 估算 Token' : '本机推理存档 · 原始请求与回包 · 服务端 Token'}</p>
+      </div>
+      {data && <button className="btn" onClick={() => download(data, name === 'hop' ? 'hop_results.json'
+        : name === 'real' ? 'real_llm_results.json' : 'real_refine_control.json')}>
+        <Download size={15}/>导出 JSON
+      </button>}
+    </header>
+    <Tabs active={lab}/>
+    {lab === 'real' && <nav className="xp-mode" aria-label="推理批次">
+      <a aria-current={!control ? 'page' : undefined} href={'#/eval?lab=real&case=' + encodeURIComponent(caseId)}>首批配对</a>
+      <a aria-current={control ? 'page' : undefined} href={'#/eval?lab=real&control=1&case=' + encodeURIComponent(caseId)}>补查修复复测</a>
+      <span>{control ? '原题重新推理 · 同批三组 · 只改补查词执行方式' : '首批档案 · 保留所有失败和重试'}</span>
+    </nav>}
+    {error ? <section className="panel ev-empty" role="alert">
+      {error}<button onClick={() => setRevision(n => n + 1)}>重试</button>
+    </section> : !data ? <div className="panel ev-empty" role="status">正在读取实验档案…</div>
+      : 'model' in data ? <RealLab data={data} caseId={caseId}/> : <HopLab data={data} caseId={caseId}/>}
+  </div>
+}
+
+export default function EvalView(props: Props) {
+  const {lab, caseId} = props
+  return lab === 'hop' || lab === 'real'
+    ? <Experiment key={lab + props.control} lab={lab} caseId={caseId} control={props.control}/>
+    : <BenchmarkView {...props}/>
+}
+
+function BenchmarkView({ local, lab, caseId, arch }: Props) {
+  const diagnostics = lab === 'diagnostics'
   const [data, setData] = useState<Benchmark | null>(null)
   const [error, setError] = useState('')
   const [revision, setRevision] = useState(0)
@@ -81,9 +150,10 @@ export default function EvalView({ local, diagnostics, caseId, arch }: Props) {
         </a>}
         <button className="btn" aria-expanded={method} aria-controls={method ? 'ev-method' : undefined}
           onClick={() => setMethod(!method)}><Info size={15} />评分口径</button>
-        <button className="btn" onClick={() => download(data)}><Download size={15} />导出 JSON</button>
+        <button className="btn" onClick={() => download(data, 'eval-' + data.generated_at.slice(0, 10) + '.json')}><Download size={15} />导出 JSON</button>
       </div>}
     </header>
+    <Tabs active=""/>
     {error ? <section className="panel ev-empty" role="alert">
       {error}<button onClick={() => setRevision(n => n + 1)}>重试</button>
     </section> : data ? <>
