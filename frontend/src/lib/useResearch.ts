@@ -3,7 +3,8 @@ import type { Example, Manifest, Mode, ModelSettings, Plan, Recording, Run, Trac
 import { api, applyEvent, blankRun, demo, subscribe } from './transport'
 
 type Phase = 'loading' | 'idle' | 'playing' | 'paused' | 'running' | 'submitting'
-export const isLocalHost = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+export const isLocalHost = import.meta.env.MODE !== 'standalone'
+  && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
 const initialLive = isLocalHost && new URLSearchParams(location.search).get('local') === '1'
 export const readableError = (e: unknown) => e instanceof Error ? e.message : '暂时无法完成操作，请重试。'
 

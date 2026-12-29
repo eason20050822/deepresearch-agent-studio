@@ -1,12 +1,7 @@
-import { readFileSync } from 'node:fs'
+import { fixture } from './fixture'
 import { expect, test } from '@playwright/test'
 import { API_BASE, api, applyEvent, blankRun, demo, subscribe } from '../src/lib/transport'
 import type { Manifest, Recording, TraceEvent } from '../src/types'
-
-function fixture<T>(name: string): T {
-  const path = new URL(`../public/demo/${name}.json`, import.meta.url)
-  return JSON.parse(readFileSync(path, 'utf8')) as T
-}
 
 // 直接回放导出的文件，确保静态站与 FastAPI 的最终快照可相互验证。
 for (const { id } of fixture<Manifest>('manifest').examples) {

@@ -50,6 +50,18 @@ jobs:
           npm run build
           npx playwright install --with-deps --only-shell chromium
           npm run test:e2e
+      - name: Build and test the standalone HTML without servers or network access
+        working-directory: frontend
+        run: |
+          npm run build:offline
+          npm run test:offline
+      - name: Publish the tested HTML and a one-file ZIP for download
+        run: |
+          mkdir -p frontend/dist/standalone
+          cp standalone/DeepResearch-Studio.html frontend/dist/standalone/
+          python -m zipfile -c frontend/dist/standalone/DeepResearch-Studio.zip standalone/DeepResearch-Studio.html
+          python -m zipfile -t frontend/dist/standalone/DeepResearch-Studio.zip
+          git diff --exit-code -- backend/data backend/eval docs/EVAL_REPORT.md frontend/public/demo
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

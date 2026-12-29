@@ -1,28 +1,12 @@
-import { expect, test } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './replay'
+import { fixture } from './fixture'
 import { readFileSync } from 'node:fs'
 import type { Benchmark, Corpus, Tool } from '../src/types'
 
-function fixture<T>(file: string): T {
-  return JSON.parse(readFileSync(new URL('../public/demo/' + file, import.meta.url), 'utf8'))
-}
-
-test.beforeEach(async ({ page }) => {
-  // 只检查来源链接的目标，测试不向出版机构或第三方模型服务发请求。
-  await page.route(/^https?:/, route => {
-    const host = new URL(route.request().url()).hostname
-    return ['127.0.0.1', 'localhost'].includes(host) ? route.continue() : route.abort()
-  })
-})
-
-test.afterEach(async ({ page }) => {
-  expect(await page.pageErrors()).toEqual([])
-  const errors = (await page.consoleMessages()).filter(message => message.type() === 'error')
-  expect(errors.map(message => message.text())).toEqual([])
-})
-
 test('评测图表、分母和导出结果与真实基准一致', async ({ page }) => {
-  const benchmark = fixture<Benchmark>('eval.json')
-  await page.goto('/#/eval')
+  const benchmark = fixture<Benchmark>('eval')
+  await page.goto('#/eval')
   const table = page.getByRole('table', { name: '三组架构的七项指标' })
   await expect(table.locator('thead th')).toHaveCount(8)
   for (const {name, summary: s} of benchmark.architectures) {
@@ -43,7 +27,7 @@ test('评测图表、分母和导出结果与真实基准一致', async ({ page 
 })
 
 test('按难度、失败架构和题号定位冲突案例，再对照另一架构的原始回答', async ({ page }) => {
-  await page.goto('/#/eval')
+  await page.goto('#/eval')
   const cases = page.locator('.ev-case')
   await expect(cases).toHaveCount(30)
   await page.getByRole('button', { name: '对抗与故障' }).click()
@@ -63,9 +47,9 @@ test('按难度、失败架构和题号定位冲突案例，再对照另一架�
 })
 
 test('检索消融按 K 更新，可用漏检原题复查四路候选，单题链接可复现', async ({ page }) => {
-  const benchmark = fixture<Benchmark>('eval.json')
+  const benchmark = fixture<Benchmark>('eval')
   const {retrieval, refinement} = benchmark
-  await page.goto('/#/eval?lab=diagnostics')
+  await page.goto('#/eval?lab=diagnostics')
   const table = page.getByRole('table', { name: '补查前后配对实验' })
   await expect(table).toContainText(refinement.disabled.passed + '/' + refinement.total)
   await expect(table).toContainText(refinement.default.tokens.toLocaleString('zh-CN'))
@@ -82,15 +66,15 @@ test('检索消融按 K 更新，可用漏检原题复查四路候选，单题�
     await expect(page.getByRole('searchbox', {name:'检索词'})).toHaveValue(original.question)
     await expect(page.locator('.kb-lane')).toHaveCount(4)
   }
-  await page.goto('/#/eval?case=A04')
+  await page.goto('#/eval?case=A04')
   await expect(page.locator('#ev-detail-A04')).toBeInViewport()
   await page.getByRole('link', {name:'对比原题的四路检索'}).click()
   await expect(page.getByRole('searchbox', {name:'检索词'})).toHaveValue(/2032/)
 })
 
 test('成稿来源顺序能定位未排在前两条的段落，分享链接保留架构与实际回答', async ({ page }) => {
-  const {evidence} = fixture<Benchmark>('eval.json')
-  await page.goto('/#/eval?lab=diagnostics')
+  const {evidence} = fixture<Benchmark>('eval')
+  await page.goto('#/eval?lab=diagnostics')
   const table = page.getByRole('table', {name: '标注段落在成稿中的位置'})
   for (const [index, row] of [evidence.react, evidence.multi].entries()) {
     const line = table.locator('tbody tr').nth(index)
@@ -114,14 +98,14 @@ test('成稿来源顺序能定位未排在前两条的段落，分享链接保�
     await expect(review.locator('.ev-markdown')).toBeVisible()
     await review.locator('summary').click()
     await expect(review.locator('.ev-markdown')).toBeHidden()
-    await page.goto('/#/eval?lab=diagnostics')
+    await page.goto('#/eval?lab=diagnostics')
   }
 })
 
 for (const live of [false, true]) {
-  test(`${live ? '本机' : '静态'}四路检索支持 Top K、原段落和工具 Schema 核验`, async ({ page }) => {
-    const doc = fixture<Corpus>('corpus.json').documents.find(d => d.id === 'rag-02')!
-    await page.goto(live ? '/?local=1#/knowledge' : '/#/knowledge')
+  test(`${live ? '本机' : '静态'}四路检索支持 Top K、原段落和工具 Schema 核验`, { tag: live ? '@live' : '@replay' }, async ({ page }) => {
+    const doc = fixture<Corpus>('corpus').documents.find(d => d.id === 'rag-02')!
+    await page.goto(live ? '/?local=1#/knowledge' : '#/knowledge')
     const note = page.locator('.kb-compare-note')
     await expect(note).toContainText(live ? '本机 API' : '浏览器计算')
     await page.getByLabel('每列结果数').selectOption('3')
@@ -142,7 +126,7 @@ for (const live of [false, true]) {
     await page.getByLabel('筛选文档').fill(doc.id)
     await expect(page.locator('button.kb-doc-row')).toHaveText([new RegExp(doc.title)])
     await page.getByRole('button', { name: 'MCP 工具', exact: true }).click()
-    const {tools} = fixture<{tools: Tool[]}>('tools.json')
+    const {tools} = fixture<{tools: Tool[]}>('tools')
     for (const tool of tools) {
       await page.getByRole('button', { name: tool.name, exact: true }).click()
       const json = await page.getByLabel('输入参数 JSON Schema').innerText()
@@ -153,7 +137,7 @@ for (const live of [false, true]) {
 
 test('窄屏使用主导航遍历完整工作台，页面本身不出现横向滚动', async ({ page }) => {
   await page.setViewportSize({width: 360, height: 800})
-  await page.goto('/#/studio')
+  await page.goto('#/studio')
   const nav = page.getByRole('navigation', {name: '主导航'})
   for (const [label, ready] of [
     ['运行轨迹', '.tr-pick'], ['评测实验室', '.ev-case'],

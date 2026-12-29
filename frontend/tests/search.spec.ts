@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test'
 import { deepStrictEqual, ok } from 'node:assert'
 import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
+import { fixture } from './fixture'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { BrowserIndex } from '../src/lib/search'
@@ -9,7 +10,7 @@ import type { Corpus, Hit, SearchMode } from '../src/types'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const modes: SearchMode[] = ['bm25', 'vector', 'rrf', 'hybrid']
-const corpus: Corpus = JSON.parse(readFileSync(resolve(root, 'frontend/public/demo/corpus.json'), 'utf8'))
+const corpus = fixture<Corpus>('corpus')
 
 /** Python 只在测试中作为参考实现。部署包的搜索不需要 Python 或网络。 */
 function searchPython(queries: string[]): Hit[][][] {

@@ -1,33 +1,18 @@
 import { readFileSync } from 'node:fs'
-import { expect, test as base, type Page } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './replay'
+import { fixture } from './fixture'
 import type { Manifest, Recording } from '../src/types'
-
-function fixture<T>(name: string): T {
-  return JSON.parse(readFileSync(new URL(`../public/demo/${name}.json`, import.meta.url), 'utf8'))
-}
 
 const { examples } = fixture<Manifest>('manifest')
 const { run, events } = fixture<Recording>(examples[0].id)
 
-// 即使同一个测试环境里 FastAPI 在运行，静态访问也不能偷偷依赖它。
-const test = base.extend<{ studio: Page }>({
-  studio: async ({ page }, use) => {
-    const errors: string[] = []
-    page.on('pageerror', error => errors.push(error.message))
-    page.on('console', message => {
-      if (message.type() === 'error') errors.push(message.text())
-    })
-    page.on('request', request => {
-      if (/^\/api(?:\/|$)/.test(new URL(request.url()).pathname)) errors.push(request.url())
-    })
-    await page.goto('./#/studio')
-    await expect(page.getByRole('button', { name: '导出 Markdown' })).toBeEnabled()
-    await use(page)
-    expect(errors).toEqual([])
-  },
+test.beforeEach(async ({ page }) => {
+  await page.goto('#/studio')
+  await expect(page.getByRole('button', { name: '导出 Markdown' })).toBeEnabled()
 })
 
-test('五个范例都能切换、快进到对应报告和引用列表', async ({ studio: page }) => {
+test('五个范例都能切换、快进到对应报告和引用列表', async ({ page }) => {
   expect(examples).toHaveLength(5)
   for (const example of examples) {
     const sample = fixture<Recording>(example.id)
@@ -41,7 +26,7 @@ test('五个范例都能切换、快进到对应报告和引用列表', async ({
   }
 })
 
-test('人工审批只读，播放暂停与倍速切换不会提前泄露终稿', async ({ studio: page }) => {
+test('人工审批只读，播放暂停与倍速切换不会提前泄露终稿', async ({ page }) => {
   await page.getByRole('switch', { name: '人工审批大纲' }).click()
   await page.getByRole('button', { name: '回放研究过程' }).click()
   const dialog = page.getByRole('dialog', { name: '审批研究大纲' })
@@ -64,7 +49,7 @@ test('人工审批只读，播放暂停与倍速切换不会提前泄露终稿',
   await expect(page.getByRole('article')).toContainText('结论与局限')
 })
 
-test('行内角标逐条定位到原段落，下载 Markdown 与录制输出逐字一致', async ({ studio: page }) => {
+test('行内角标逐条定位到原段落，下载 Markdown 与录制输出逐字一致', async ({ page }) => {
   const [first, second] = run.citations
   await page.getByRole('button', { name: '查看引用 [1]', exact: true }).first().click()
   const dialog = page.getByRole('dialog', { name: '引用溯源' })
@@ -84,7 +69,7 @@ test('行内角标逐条定位到原段落，下载 Markdown 与录制输出逐�
   expect(readFileSync(await file.path(), 'utf8')).toBe(run.report)
 })
 
-test('从核查节点打开瀑布图，追溯打回、压缩和对应的检索输入输出', async ({ studio: page }) => {
+test('从核查节点打开瀑布图，追溯打回、压缩和对应的检索输入输出', async ({ page }) => {
   await page.getByTitle('查看 Critic 节点').click()
   await expect(page).toHaveURL(/#\/trace$/)
   const role = page.getByLabel('智能体筛选')

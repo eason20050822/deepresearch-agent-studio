@@ -10,6 +10,7 @@ import AgentGraph from './studio/AgentGraph'
 import HistoryPanel from './studio/History'
 import Settings from './studio/Settings'
 import type { Mode } from './types'
+import mark from './mark.svg?inline'
 import './app.css'
 
 const ReportView = lazy(() => import('./report/ReportView'))
@@ -90,7 +91,7 @@ export default function App() {
       <header className="app-header">
         <div className="header-wrap frame">
           <a className="wordmark" href="#/studio" aria-label="DeepResearch Studio 首页">
-            <img src="./mark.svg" width={34} height={34} alt=""/>
+            <img src={mark} width={34} height={34} alt=""/>
             <span>DeepResearch <em>Studio</em></span>
           </a>
           <nav aria-label="主导航" className="app-nav">

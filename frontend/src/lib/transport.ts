@@ -17,7 +17,7 @@ function localBase(value?: string): string {
 
 export const API_BASE = localBase(import.meta.env?.VITE_API_BASE)
 
-export async function json<T>(url: string, init: RequestInit = {}): Promise<T> {
+async function json<T>(url: string, init: RequestInit = {}): Promise<T> {
   let response: Response
   try {
     response = await fetch(url, {
@@ -45,7 +45,13 @@ export async function json<T>(url: string, init: RequestInit = {}): Promise<T> {
   }
 }
 
-export function demo<T>(filename: string): Promise<T> {
+export async function demo<T>(filename: string): Promise<T> {
+  // 单文件包按需解析内嵌 JSON。丢失记录时直接报错，绝不回退到网络。
+  if (import.meta.env?.MODE === 'standalone') {
+    const raw = document.getElementById('demo-' + filename)?.textContent
+    if (!raw) throw new Error('缺少离线演示数据，请重新构建或下载完整文件。')
+    return JSON.parse(raw) as T
+  }
   // 文档相对路径同时适用于 Vite 根路径、Pages 子目录与 Hash 路由。
   return json<T>(`./demo/${encodeURIComponent(filename)}`)
 }

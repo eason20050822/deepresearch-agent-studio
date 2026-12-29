@@ -43,7 +43,7 @@ export default function Settings({ research: s, onClose }: {research:Research;on
   return <Dialog title="API 设置" width={550} onClose={onClose}>
     {!isLocalHost ?
       <div className="local-guide">
-        <div className="lock-note"><Laptop size={18}/><p>公开站点只加载静态资料。启动本机服务后，可运行自定义课题、编辑大纲，并接入真实模型。</p></div>
+        <div className="lock-note"><Laptop size={18}/><p>当前为静态回放。启动本机服务后，可运行自定义课题、编辑大纲，并接入真实模型。</p></div>
         <h3>在 Windows 上启动</h3>
         <p>下载仓库并解压，在项目根目录打开 PowerShell。</p>
         <pre>powershell -ExecutionPolicy Bypass -File .\start_local.ps1</pre>
@@ -71,7 +71,7 @@ export default function Settings({ research: s, onClose }: {research:Research;on
             }}/>
         </label>
         <label>模型名称
-          <input value={draft.model} autoComplete="off" placeholder="如 deepseek-chat 或 qwen-plus" maxLength={128}
+          <input value={draft.model} autoComplete="off" placeholder="如 deepseek-flash 或 qwen-plus" maxLength={128}
             onChange={e=>setDraft({...draft,model:e.target.value})}/>
         </label>
         <label>API Key
