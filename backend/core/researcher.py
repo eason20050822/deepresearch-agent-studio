@@ -78,6 +78,9 @@ def _select(hits: list[Hit], focus: str, question: str, *, limit: int) -> list[H
 class ResearcherAgent:
     MAX_ACTIONS = 3
 
+    def __init__(self, *, pin_refine: bool = False):
+        self.pin_refine = pin_refine
+
     async def research(
         self, session: Session, task: Subtask, *, correction: str = "", single: bool = False
     ) -> list[Claim]:
@@ -124,11 +127,16 @@ class ResearcherAgent:
                 "used": list(used),
                 "observations": local_window.render(),
             }
-            raw = await session.ask("Researcher", payload, offline, _INSTRUCTIONS)
-            try:
-                decision = Decision.model_validate(raw)
-            except ValidationError:
-                raise LLMError("研究节点返回了不符合约定的工具动作") from None
+            if self.pin_refine and correction and not used:
+                # 消融组的首个补查动作已由审核阶段决定。直接调工具，不让模型复述查询。
+                decision = Decision(action=_KB, query=correction)
+                session.trace.emit("pinned_query", task_id=task.id, query=correction)
+            else:
+                raw = await session.ask("Researcher", payload, offline, _INSTRUCTIONS)
+                try:
+                    decision = Decision.model_validate(raw)
+                except ValidationError:
+                    raise LLMError("研究节点返回了不符合约定的工具动作") from None
             if decision.action == "finish":
                 selected = [
                     collected[i] for i in dict.fromkeys(decision.chunk_ids) if i in collected

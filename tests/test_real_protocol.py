@@ -1,12 +1,18 @@
 """仅测试协议边界与档案重放，不把测试回包写进任何实测产物。"""
 
 import json
+from collections import Counter
+from contextlib import closing
 from copy import deepcopy
+from itertools import permutations
 
 import httpx
 import pytest
 
-from backend.eval.real_eval import arm_order, load_sample, replay_arm, run_arm
+from backend.core.engine import ResearchEngine
+from backend.core.researcher import ResearcherAgent
+from backend.core.session import Session
+from backend.eval.real_eval import CONTROL_ARMS, arm_order, load_sample, replay_arm, run_arm
 from backend.eval.real_protocol import (
     MODEL,
     SAMPLE,
@@ -16,6 +22,8 @@ from backend.eval.real_protocol import (
     validate_decision,
 )
 from backend.llm import LLMError
+from backend.models import RunRequest, Subtask
+from backend.storage import Repository
 from scripts.local_llama import server
 
 
@@ -36,6 +44,33 @@ def test_sample_pairing_is_balanced_and_order_alternates():
     assert [sum(k.startswith(prefix) for k in SAMPLE) for prefix in "MAH"] == [4, 4, 4]
     assert [c["expected"] for c, _ in sample[4:8]] == ["conflict", "conflict", "abstain", "abstain"]
     assert arm_order(0) == arm_order(1)[::-1]
+    assert Counter(arm_order(i, True) for i in range(12)) == {
+        order: 2 for order in permutations(CONTROL_ARMS)
+    }
+
+
+async def test_pinned_refine_dispatches_once_then_requests_evidence_selection(monkeypatch):
+    sample, _ = load_sample()
+    case, index = sample[-1]
+    anchor = case["facts"][0]["terms"][0]
+    asked = []
+
+    async def decide(session, role, payload, offline, system):
+        assert role == "Researcher" and payload["used"] == ["hybrid_kb_search"]
+        assert payload["correction"] == anchor
+        asked.append(payload)
+        return {"action": "finish", "chunk_ids": [payload["observations"][0]["chunk_id"]]}
+
+    monkeypatch.setattr(Session, "ask", decide)
+    with closing(Repository(":memory:")) as repo:
+        session = ResearchEngine(repo, index).prepare(RunRequest(question=case["question"]))
+        claims = await ResearcherAgent(pin_refine=True).research(
+            session, Subtask(id="r1", question=anchor), correction=anchor
+        )
+        assert len(asked) == len(claims) == 1
+        assert anchor in claims[0].text
+        events = repo.events(session.run.trace_id)
+        assert [e["data"]["query"] for e in events if e["kind"] == "pinned_query"] == [anchor]
 
 
 def test_no_usage_estimate_or_alias_substitution():

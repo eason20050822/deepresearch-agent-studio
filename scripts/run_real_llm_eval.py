@@ -17,6 +17,7 @@ if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from backend.eval.real_eval import (
+    CONTROL_RESULT,
     RESULT,
     arm_order,
     digest,
@@ -48,7 +49,8 @@ async def measure(http: httpx.AsyncClient, record: dict) -> None:
         sample, record["inputs"] = load_sample()
         record["started_at"] = _timestamp()
         for i, (case, index) in enumerate(sample):
-            row = {"id": case["id"], "question": case["question"], "order": list(arm_order(i))}
+            order = arm_order(i, record["schema_version"] == 2)
+            row = {"id": case["id"], "question": case["question"], "order": list(order)}
             for arm in row["order"]:
                 result = await run_arm(case, index, arm, post)
                 row[arm] = result
@@ -75,20 +77,24 @@ def main() -> None:
     )
     parser.add_argument("--device", default="Vulkan0", help="llama.cpp 设备名；CPU 用 none")
     parser.add_argument("--output-root", type=Path, default=ROOT)
+    parser.add_argument("--refine-control", action="store_true", help="另跑三组同题补查控制实验")
     args = parser.parse_args()
-    path = args.output_root / RESULT
+    path = args.output_root / (CONTROL_RESULT if args.refine_control else RESULT)
+    version = 2 if args.refine_control else 1
     if args.check:
         record = json.loads(path.read_bytes())
+        if record["schema_version"] != version:
+            raise ValueError("档案与所选实验不符")
         asyncio.run(verify_archive(record))
         print("Verified stored requests, raw responses, usage, evidence and grades. No inference.")
     else:
         if path.exists():
             parser.error("目标已有实测档案。使用 --output-root 指定新目录，保留首轮数据。")
-        record = {"schema_version": 1, "cases": []}
+        record = {"schema_version": version, "cases": []}
         with server(args.server, args.weights, args.device, record) as http:
             asyncio.run(measure(http, record))
         record["records_sha256"] = digest(record["cases"])
-        record["summary"] = summarize(record["cases"])
+        record["summary"] = summarize(record["cases"], args.refine_control)
         path.parent.mkdir(parents=True, exist_ok=True)
         temp = path.with_suffix(".json.tmp")
         temp.write_text(
