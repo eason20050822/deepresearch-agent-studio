@@ -2,6 +2,7 @@
 /repopilot-coding-agent/
 /dataops-guard-agent/
 /agentkernel-os/
+/eason20050822/
 
 # 本地配置、模型密钥与运行数据
 .env
