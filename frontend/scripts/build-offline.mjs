@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { build } from 'vite'
+import { singleZip } from './single-zip.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const target = resolve(root, '../standalone')
@@ -32,7 +33,10 @@ for (const [, url] of styles.source.matchAll(/url\(\s*["']?([^"')]+)/gi)) {
 
 const readDemo = async file => JSON.parse(await readFile(resolve(root, 'public/demo', file), 'utf8'))
 const manifest = await readDemo('manifest.json')
-const files = ['manifest.json', 'corpus.json', 'eval.json', 'tools.json', 'hop.json', 'real.json', 'control.json']
+const files = [
+  'manifest.json', 'corpus.json', 'eval.json', 'tools.json', 'hop.json', 'real.json', 'control.json',
+  'blind.json', 'blind-calls.json', 'blind-tutorial.json',
+]
 for (const { id } of manifest.examples) {
   assert.match(id, /^[a-z0-9_-]+$/)
   files.push(id + '.json')
@@ -65,5 +69,9 @@ assert.doesNotMatch(html, /<script\b[^>]*\bsrc=|<link\b[^>]*href="(?!data:)/i)
 
 await mkdir(target, { recursive: true })
 const file = resolve(target, 'DeepResearch-Studio.html')
+const archive = resolve(target, 'DeepResearch-Studio.zip')
+const zip = singleZip('DeepResearch-Studio.html', html)
 await writeFile(file, html)
+await writeFile(archive, zip)
 console.log('%s · %d JSON · %d bytes', file, files.length, Buffer.byteLength(html))
+console.log('%s · 1 HTML · %d bytes', archive, zip.length)

@@ -39,6 +39,11 @@
 .start-button.halt {color:#ff9f9d;border:1px solid #6c3841;background:#ff717e12}
 .start-button.halt:hover {background:#ff717e22}
 .offline-hint {margin-top:11px;font-size:12px;color:var(--muted);line-height:1.7}
+.cfg-lab,.cfg-lab a {display:flex;align-items:center;gap:6px}
+.cfg-lab {margin-top:12px;justify-content:space-between;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.cfg-lab a {min-height:26px;color:#c2d5ed;white-space:nowrap}
+.cfg-lab a svg {color:var(--accent)}
+.cfg-lab a:hover,.cfg-lab a:focus-visible {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .budget-card .cfg-title span {font-size:13px;color:var(--accent)}
 .budget-track {height:6px;background:#223242;overflow:hidden;border-radius:9px;margin:16px 0 10px}
 .budget-track>div {background:linear-gradient(90deg,#4698ed,#61e7d3);border-radius:9px;height:100%;transition:width .2s}

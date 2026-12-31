@@ -47,7 +47,7 @@ export default function App() {
   useEffect(() => {
     const change = (event: HashChangeEvent) => {
       setRoute(readRoute())
-      const lab = (url: string) => new URL(url).hash.match(/^#\/eval\?lab=(hop|real)(?:&|$)/)?.[1]
+      const lab = (url: string) => new URL(url).hash.match(/^#\/eval\?lab=(hop|real|blind)(?:&|$)/)?.[1]
       if (!lab(event.newURL) || lab(event.oldURL) !== lab(event.newURL)) window.scrollTo({ top: 0 })
     }
     window.addEventListener('hashchange', change)
@@ -152,6 +152,7 @@ export default function App() {
             </div> : <Loading/>)}
           {page === 'eval' && <EvalView local={local && connected === true}
             lab={params.get('lab') ?? ''} caseId={params.get('case') ?? ''}
+            params={params}
             control={params.get('control') === '1'}
             arch={params.get('arch') ?? ''}/>}
           {page === 'knowledge' && <KnowledgeView local={local && connected === true}

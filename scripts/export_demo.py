@@ -17,6 +17,7 @@ from backend.rag import HybridIndex
 from backend.rag.text import CONCEPTS, STOP_WORDS
 from backend.storage import Repository
 from backend.tools.catalog import build_registry
+from scripts.blind_export import blind_bundle
 
 DEFAULT = Path(__file__).resolve().parents[1] / "frontend/public/demo"
 EVAL = Path(__file__).resolve().parents[1] / "backend/eval"
@@ -178,6 +179,7 @@ def _write_bundle(output: Path, bundle: dict[str, str]) -> None:
 async def export_demo(output: Path = DEFAULT, *, check: bool = False) -> None:
     index = HybridIndex()
     catalog = _catalog(index)
+    catalog.update(await blind_bundle())
     records = {}
     if check:
         for key in [*catalog, *(k for k, _, _ in EXAMPLES)]:
@@ -201,10 +203,22 @@ async def export_demo(output: Path = DEFAULT, *, check: bool = False) -> None:
         await asyncio.to_thread(_write_bundle, output, bundle)
 
 
+async def export_blind(output: Path = DEFAULT) -> None:
+    """增量导出，既有五条研究录像保留原来的 ID、时间与调度轨迹。"""
+    bundle = {key: _encode(data) for key, data in (await blind_bundle()).items()}
+    await asyncio.to_thread(_write_bundle, output, bundle)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT, help="静态 JSON 的输出目录")
-    parser.add_argument("--check", action="store_true", help="只读检查已有文件")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--check", action="store_true", help="只读检查已有文件")
+    group.add_argument("--blind-only", action="store_true", help="只生成盲测与审校练习资源")
     args = parser.parse_args()
-    asyncio.run(export_demo(args.output, check=args.check))
-    print(f"Validated {len(EXAMPLES)} offline research traces.")
+    if args.blind_only:
+        asyncio.run(export_blind(args.output))
+        print("Exported the blind study and teaching example.")
+    else:
+        asyncio.run(export_demo(args.output, check=args.check))
+        print(f"Validated {len(EXAMPLES)} offline research traces and 24 paired blind cases.")

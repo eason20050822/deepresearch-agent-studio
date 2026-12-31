@@ -9,7 +9,8 @@ test('断网双击后，录制与导出数据一致，字体、图标可用，�
   await expect(page.getByRole('button', { name: '导出 Markdown' })).toBeEnabled()
   expect(await page.evaluate(() => navigator.onLine)).toBe(false)
   const { examples } = fixture<Manifest>('manifest')
-  const ids = ['manifest', 'eval', 'corpus', 'tools', 'hop', 'real', 'control', ...examples.map(item => item.id)]
+  const ids = ['manifest', 'eval', 'corpus', 'tools', 'hop', 'real', 'control', 'blind', 'blind-calls', 'blind-tutorial',
+    ...examples.map(item => item.id)]
   await expect(page.locator('script[id^="demo-"]')).toHaveCount(ids.length)
   for (const id of ids) {
     const raw = await page.locator('script[id="demo-' + id + '.json"]').textContent()

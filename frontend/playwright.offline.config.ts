@@ -5,7 +5,8 @@ import shared from './playwright.config'
 export default defineConfig({
   ...shared,
   webServer: [],
-  testMatch: ['**/static.spec.ts', '**/labs.spec.ts', '**/experiments.spec.ts', '**/standalone.offline.ts'],
+  testMatch: ['**/static.spec.ts', '**/labs.spec.ts', '**/experiments.spec.ts',
+    '**/blind.spec.ts', '**/standalone.offline.ts'],
   grepInvert: /@live/,
   use: { ...shared.use, offline: true, serviceWorkers: 'block' },
 })

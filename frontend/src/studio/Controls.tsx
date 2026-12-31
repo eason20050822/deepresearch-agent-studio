@@ -1,5 +1,5 @@
 import {
-  Atom, BrainCircuit, CarFront, Check, ChevronDown, ChevronRight, Copy, Cpu, Database,
+  Atom, BrainCircuit, CarFront, ChartNoAxesCombined, Check, ChevronDown, ChevronRight, Copy, Cpu, Database,
   FilePenLine, Gauge, History, Laptop, MonitorPlay, Network, Play, RotateCcw, ServerCog,
   Settings2, ShieldCheck, Square, X, type LucideIcon,
 } from 'lucide-react'
@@ -118,6 +118,11 @@ export default function Controls({ research: s, onSettings, onHistory, onTrace, 
               s.mode === 'replay' ? '回放研究过程' : '开始研究'}
           </button>}
         {custom && <p className="offline-hint">自定义课题需要本机研究服务，静态回放可选择上方范例。</p>}
+        <nav className="cfg-lab" aria-label="v3 实验">
+          <span>v3 实验</span>
+          <a href="#/eval?lab=blind&case=demo"><Network size={14}/>声明审校示例</a>
+          <a href="#/eval?lab=blind&view=pairs"><ChartNoAxesCombined size={14}/>7B 盲测</a>
+        </nav>
       </section>
 
       {run && usage && <section className="panel budget-card">

@@ -1,16 +1,10 @@
-import { useState } from 'react'
-import { FileJson, ShieldCheck } from 'lucide-react'
+import CallInspector from './CallInspector'
 import { CaseNav, Comparison, Raw, Status } from './LabParts'
 import { num, seconds } from './experiments'
 import type { Arm, RealData, RunRecord } from './experiments'
 
 const titles = {direct: 'Direct · 闭卷', harness: 'Harness · 研究流程', pinned: '宿主直发 · 补查词锁定'}
 const short = {direct: 'Direct', harness: 'Harness', pinned: '宿主直发'}
-const actions: Record<string, string> = {
-  unknown_reference: '编号越界', unsupported_quote: '原句不符', schema: '字段不符',
-  invalid_json: 'JSON 无效', truncated: '输出截断', query_drift: '补查词偏离',
-  tool_policy: '工具策略违规', retry: '反馈重试', unwrap_fence: '去除代码围栏',
-}
 const armsOf = (control: boolean): Arm[] => control ? ['direct', 'harness', 'pinned'] : ['direct', 'harness']
 
 function Answer({arm, record: r}: {arm: Arm; record: RunRecord}) {
@@ -61,48 +55,6 @@ function PairTable({rows}: {rows: RealData['cases']}) {
     </table>
     <p>点题号切换下方复核记录。拦截次数按表头顺序排列。</p>
   </details>
-}
-
-function CallInspector({row}: {row: RealData['cases'][number]}) {
-  const arms = armsOf(!!row.pinned)
-  const [arm, setArm] = useState<Arm>(row.pinned ? 'pinned' : 'harness')
-  const [index, setIndex] = useState(0)
-  const {calls} = row[arm]!
-  const c = calls[index]
-  const {usage} = c.response
-  const next = calls.findIndex((call, i) => i > index && call.blocks.length)
-  const first = calls.findIndex(call => call.blocks.length)
-  return <section className="xp-inspector">
-    <div className="xp-title">
-      <h3><FileJson size={16}/>逐次模型调用</h3>
-      <div className="xp-pick">
-        {arms.map(k => <button key={k} aria-pressed={k === arm} onClick={() => {setArm(k); setIndex(0)}}>
-          {short[k]} · {row[k]!.requests}
-        </button>)}
-      </div>
-    </div>
-    <div className="xp-choose">
-      <select aria-label="选择模型调用" value={index} onChange={ev => setIndex(Number(ev.target.value))}>
-        {calls.map((call, i) => <option key={call.response.id} value={i}>
-          {String(i + 1).padStart(2, '0')} · {call.role}{call.attempt === 2 ? ' · 重试' : ''}
-          {call.blocks.length ? ' · 拦截 ' + call.blocks.length : ''}
-        </option>)}
-      </select>
-      {first !== -1 && <button className="btn" disabled={next < 0 && first === index}
-        onClick={() => setIndex(next < 0 ? first : next)}>
-        <ShieldCheck size={15}/>{next < 0 ? '首个拦截' : '下一个拦截'}
-      </button>}
-      <div className="xp-meta"><span>输入 {num(usage.prompt_tokens)}</span><span>输出 {num(usage.completion_tokens)}</span>
-        <span>{seconds(c.wall_ms)}</span></div>
-    </div>
-    {c.blocks.map((b, i) => <p key={i} className="xp-warn">{actions[b.code] ?? b.code} · {b.detail}</p>)}
-    {c.repairs.length > 0 && <p className="xp-note">修正动作　{c.repairs.map(key => actions[key] ?? key).join(' / ')}</p>}
-    <div className="xp-call">
-      <section><h4>原始输入</h4><pre>{c.request.messages.map(m => m.role + '\n' + m.content).join('\n\n')}</pre></section>
-      <section><h4>模型原始输出</h4><pre>{c.response.choices[0].message.content}</pre></section>
-    </div>
-    <Raw label="完整请求、回包与宿主处理" value={c}/>
-  </section>
 }
 
 export default function RealLab({data, caseId}: {data: RealData; caseId: string}) {
@@ -158,7 +110,8 @@ export default function RealLab({data, caseId}: {data: RealData; caseId: string}
       <div className={pinned ? 'xp-grid xp-three' : 'xp-grid'}>
         {arms.map(k => <Answer key={k} arm={k} record={row[k]!}/>)}
       </div>
-      <CallInspector key={row.id} row={row}/>
+      <CallInspector key={row.id} arms={arms} names={short} initial={row.pinned ? 'pinned' : 'harness'}
+        batches={{direct: row.direct.calls, harness: row.harness.calls, pinned: row.pinned?.calls ?? []}}/>
     </section>
     <p className="xp-note">本页只读回放已完成的本机推理，不会启动模型。A01 与 A02 使用模拟冲突资料，A04 与 A06 考察拒答。
       拦截按被拒绝的动作、编号或语句计数，单个回包可触发多次。词组命中不等于语义完全正确。</p>

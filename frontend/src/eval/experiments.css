@@ -101,7 +101,7 @@
   .xp-chain section { padding: 14px }
 }
 @media (max-width: 720px) {
-  .ev-tabs { width: 100%; gap: 2px }
+  .ev-tabs { width: 100%; gap: 2px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .ev-tabs a { flex: 1 0 auto; font-size: 12px; padding: 8px 2px }
   .ev-tabs svg { display: none }
   .xp-grid, .xp-call, .xp-chain { grid-template-columns: minmax(0, 1fr) }

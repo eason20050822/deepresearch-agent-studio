@@ -343,6 +343,49 @@ python -m scripts.run_real_llm_eval --check --refine-control
 第一条重跑离线消融。后两条以存档回包复核状态机和判分，不启动模型。真正重新推理请使用[本机复现实验协议](REAL_LLM_PROTOCOL.md)。"""
 
 
+def _blind_appendix() -> str:
+    """仅读取另一份封存报告的数字。任何输入、判分及抽样仍由冻结模块定义。"""
+    path = Path(__file__).parent / "blind_v3" / "results.json"
+    study = json.loads(path.read_bytes())
+    s = study["summary"]
+    paths = ("单轮闭卷", "原研究流程", "宿主直发补查", "直发与反证审校")
+    rows = []
+    for key, name in zip("ABCD", paths, strict=True):
+        m = s["arms"][key]["metrics"]
+        accuracy, caught = m["accuracy"], m["catch"]
+        rows.append(
+            f"| {key} {name} | {accuracy['total']}/{accuracy['count']} "
+            f"| {accuracy['low'] * 100:.2f}% 至 {accuracy['high'] * 100:.2f}% "
+            f"| {caught['total']}/{caught['count']} "
+            f"| {m['tokens']['estimate']:,.3f} | {m['latency_ms']['estimate'] / 1000:.2f} s |"
+        )
+    differences = []
+    for name in ("C-B", "D-C"):
+        paired = s["contrasts"][name]["paired"]
+        p = paired["holm_p"]
+        verdict = "达到显著性标准" if p < 0.05 else "未达显著性标准"
+        differences.append(
+            f"- {name}　{paired['wins']} 胜、{paired['losses']} 负、{paired['ties']} 平，"
+            f"Holm p = {p:.6g}，{verdict}。"
+        )
+    additions = s["arms"]["D"]["metrics"]["new_catch"]
+    return f"""## 冻结后的独立盲测 · 24 题 × 4 组
+
+以下数据单独计算，原 30 题的分母与结果保持不变。新题在[代码与协议冻结](V3_PROTOCOL.md)后编写，书目追溯、年份更新、口径陷阱、例外与拒答各六题。用同一份本机 7B 权重完成 {study["tasks"]} 个任务，保留全部 {study["requests"]} 次模型调用。
+
+| 组 | 通过 | 准确率 95% 区间 | 反证捕获 | 每题真实 Token | 每题墙钟 |
+| --- | ---: | --- | ---: | ---: | ---: |
+{chr(10).join(rows)}
+
+按题配对、分层自举 5,000 次。四组准确率的六个两两比较共用一组 Holm 校正，以下两项在制题前指定。
+
+{chr(10).join(differences)}
+
+D 组有 {additions["total"]}/{additions["count"]} 条预标反证由新增查询首次发现，随后写入主结论并正确引用。上表的反证捕获还包含研究者早已找到的材料。D-C 同时改变证据图、检索和终稿裁决。要分析额外检索，请查同一初稿的 S、R 两项对照。
+
+[全部指标、区间和逐题结果](BLIND_V3_REPORT.md) · [一手材料](BLIND_V3_SOURCES.md) · [真实失败复盘](REAL_LLM_REPORT.md) · [交互看板](https://eason20050822.github.io/deepresearch-agent-studio/#/eval?lab=blind&view=pairs)"""
+
+
 def render_report(results: dict) -> str:
     """与 results.json 使用同一次运行的分子、分母、原始输出和计时。"""
     by_id = {a["id"]: a for a in results["architectures"]}
@@ -436,4 +479,6 @@ python -m backend.eval.run_benchmark
 题集由本地资料构建，适合回归测试。词组可能出现在错误语境中，逐字引用也无法保证来源本身正确。模拟冲突的指标和口径已有结构化标注。要判断泛化能力，下一步应冻结实现，补充独立盲测题，人工核验未引用的断言，并在固定模型、预算和多次重复实验下复测。
 
 {_experiments()}
+
+{_blind_appendix()}
 """

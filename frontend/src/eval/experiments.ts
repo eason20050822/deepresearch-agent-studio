@@ -50,7 +50,7 @@ interface Usage {
   chain_supported: boolean | number | null
 }
 
-interface Call {
+export interface Call {
   role: string
   attempt: number
   request: { messages: { role: string; content: string }[] }

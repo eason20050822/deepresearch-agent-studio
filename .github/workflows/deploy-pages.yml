@@ -26,6 +26,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The freeze tag must precede the four sealed input files.
+          fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
@@ -40,6 +42,13 @@ jobs:
           python -m backend.eval.run_hop_ablation --check
           python -m scripts.run_real_llm_eval --check
           python -m scripts.run_real_llm_eval --check --refine-control
+      - name: Rebuild the frozen 24 × 4 study from the original responses without a GPU
+        run: |
+          python -m scripts.freeze_v3 --check-history
+          python -m scripts.run_blind_v3 --validate
+          python -m scripts.check_blind_isolation --check
+          python -m scripts.run_blind_v3 --check --check-history
+          python -m scripts.report_blind_v3 --check
           python -m scripts.export_demo --check
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -50,21 +59,20 @@ jobs:
         working-directory: frontend
         run: |
           npm ci --no-audit --no-fund
+          npm run typecheck
           npm run build
+          npm run build:offline
           npx playwright install --with-deps --only-shell chromium
           npm run test:e2e
-      - name: Build and test the standalone HTML without servers or network access
-        working-directory: frontend
+      - name: Check the ZIP, embedded records and the offline browser without any servers
         run: |
-          npm run build:offline
-          npm run test:offline
+          python -m scripts.check_standalone
+          npm --prefix frontend run test:offline
       - name: Publish the tested HTML and a one-file ZIP for download
         run: |
-          mkdir -p frontend/dist/standalone
-          cp standalone/DeepResearch-Studio.html frontend/dist/standalone/
-          python -m zipfile -c frontend/dist/standalone/DeepResearch-Studio.zip standalone/DeepResearch-Studio.html
-          python -m zipfile -t frontend/dist/standalone/DeepResearch-Studio.zip
-          git diff --exit-code -- backend/data backend/eval docs/EVAL_REPORT.md frontend/public/demo
+          python -m scripts.pages_release --prepare
+          python -m scripts.pages_release --check
+          git diff --exit-code -- backend/data backend/eval docs frontend/public/demo
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

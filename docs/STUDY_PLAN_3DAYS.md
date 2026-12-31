@@ -108,4 +108,6 @@ Pop-Location
 - **多通过 8 题，全靠补查吗？** 固定离线题上，单智能体 22/30，完整流程 30/30。关闭补查仍是 30/30，工具调用从 222 降至 208。这个实验不能把增益单独归给补查。
 - **100% 能写进简历吗？** 写清“固定 30 题离线回归通过 30 题”，同时给出单题估算 Token 约为单智能体的 4.88 倍。真实模型单题试跑另记。
 
-[继续读源码](ARCHITECTURE_AND_WALKTHROUGH.md) · [核对原始评测](EVAL_REPORT.md) · [练习 27 道追问](INTERVIEW_PLAYBOOK.md)
+**有余力再花十分钟做反证练习。** 打开[声明审校入门](CLAIM_AUDIT.md)，预测删掉一条新记录后哪些结论仍成立。再到[四组盲测](BLIND_V3_REPORT.md)里找一条研究者早已取回的反证，说清楚后来是谁把它写进报告的。练习使用虚构材料，盲测使用独立的资料卡和真实回包。
+
+[继续读源码](ARCHITECTURE_AND_WALKTHROUGH.md) · [核对原始评测](EVAL_REPORT.md) · [练习 34 道追问](INTERVIEW_PLAYBOOK.md)

@@ -49,6 +49,6 @@ export function Status({pass}: {pass: boolean}) {
 export function Raw({label, value}: {label: string; value: unknown}) {
   return <details className="xp-raw">
     <summary>{label}</summary>
-    <pre>{typeof value === 'string' ? value : JSON.stringify(value, null, 2)}</pre>
+    <pre tabIndex={0} role="region" aria-label={label}>{typeof value === 'string' ? value : JSON.stringify(value, null, 2)}</pre>
   </details>
 }

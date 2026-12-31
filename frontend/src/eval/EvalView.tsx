@@ -1,5 +1,5 @@
-import { ChartColumn, Cpu, Download, GitBranch, Info, RotateCcw, SlidersHorizontal } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { ChartColumn, Cpu, Download, GitBranch, Info, Network, RotateCcw, SlidersHorizontal } from 'lucide-react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { api, demo } from '../lib/transport'
 import type { Benchmark } from '../types'
 import Charts from './Charts'
@@ -10,6 +10,8 @@ import RealLab from './RealLab'
 import type { HopData, RealData } from './experiments'
 import './eval.css'
 import './experiments.css'
+
+const BlindLab = lazy(() => import('./blind/BlindLab'))
 
 function download(data: unknown, filename: string) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
@@ -35,7 +37,9 @@ function Method({data}: {data: Benchmark}) {
   </section>
 }
 
-interface Props { local: boolean; lab: string; caseId: string; arch: string; control: boolean }
+interface Props {
+  local: boolean; lab: string; caseId: string; arch: string; control: boolean; params: URLSearchParams
+}
 
 function Tabs({ active }: { active: string }) {
   return <nav className="ev-tabs" aria-label="评测分组">
@@ -43,6 +47,7 @@ function Tabs({ active }: { active: string }) {
       {id: '', name: '30 题主表', Icon: ChartColumn},
       {id: 'hop', name: '二跳补查消融', Icon: GitBranch},
       {id: 'real', name: '本机真模型实测', Icon: Cpu},
+      {id: 'blind', name: '声明审校与盲测', Icon: Network},
     ].map(({id, name, Icon}) => <a key={id} aria-current={active === id ? 'page' : undefined}
       href={'#/eval' + (id ? '?lab=' + id : '')}><Icon size={16}/>{name}</a>)}
   </nav>
@@ -96,6 +101,9 @@ function Experiment({ lab, caseId, control }: { lab: 'hop' | 'real'; caseId: str
 
 export default function EvalView(props: Props) {
   const {lab, caseId} = props
+  if (lab === 'blind') return <Suspense fallback={<p role="status">正在加载审校视图…</p>}>
+    <BlindLab {...props} download={download}><Tabs active="blind"/></BlindLab>
+  </Suspense>
   return lab === 'hop' || lab === 'real'
     ? <Experiment key={lab + props.control} lab={lab} caseId={caseId} control={props.control}/>
     : <BenchmarkView {...props}/>
