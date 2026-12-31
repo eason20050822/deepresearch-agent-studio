@@ -1,0 +1,61 @@
+{
+  "schema": 3,
+  "lineage": {
+    "tag": "v3-falsifier-freeze",
+    "freeze": "0d422ab9b4fb07195d4f95c3f91f799cd27bda70",
+    "seal": "03eeec2b9731ffb2287212789f3742883788163e",
+    "manifest": "af993a4f8571f9a5ece543ccab1c7e2c71742a9794826caacdcc8d7ca2483296",
+    "inputs": {
+      "corpus.json": "97fc41aebf95c7ffd34830d189ac7f50a2a7f6b3499cec0ba841290488201e68",
+      "questions.json": "a820ab3c997549e0446c8b84358c1cd7257079920039ef00f34b83ae469794a2",
+      "gold.json": "848f2d1a0afac564d9e70dcd19f37fdcd3929a2df5dcc9b384ce534b7c862330",
+      "sources.json": "4179380c7adb7b1a0d81600febc7e591424682675ae59fce56d066713143ecc9"
+    }
+  },
+  "lease": {
+    "acquired": "2026-12-31T18:43:25.033338+00:00",
+    "wait_ms": 1995063.0,
+    "poll_seconds": 15,
+    "released": "2026-12-31T18:57:42.408776+00:00"
+  },
+  "model": {
+    "alias": "qwen2.5-coder-7b-instruct-q4_k_m",
+    "sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+    "bytes": 4683073536
+  },
+  "server": {
+    "version": "version: 1.2.0-dev (build 13731, commit 3c13a6e30)\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "sha256": "92b90e0cb66455502177d22ca9857c287c92a93a3e2755f0289796087297d7b8",
+    "platform": "Windows",
+    "device": "Vulkan1: NVIDIA GeForce RTX 5060 Laptop GPU",
+    "options": [
+      "--offline",
+      "--no-ui",
+      "--no-slots",
+      "--no-agent",
+      "--parallel",
+      "1",
+      "--ctx-size",
+      "8192",
+      "--seed",
+      "0",
+      "--flash-attn",
+      "on",
+      "--cache-ram",
+      "0",
+      "--no-cache-prompt",
+      "--threads",
+      "4",
+      "--device",
+      "Vulkan1",
+      "--gpu-layers",
+      "99"
+    ],
+    "host": "127.0.0.1",
+    "stopped": true,
+    "shutdown": "CTRL_BREAK_EVENT",
+    "exit_code": 0
+  },
+  "started_at": "2026-12-31T18:43:39.913+00:00",
+  "finished_at": "2026-12-31T18:57:40.583+00:00"
+}
