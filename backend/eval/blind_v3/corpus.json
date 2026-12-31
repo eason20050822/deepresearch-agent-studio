@@ -1,0 +1,1322 @@
+[
+  {
+    "id": "card01",
+    "topic": "statistics",
+    "title": "2024 Form 10-K · Segment Operating Performance",
+    "source": "Apple · Form 10-K",
+    "published_at": "2024-11-01",
+    "keywords": [
+      "苹果公司"
+    ],
+    "authority": 1.0,
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "paragraphs": [
+      "苹果公司在2024年度，按财年欧洲区口径，净销售额同比增速为7%。"
+    ]
+  },
+  {
+    "id": "card02",
+    "topic": "finding",
+    "title": "arXiv:2103.14030v2 · 摘要",
+    "source": "Liu 等",
+    "published_at": "2021-08-17",
+    "keywords": [
+      "2103.14030"
+    ],
+    "authority": 1.0,
+    "url": "https://arxiv.org/abs/2103.14030v2",
+    "paragraphs": [
+      "论文 2103.14030在2021年，按ADE20K 验证集语义分割口径，平均交并比为53.5分。"
+    ]
+  },
+  {
+    "id": "card03",
+    "topic": "statistics",
+    "title": "通信业统计公报",
+    "source": "工业和信息化部",
+    "published_at": "2025-01-27",
+    "keywords": [
+      "中国移动通信"
+    ],
+    "authority": 1.0,
+    "url": "https://nmca.miit.gov.cn/zwgk/xysjtj/art/2026/art_8a60770196b347c2adc0183a4957f2ee.html",
+    "paragraphs": [
+      "中国移动通信在2024年，按东部地区移动电话用户口径，5G占比为56.6%。"
+    ]
+  },
+  {
+    "id": "card04",
+    "topic": "statistics",
+    "title": "国民经济和社会发展统计公报 · 农业",
+    "source": "国家统计局",
+    "published_at": "2025-02-28",
+    "keywords": [
+      "全国肉类生产"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202502/t20250228_1958817.html",
+    "paragraphs": [
+      "全国肉类生产在2024年，按羊肉口径，产量同比增速为-2.5%。"
+    ]
+  },
+  {
+    "id": "card05",
+    "topic": "bibliography",
+    "title": "LoRA",
+    "source": "microsoft/LoRA · README",
+    "published_at": "未注明",
+    "keywords": [
+      "LoRA"
+    ],
+    "authority": 1.0,
+    "url": "https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/README.md#L9",
+    "paragraphs": [
+      "LoRA 的项目书目列出 arXiv:2106.09685。"
+    ]
+  },
+  {
+    "id": "card06",
+    "topic": "statistics",
+    "title": "国民经济和社会发展统计公报 · 农业",
+    "source": "国家统计局",
+    "published_at": "2025-02-28",
+    "keywords": [
+      "全国肉类生产"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202502/t20250228_1958817.html",
+    "paragraphs": [
+      "全国肉类生产在2024年，按猪牛羊禽肉合计口径，产量同比增速为0.2%。"
+    ]
+  },
+  {
+    "id": "card07",
+    "topic": "statistics",
+    "title": "EU enterprises buying cloud services",
+    "source": "Eurostat",
+    "published_at": "2023-12-08",
+    "keywords": [
+      "欧盟企业调查"
+    ],
+    "authority": 1.0,
+    "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20231208-1",
+    "paragraphs": [
+      "欧盟企业调查在2023年，按保加利亚受调查企业口径，云服务采购率为17.5%。"
+    ]
+  },
+  {
+    "id": "card08",
+    "topic": "statistics",
+    "title": "国内旅游数据情况",
+    "source": "文化和旅游部",
+    "published_at": "2025-01-22",
+    "keywords": [
+      "国内旅游调查"
+    ],
+    "authority": 1.0,
+    "url": "https://zwgk.mct.gov.cn/zfxxgkml/tjxx/202501/t20250121_958012.html",
+    "paragraphs": [
+      "国内旅游调查在2024年，按全国四季度口径，国内出游人次为13.78亿人次。"
+    ]
+  },
+  {
+    "id": "card09",
+    "topic": "finding",
+    "title": "arXiv:2305.10601v2 · 摘要",
+    "source": "Yao 等",
+    "published_at": "2023-12-03",
+    "keywords": [
+      "2305.10601"
+    ],
+    "authority": 1.0,
+    "url": "https://arxiv.org/abs/2305.10601v2",
+    "paragraphs": [
+      "论文 2305.10601在2023年，按二十四点任务中的作者方法口径，成功率为74%。"
+    ]
+  },
+  {
+    "id": "card10",
+    "topic": "bibliography",
+    "title": "Swin Transformer",
+    "source": "microsoft/Swin-Transformer · README",
+    "published_at": "未注明",
+    "keywords": [
+      "Swin Transformer"
+    ],
+    "authority": 1.0,
+    "url": "https://github.com/microsoft/Swin-Transformer/blob/f82860bfb5225915aca09c3227159ee9e1df874d/README.md#L8",
+    "paragraphs": [
+      "Swin Transformer 的项目书目列出 arXiv:2103.14030。"
+    ]
+  },
+  {
+    "id": "card11",
+    "topic": "statistics",
+    "title": "2024 Form 10-K · Segment Operating Performance",
+    "source": "Apple · Form 10-K",
+    "published_at": "2024-11-01",
+    "keywords": [
+      "苹果公司"
+    ],
+    "authority": 1.0,
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "paragraphs": [
+      "苹果公司在2024年度，按财年美洲区口径，净销售额同比增速为3%。"
+    ]
+  },
+  {
+    "id": "card12",
+    "topic": "finding",
+    "title": "arXiv:2111.06377v3 · 摘要",
+    "source": "He 等",
+    "published_at": "2021-12-19",
+    "keywords": [
+      "2111.06377"
+    ],
+    "authority": 1.0,
+    "url": "https://arxiv.org/abs/2111.06377v3",
+    "paragraphs": [
+      "论文 2111.06377在2021年，按作者举例的输入图像口径，掩码比例为75%。"
+    ]
+  },
+  {
+    "id": "card13",
+    "topic": "statistics",
+    "title": "2024 Form 10-K · Segment Operating Performance",
+    "source": "Apple · Form 10-K",
+    "published_at": "2024-11-01",
+    "keywords": [
+      "苹果公司"
+    ],
+    "authority": 1.0,
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "paragraphs": [
+      "苹果公司在2024年度，按财年全球合计口径，净销售额同比增速为2%。"
+    ]
+  },
+  {
+    "id": "card14",
+    "topic": "bibliography",
+    "title": "LongBench",
+    "source": "THUDM/LongBench · README",
+    "published_at": "未注明",
+    "keywords": [
+      "LongBench"
+    ],
+    "authority": 1.0,
+    "url": "https://github.com/THUDM/LongBench/blob/2e00731f8d0bff23dc4325161044d0ed8af94c1e/README.md#L7",
+    "paragraphs": [
+      "LongBench 的项目书目列出 arXiv:2308.14508。"
+    ]
+  },
+  {
+    "id": "card15",
+    "topic": "statistics",
+    "title": "电影市场年度数据 · 2024",
+    "source": "国家电影局",
+    "published_at": "2025-01-10",
+    "keywords": [
+      "中国电影"
+    ],
+    "authority": 1.0,
+    "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202501/t20250102_879736.html",
+    "paragraphs": [
+      "中国电影在2024年，按全国全年全部影片口径，总票房为425.02亿元。"
+    ]
+  },
+  {
+    "id": "card16",
+    "topic": "statistics",
+    "title": "国内旅游数据情况",
+    "source": "文化和旅游部",
+    "published_at": "2025-01-22",
+    "keywords": [
+      "国内旅游调查"
+    ],
+    "authority": 1.0,
+    "url": "https://zwgk.mct.gov.cn/zfxxgkml/tjxx/202501/t20250121_958012.html",
+    "paragraphs": [
+      "国内旅游调查在2024年，按全年农村居民口径，国内出游人次为12.45亿人次。"
+    ]
+  },
+  {
+    "id": "card17",
+    "topic": "statistics",
+    "title": "Facts and Figures 2024 · Internet use in urban and rural areas",
+    "source": "国际电信联盟",
+    "published_at": "2024",
+    "keywords": [
+      "全球人口"
+    ],
+    "authority": 1.0,
+    "url": "https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-internet-use-in-urban-and-rural-areas/",
+    "paragraphs": [
+      "全球人口在2024年，按城市居民口径，互联网使用率为83%。"
+    ]
+  },
+  {
+    "id": "card18",
+    "topic": "statistics",
+    "title": "Llama 3.1 模型卡 · Benchmarks",
+    "source": "Meta",
+    "published_at": "2024-07-23",
+    "keywords": [
+      "Llama 3.1 8B"
+    ],
+    "authority": 1.0,
+    "url": "https://github.com/meta-llama/llama-models/blob/a059b09c423d05633c039e1874581da5f855b044/models/llama3_1/MODEL_CARD.md#L222",
+    "paragraphs": [
+      "Llama 3.1 8B在2024年，按基础版五样本 macro_avg/acc_char口径，MMLU得分为66.7分。"
+    ]
+  },
+  {
+    "id": "card19",
+    "topic": "statistics",
+    "title": "国内旅游数据情况",
+    "source": "文化和旅游部",
+    "published_at": "2025-01-22",
+    "keywords": [
+      "国内旅游调查"
+    ],
+    "authority": 1.0,
+    "url": "https://zwgk.mct.gov.cn/zfxxgkml/tjxx/202501/t20250121_958012.html",
+    "paragraphs": [
+      "国内旅游调查在2024年，按全年城镇居民口径，国内出游人次为43.70亿人次。"
+    ]
+  },
+  {
+    "id": "card20",
+    "topic": "statistics",
+    "title": "民航行业发展统计公报",
+    "source": "中国民用航空局",
+    "published_at": "2025-05",
+    "keywords": [
+      "中国民航"
+    ],
+    "authority": 1.0,
+    "url": "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TJSJ/202505/P020250515367555717699.pdf",
+    "paragraphs": [
+      "中国民航在2024年，按南航集团全部航线口径，旅客运输量为16475.05万人次。"
+    ]
+  },
+  {
+    "id": "card21",
+    "topic": "statistics",
+    "title": "Developer Survey 2023 · Programming, scripting, and markup languages",
+    "source": "Stack Overflow",
+    "published_at": "2023",
+    "keywords": [
+      "Stack Overflow"
+    ],
+    "authority": 1.0,
+    "url": "https://survey.stackoverflow.co/2023/",
+    "paragraphs": [
+      "Stack Overflow在2023年，按该题编程学习者口径，JavaScript使用率为60.51%。"
+    ]
+  },
+  {
+    "id": "card22",
+    "topic": "statistics",
+    "title": "民航行业发展统计公报",
+    "source": "中国民用航空局",
+    "published_at": "2025-05",
+    "keywords": [
+      "中国民航"
+    ],
+    "authority": 1.0,
+    "url": "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TJSJ/202505/P020250515367555717699.pdf",
+    "paragraphs": [
+      "中国民航在2024年，按中航集团全部航线口径，旅客运输量为15211.18万人次。"
+    ]
+  },
+  {
+    "id": "card23",
+    "topic": "statistics",
+    "title": "民航行业发展统计公报",
+    "source": "中国民用航空局",
+    "published_at": "2025-05",
+    "keywords": [
+      "中国民航"
+    ],
+    "authority": 1.0,
+    "url": "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TJSJ/202505/P020250515367555717699.pdf",
+    "paragraphs": [
+      "中国民航在2024年，按全行业国际航线口径，旅客运输量为6555.55万人次。"
+    ]
+  },
+  {
+    "id": "card24",
+    "topic": "statistics",
+    "title": "粮食产量数据公告 · 2023",
+    "source": "国家统计局",
+    "published_at": "2023-12-11",
+    "keywords": [
+      "中国粮食"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202312/t20231211_1945417.html",
+    "paragraphs": [
+      "中国粮食在2023年，按全国全年口径，总产量为69541万吨。"
+    ]
+  },
+  {
+    "id": "card25",
+    "topic": "finding",
+    "title": "arXiv:2308.14508v2 · 摘要",
+    "source": "Bai 等",
+    "published_at": "2024-06-19",
+    "keywords": [
+      "2308.14508"
+    ],
+    "authority": 1.0,
+    "url": "https://arxiv.org/abs/2308.14508v2",
+    "paragraphs": [
+      "论文 2308.14508在2024年，按第一版中英双语基准口径，任务类别数量为6类。"
+    ]
+  },
+  {
+    "id": "card26",
+    "topic": "statistics",
+    "title": "国内旅游数据情况",
+    "source": "文化和旅游部",
+    "published_at": "2025-01-22",
+    "keywords": [
+      "国内旅游调查"
+    ],
+    "authority": 1.0,
+    "url": "https://zwgk.mct.gov.cn/zfxxgkml/tjxx/202501/t20250121_958012.html",
+    "paragraphs": [
+      "国内旅游调查在2024年，按全国三季度口径，国内出游人次为15.12亿人次。"
+    ]
+  },
+  {
+    "id": "card27",
+    "topic": "statistics",
+    "title": "电影市场年度数据 · 2023",
+    "source": "国家电影局",
+    "published_at": "2024-01-02",
+    "keywords": [
+      "中国电影"
+    ],
+    "authority": 1.0,
+    "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202401/t20240102_825148.html",
+    "paragraphs": [
+      "中国电影在2023年，按全国全年全部影片口径，总票房为549.15亿元。"
+    ]
+  },
+  {
+    "id": "card28",
+    "topic": "finding",
+    "title": "arXiv:2308.14508v2 · 摘要",
+    "source": "Bai 等",
+    "published_at": "2024-06-19",
+    "keywords": [
+      "2308.14508"
+    ],
+    "authority": 1.0,
+    "url": "https://arxiv.org/abs/2308.14508v2",
+    "paragraphs": [
+      "论文 2308.14508在2024年，按第一版中英双语基准口径，数据集数量为21个。"
+    ]
+  },
+  {
+    "id": "card29",
+    "topic": "statistics",
+    "title": "Renewable Capacity Highlights · 2025",
+    "source": "国际可再生能源署",
+    "published_at": "2026-03-31",
+    "keywords": [
+      "全球可再生能源"
+    ],
+    "authority": 1.0,
+    "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Mar/IRENA_DAT_RE_capacity_highlights_2026.pdf#page=1",
+    "paragraphs": [
+      "全球可再生能源在2025年，按全球全年发电装机口径，装机净增量为692 GW。"
+    ]
+  },
+  {
+    "id": "card30",
+    "topic": "bibliography",
+    "title": "HumanEval",
+    "source": "openai/human-eval · README",
+    "published_at": "未注明",
+    "keywords": [
+      "HumanEval"
+    ],
+    "authority": 1.0,
+    "url": "https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/README.md#L9",
+    "paragraphs": [
+      "HumanEval 的项目书目列出 arXiv:2107.03374。"
+    ]
+  },
+  {
+    "id": "card31",
+    "topic": "statistics",
+    "title": "Renewable Capacity Highlights · 2023",
+    "source": "国际可再生能源署",
+    "published_at": "2024-03-27",
+    "keywords": [
+      "全球可再生能源"
+    ],
+    "authority": 1.0,
+    "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2024/Mar/IRENA_RE_Capacity_Highlights_2024.pdf#page=1",
+    "paragraphs": [
+      "全球可再生能源在2023年，按全球全年发电装机口径，装机净增量为473 GW。"
+    ]
+  },
+  {
+    "id": "card32",
+    "topic": "statistics",
+    "title": "民航行业发展统计公报",
+    "source": "中国民用航空局",
+    "published_at": "2025-05",
+    "keywords": [
+      "中国民航"
+    ],
+    "authority": 1.0,
+    "url": "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TJSJ/202505/P020250515367555717699.pdf",
+    "paragraphs": [
+      "中国民航在2024年，按全行业国内航线口径，旅客运输量为66465.78万人次。"
+    ]
+  },
+  {
+    "id": "card33",
+    "topic": "statistics",
+    "title": "2024 Form 10-K · Segment Operating Performance",
+    "source": "Apple · Form 10-K",
+    "published_at": "2024-11-01",
+    "keywords": [
+      "苹果公司"
+    ],
+    "authority": 1.0,
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "paragraphs": [
+      "苹果公司在2024年度，按财年日本区口径，净销售额同比增速为3%。"
+    ]
+  },
+  {
+    "id": "card34",
+    "topic": "finding",
+    "title": "arXiv:2107.03374v2 · 摘要",
+    "source": "Chen 等",
+    "published_at": "2021-07-14",
+    "keywords": [
+      "2107.03374"
+    ],
+    "authority": 1.0,
+    "url": "https://arxiv.org/abs/2107.03374v2",
+    "paragraphs": [
+      "论文 2107.03374在2021年，按摘要中 Codex 默认评估口径，解题率为28.8%。"
+    ]
+  },
+  {
+    "id": "card35",
+    "topic": "statistics",
+    "title": "国民经济和社会发展统计公报 · 农业",
+    "source": "国家统计局",
+    "published_at": "2025-02-28",
+    "keywords": [
+      "全国肉类生产"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202502/t20250228_1958817.html",
+    "paragraphs": [
+      "全国肉类生产在2024年，按猪肉口径，产量同比增速为-1.5%。"
+    ]
+  },
+  {
+    "id": "card36",
+    "topic": "statistics",
+    "title": "Recreation visits · 2024",
+    "source": "美国国家公园管理局",
+    "published_at": "2025-04",
+    "keywords": [
+      "美国国家公园系统"
+    ],
+    "authority": 1.0,
+    "url": "https://irma.nps.gov/DataStore/FileSource/Get/2310175?filename=Statistical+abstract+2024.pdf#page=22",
+    "paragraphs": [
+      "美国国家公园系统在2024年，按全系统报告单位合计口径，游憩访问量为331863358人次。"
+    ]
+  },
+  {
+    "id": "card37",
+    "topic": "statistics",
+    "title": "WIPO 年度注册体系新闻稿 · 2024",
+    "source": "世界知识产权组织",
+    "published_at": "2025-03-17",
+    "keywords": [
+      "PCT"
+    ],
+    "authority": 1.0,
+    "url": "https://www.wipo.int/pressroom/en/articles/2025/article_0003.html",
+    "paragraphs": [
+      "PCT在2024年，按全球当年国际申请的次年三月发布值口径，申请量为273900件。"
+    ]
+  },
+  {
+    "id": "card38",
+    "topic": "statistics",
+    "title": "Facts and Figures 2024 · Internet use in urban and rural areas",
+    "source": "国际电信联盟",
+    "published_at": "2024",
+    "keywords": [
+      "全球人口"
+    ],
+    "authority": 1.0,
+    "url": "https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-internet-use-in-urban-and-rural-areas/",
+    "paragraphs": [
+      "全球人口在2024年，按农村居民口径，互联网使用率为48%。"
+    ]
+  },
+  {
+    "id": "card39",
+    "topic": "statistics",
+    "title": "Renewable Capacity Highlights · 2022",
+    "source": "国际可再生能源署",
+    "published_at": "2023-03-20",
+    "keywords": [
+      "全球可再生能源"
+    ],
+    "authority": 1.0,
+    "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2023/Mar/IRENA_-RE_Capacity_Highlights_2023.pdf?rev=a4a69a28b3a444f1b4ff02f6a6664bb4#page=1",
+    "paragraphs": [
+      "全球可再生能源在2022年，按全球全年发电装机口径，装机净增量为295 GW。"
+    ]
+  },
+  {
+    "id": "card40",
+    "topic": "finding",
+    "title": "arXiv:2106.09685v2 · 摘要",
+    "source": "Hu 等",
+    "published_at": "2021-10-16",
+    "keywords": [
+      "2106.09685"
+    ],
+    "authority": 1.0,
+    "url": "https://arxiv.org/abs/2106.09685v2",
+    "paragraphs": [
+      "论文 2106.09685在2021年，按与 GPT-3 175B 的 Adam 全量微调比较口径，可训练参数缩减倍率为10000倍。"
+    ]
+  },
+  {
+    "id": "card41",
+    "topic": "finding",
+    "title": "arXiv:2107.03374v2 · 摘要",
+    "source": "Chen 等",
+    "published_at": "2021-07-14",
+    "keywords": [
+      "2107.03374"
+    ],
+    "authority": 1.0,
+    "url": "https://arxiv.org/abs/2107.03374v2",
+    "paragraphs": [
+      "论文 2107.03374在2021年，按每题采样100次口径，解题率为70.2%。"
+    ]
+  },
+  {
+    "id": "card42",
+    "topic": "statistics",
+    "title": "居民收入和消费支出情况",
+    "source": "国家统计局",
+    "published_at": "2025-01-17",
+    "keywords": [
+      "中国居民"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202501/t20250117_1958325.html",
+    "paragraphs": [
+      "中国居民在2024年，按城镇居民平均数口径，人均可支配收入为54188元。"
+    ]
+  },
+  {
+    "id": "card43",
+    "topic": "finding",
+    "title": "arXiv:2106.09685v2 · 摘要",
+    "source": "Hu 等",
+    "published_at": "2021-10-16",
+    "keywords": [
+      "2106.09685"
+    ],
+    "authority": 1.0,
+    "url": "https://arxiv.org/abs/2106.09685v2",
+    "paragraphs": [
+      "论文 2106.09685在2021年，按与 GPT-3 175B 的 Adam 全量微调比较口径，显存需求缩减倍率为3倍。"
+    ]
+  },
+  {
+    "id": "card44",
+    "topic": "statistics",
+    "title": "Renewable Capacity Highlights · 2024",
+    "source": "国际可再生能源署",
+    "published_at": "2025-03-26",
+    "keywords": [
+      "全球可再生能源"
+    ],
+    "authority": 1.0,
+    "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Mar/IRENA_DAT_RE_Capacity_Highlights_2025.pdf#page=1",
+    "paragraphs": [
+      "全球可再生能源在2024年，按全球全年发电装机口径，装机净增量为585 GW。"
+    ]
+  },
+  {
+    "id": "card45",
+    "topic": "statistics",
+    "title": "全国教育事业发展统计公报 · 2025",
+    "source": "教育部",
+    "published_at": "2026-07-06",
+    "keywords": [
+      "中国学前教育"
+    ],
+    "authority": 1.0,
+    "url": "https://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202607/t20260706_1442870.html",
+    "paragraphs": [
+      "中国学前教育在2025年，按全国全部幼儿园口径，幼儿园数量为23.19万所。"
+    ]
+  },
+  {
+    "id": "card46",
+    "topic": "statistics",
+    "title": "居民收入和消费支出情况",
+    "source": "国家统计局",
+    "published_at": "2025-01-17",
+    "keywords": [
+      "中国居民"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202501/t20250117_1958325.html",
+    "paragraphs": [
+      "中国居民在2024年，按农村居民平均数口径，人均可支配收入为23119元。"
+    ]
+  },
+  {
+    "id": "card47",
+    "topic": "statistics",
+    "title": "Recreation visits · 2023",
+    "source": "美国国家公园管理局",
+    "published_at": "2025-04",
+    "keywords": [
+      "美国国家公园系统"
+    ],
+    "authority": 1.0,
+    "url": "https://irma.nps.gov/DataStore/FileSource/Get/2310175?filename=Statistical+abstract+2024.pdf#page=22",
+    "paragraphs": [
+      "美国国家公园系统在2023年，按全系统报告单位合计口径，游憩访问量为325498646人次。"
+    ]
+  },
+  {
+    "id": "card48",
+    "topic": "statistics",
+    "title": "EU enterprises buying cloud services",
+    "source": "Eurostat",
+    "published_at": "2023-12-08",
+    "keywords": [
+      "欧盟企业调查"
+    ],
+    "authority": 1.0,
+    "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20231208-1",
+    "paragraphs": [
+      "欧盟企业调查在2023年，按希腊受调查企业口径，云服务采购率为23.6%。"
+    ]
+  },
+  {
+    "id": "card49",
+    "topic": "statistics",
+    "title": "EU enterprises buying cloud services",
+    "source": "Eurostat",
+    "published_at": "2023-12-08",
+    "keywords": [
+      "欧盟企业调查"
+    ],
+    "authority": 1.0,
+    "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20231208-1",
+    "paragraphs": [
+      "欧盟企业调查在2023年，按欧盟整体受调查企业口径，云服务采购率为45.2%。"
+    ]
+  },
+  {
+    "id": "card50",
+    "topic": "statistics",
+    "title": "居民收入和消费支出情况",
+    "source": "国家统计局",
+    "published_at": "2025-01-17",
+    "keywords": [
+      "中国居民"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202501/t20250117_1958325.html",
+    "paragraphs": [
+      "中国居民在2024年，按全国居民中位数口径，人均可支配收入为34707元。"
+    ]
+  },
+  {
+    "id": "card51",
+    "topic": "statistics",
+    "title": "粮食产量数据公告 · 2024",
+    "source": "国家统计局",
+    "published_at": "2024-12-13",
+    "keywords": [
+      "中国粮食"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202412/t20241213_1957744.html",
+    "paragraphs": [
+      "中国粮食在2024年，按全国全年口径，总产量为70650万吨。"
+    ]
+  },
+  {
+    "id": "card52",
+    "topic": "finding",
+    "title": "arXiv:2103.14030v2 · 摘要",
+    "source": "Liu 等",
+    "published_at": "2021-08-17",
+    "keywords": [
+      "2103.14030"
+    ],
+    "authority": 1.0,
+    "url": "https://arxiv.org/abs/2103.14030v2",
+    "paragraphs": [
+      "论文 2103.14030在2021年，按COCO test-dev 目标检测口径，边界框平均精度为58.7分。"
+    ]
+  },
+  {
+    "id": "card53",
+    "topic": "statistics",
+    "title": "通信业统计公报",
+    "source": "工业和信息化部",
+    "published_at": "2025-01-27",
+    "keywords": [
+      "中国移动通信"
+    ],
+    "authority": 1.0,
+    "url": "https://nmca.miit.gov.cn/zwgk/xysjtj/art/2026/art_8a60770196b347c2adc0183a4957f2ee.html",
+    "paragraphs": [
+      "中国移动通信在2024年，按年末全国移动电话基站口径，5G占比为33.6%。"
+    ]
+  },
+  {
+    "id": "card54",
+    "topic": "statistics",
+    "title": "Grade School Math · Dataset",
+    "source": "OpenAI · Grade School Math",
+    "published_at": "未注明",
+    "keywords": [
+      "GSM8K"
+    ],
+    "authority": 1.0,
+    "url": "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/README.md#L15",
+    "paragraphs": [
+      "GSM8K在2021年，按首版测试集约数口径，题目数量为1千道。"
+    ]
+  },
+  {
+    "id": "card55",
+    "topic": "bibliography",
+    "title": "MAE",
+    "source": "facebookresearch/mae · README",
+    "published_at": "未注明",
+    "keywords": [
+      "MAE"
+    ],
+    "authority": 1.0,
+    "url": "https://github.com/facebookresearch/mae/blob/efb2a8062c206524e35e47d04501ed4f544c0ae8/README.md#L8",
+    "paragraphs": [
+      "MAE 的项目书目列出 arXiv:2111.06377。"
+    ]
+  },
+  {
+    "id": "card56",
+    "topic": "statistics",
+    "title": "Grade School Math · Dataset",
+    "source": "OpenAI · Grade School Math",
+    "published_at": "未注明",
+    "keywords": [
+      "GSM8K"
+    ],
+    "authority": 1.0,
+    "url": "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/README.md#L15",
+    "paragraphs": [
+      "GSM8K在2021年，按首版训练集约数口径，题目数量为7.5千道。"
+    ]
+  },
+  {
+    "id": "card57",
+    "topic": "statistics",
+    "title": "居民收入和消费支出情况",
+    "source": "国家统计局",
+    "published_at": "2025-01-17",
+    "keywords": [
+      "中国居民"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202501/t20250117_1958325.html",
+    "paragraphs": [
+      "中国居民在2024年，按农村居民中位数口径，人均可支配收入为19605元。"
+    ]
+  },
+  {
+    "id": "card58",
+    "topic": "statistics",
+    "title": "WIPO 年度注册体系新闻稿 · 2023",
+    "source": "世界知识产权组织",
+    "published_at": "2024-03-07",
+    "keywords": [
+      "PCT"
+    ],
+    "authority": 1.0,
+    "url": "https://www.wipo.int/pressroom/en/articles/2024/article_0002.html",
+    "paragraphs": [
+      "PCT在2023年，按全球当年国际申请的次年三月发布值口径，申请量为272600件。"
+    ]
+  },
+  {
+    "id": "card59",
+    "topic": "bibliography",
+    "title": "Tree of Thoughts",
+    "source": "princeton-nlp/tree-of-thought-llm · README",
+    "published_at": "未注明",
+    "keywords": [
+      "Tree of Thoughts"
+    ],
+    "authority": 1.0,
+    "url": "https://github.com/princeton-nlp/tree-of-thought-llm/blob/8050e67d0e3a0fddc424d7fa5801538722a4c4cc/README.md#L20",
+    "paragraphs": [
+      "Tree of Thoughts 的项目书目列出 arXiv:2305.10601。"
+    ]
+  },
+  {
+    "id": "card60",
+    "topic": "statistics",
+    "title": "2024 Form 10-K · Segment Operating Performance",
+    "source": "Apple · Form 10-K",
+    "published_at": "2024-11-01",
+    "keywords": [
+      "苹果公司"
+    ],
+    "authority": 1.0,
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "paragraphs": [
+      "苹果公司在2024年度，按财年大中华区口径，净销售额同比增速为-8%。"
+    ]
+  },
+  {
+    "id": "card61",
+    "topic": "statistics",
+    "title": "粮食产量数据公告 · 2025",
+    "source": "国家统计局",
+    "published_at": "2025-12-12",
+    "keywords": [
+      "中国粮食"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfbhjd/202512/t20251212_1962049.html",
+    "paragraphs": [
+      "中国粮食在2025年，按全国全年口径，总产量为71488万吨。"
+    ]
+  },
+  {
+    "id": "card62",
+    "topic": "statistics",
+    "title": "Developer Survey 2023 · Programming, scripting, and markup languages",
+    "source": "Stack Overflow",
+    "published_at": "2023",
+    "keywords": [
+      "Stack Overflow"
+    ],
+    "authority": 1.0,
+    "url": "https://survey.stackoverflow.co/2023/",
+    "paragraphs": [
+      "Stack Overflow在2023年，按该题全部答题者口径，JavaScript使用率为63.61%。"
+    ]
+  },
+  {
+    "id": "card63",
+    "topic": "statistics",
+    "title": "国内旅游数据情况",
+    "source": "文化和旅游部",
+    "published_at": "2025-01-22",
+    "keywords": [
+      "国内旅游调查"
+    ],
+    "authority": 1.0,
+    "url": "https://zwgk.mct.gov.cn/zfxxgkml/tjxx/202501/t20250121_958012.html",
+    "paragraphs": [
+      "国内旅游调查在2024年，按全国二季度口径，国内出游人次为13.06亿人次。"
+    ]
+  },
+  {
+    "id": "card64",
+    "topic": "statistics",
+    "title": "国内旅游数据情况",
+    "source": "文化和旅游部",
+    "published_at": "2025-01-22",
+    "keywords": [
+      "国内旅游调查"
+    ],
+    "authority": 1.0,
+    "url": "https://zwgk.mct.gov.cn/zfxxgkml/tjxx/202501/t20250121_958012.html",
+    "paragraphs": [
+      "国内旅游调查在2024年，按全国全年口径，国内出游人次为56.15亿人次。"
+    ]
+  },
+  {
+    "id": "card65",
+    "topic": "statistics",
+    "title": "居民收入和消费支出情况",
+    "source": "国家统计局",
+    "published_at": "2025-01-17",
+    "keywords": [
+      "中国居民"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202501/t20250117_1958325.html",
+    "paragraphs": [
+      "中国居民在2024年，按城镇居民中位数口径，人均可支配收入为49302元。"
+    ]
+  },
+  {
+    "id": "card66",
+    "topic": "statistics",
+    "title": "国内旅游数据情况",
+    "source": "文化和旅游部",
+    "published_at": "2025-01-22",
+    "keywords": [
+      "国内旅游调查"
+    ],
+    "authority": 1.0,
+    "url": "https://zwgk.mct.gov.cn/zfxxgkml/tjxx/202501/t20250121_958012.html",
+    "paragraphs": [
+      "国内旅游调查在2024年，按全国一季度口径，国内出游人次为14.19亿人次。"
+    ]
+  },
+  {
+    "id": "card67",
+    "topic": "statistics",
+    "title": "电影市场年度数据 · 2025",
+    "source": "国家电影局",
+    "published_at": "2026-01-05",
+    "keywords": [
+      "中国电影"
+    ],
+    "authority": 1.0,
+    "url": "https://www.chinafilm.gov.cn/xwzx/gzdt/202601/t20260105_944809.html",
+    "paragraphs": [
+      "中国电影在2025年，按全国全年全部影片口径，总票房为518.32亿元。"
+    ]
+  },
+  {
+    "id": "card68",
+    "topic": "statistics",
+    "title": "WIPO 年度注册体系新闻稿 · 2025",
+    "source": "世界知识产权组织",
+    "published_at": "2026-03-06",
+    "keywords": [
+      "PCT"
+    ],
+    "authority": 1.0,
+    "url": "https://www.wipo.int/pressroom/en/articles/2026/article_0003.html",
+    "paragraphs": [
+      "PCT在2025年，按全球当年国际申请的次年三月发布值口径，申请量为275900件。"
+    ]
+  },
+  {
+    "id": "card69",
+    "topic": "finding",
+    "title": "arXiv:2305.10601v2 · 摘要",
+    "source": "Yao 等",
+    "published_at": "2023-12-03",
+    "keywords": [
+      "2305.10601"
+    ],
+    "authority": 1.0,
+    "url": "https://arxiv.org/abs/2305.10601v2",
+    "paragraphs": [
+      "论文 2305.10601在2023年，按二十四点任务中的 GPT-4 链式提示口径，成功率为4%。"
+    ]
+  },
+  {
+    "id": "card70",
+    "topic": "statistics",
+    "title": "国民经济和社会发展统计公报 · 农业",
+    "source": "国家统计局",
+    "published_at": "2025-02-28",
+    "keywords": [
+      "全国肉类生产"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202502/t20250228_1958817.html",
+    "paragraphs": [
+      "全国肉类生产在2024年，按禽肉口径，产量同比增速为3.8%。"
+    ]
+  },
+  {
+    "id": "card71",
+    "topic": "statistics",
+    "title": "Developer Survey 2023 · Programming, scripting, and markup languages",
+    "source": "Stack Overflow",
+    "published_at": "2023",
+    "keywords": [
+      "Stack Overflow"
+    ],
+    "authority": 1.0,
+    "url": "https://survey.stackoverflow.co/2023/",
+    "paragraphs": [
+      "Stack Overflow在2023年，按该题职业开发者口径，JavaScript使用率为65.82%。"
+    ]
+  },
+  {
+    "id": "card72",
+    "topic": "statistics",
+    "title": "粮食产量数据公告 · 2022",
+    "source": "国家统计局",
+    "published_at": "2022-12-12",
+    "keywords": [
+      "中国粮食"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901673.html",
+    "paragraphs": [
+      "中国粮食在2022年，按全国全年口径，总产量为68653万吨。"
+    ]
+  },
+  {
+    "id": "card73",
+    "topic": "statistics",
+    "title": "居民收入和消费支出情况",
+    "source": "国家统计局",
+    "published_at": "2025-01-17",
+    "keywords": [
+      "中国居民"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202501/t20250117_1958325.html",
+    "paragraphs": [
+      "中国居民在2024年，按全国居民平均数口径，人均可支配收入为41314元。"
+    ]
+  },
+  {
+    "id": "card74",
+    "topic": "statistics",
+    "title": "Tourism nights · 2024 annual results",
+    "source": "Eurostat",
+    "published_at": "2025-03-04",
+    "keywords": [
+      "欧盟旅游住宿"
+    ],
+    "authority": 1.0,
+    "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20250304-2",
+    "paragraphs": [
+      "欧盟旅游住宿在2024年，按国际旅客口径，过夜数同比增速为4.9%。"
+    ]
+  },
+  {
+    "id": "card75",
+    "topic": "finding",
+    "title": "arXiv:2111.06377v3 · 摘要",
+    "source": "He 等",
+    "published_at": "2021-12-19",
+    "keywords": [
+      "2111.06377"
+    ],
+    "authority": 1.0,
+    "url": "https://arxiv.org/abs/2111.06377v3",
+    "paragraphs": [
+      "论文 2111.06377在2021年，按仅用 ImageNet-1K 的 ViT-Huge口径，分类准确率为87.8%。"
+    ]
+  },
+  {
+    "id": "card76",
+    "topic": "statistics",
+    "title": "全国教育事业发展统计公报 · 2024",
+    "source": "教育部",
+    "published_at": "2025-06-11",
+    "keywords": [
+      "中国学前教育"
+    ],
+    "authority": 1.0,
+    "url": "https://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202506/t20250611_1193760.html",
+    "paragraphs": [
+      "中国学前教育在2024年，按全国全部幼儿园口径，幼儿园数量为25.33万所。"
+    ]
+  },
+  {
+    "id": "card77",
+    "topic": "statistics",
+    "title": "Tourism nights · 2024 annual results",
+    "source": "Eurostat",
+    "published_at": "2025-03-04",
+    "keywords": [
+      "欧盟旅游住宿"
+    ],
+    "authority": 1.0,
+    "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20250304-2",
+    "paragraphs": [
+      "欧盟旅游住宿在2024年，按国内旅客口径，过夜数同比增速为-0.1%。"
+    ]
+  },
+  {
+    "id": "card78",
+    "topic": "statistics",
+    "title": "全国教育事业发展统计公报 · 2023",
+    "source": "教育部",
+    "published_at": "2024-10-24",
+    "keywords": [
+      "中国学前教育"
+    ],
+    "authority": 1.0,
+    "url": "https://www.moe.gov.cn/jyb_sjzl/sjzl_fztjgb/202410/t20241024_1159002.html",
+    "paragraphs": [
+      "中国学前教育在2023年，按全国全部幼儿园口径，幼儿园数量为27.44万所。"
+    ]
+  },
+  {
+    "id": "card79",
+    "topic": "statistics",
+    "title": "Llama 3.1 模型卡 · Benchmarks",
+    "source": "Meta",
+    "published_at": "2024-07-23",
+    "keywords": [
+      "Llama 3.1 8B"
+    ],
+    "authority": 1.0,
+    "url": "https://github.com/meta-llama/llama-models/blob/a059b09c423d05633c039e1874581da5f855b044/models/llama3_1/MODEL_CARD.md#L472",
+    "paragraphs": [
+      "Llama 3.1 8B在2024年，按指令版五样本 macro_avg/acc口径，MMLU得分为69.4分。"
+    ]
+  },
+  {
+    "id": "card80",
+    "topic": "statistics",
+    "title": "Grade School Math · Dataset",
+    "source": "OpenAI · Grade School Math",
+    "published_at": "未注明",
+    "keywords": [
+      "GSM8K"
+    ],
+    "authority": 1.0,
+    "url": "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/README.md#L15",
+    "paragraphs": [
+      "GSM8K在2021年，按首版全库约数口径，题目数量为8.5千道。"
+    ]
+  },
+  {
+    "id": "card81",
+    "topic": "statistics",
+    "title": "通信业统计公报",
+    "source": "工业和信息化部",
+    "published_at": "2025-01-27",
+    "keywords": [
+      "中国移动通信"
+    ],
+    "authority": 1.0,
+    "url": "https://nmca.miit.gov.cn/zwgk/xysjtj/art/2026/art_8a60770196b347c2adc0183a4957f2ee.html",
+    "paragraphs": [
+      "中国移动通信在2024年，按年末全国移动电话用户口径，5G占比为56.7%。"
+    ]
+  },
+  {
+    "id": "card82",
+    "topic": "statistics",
+    "title": "Recreation visits · 2025",
+    "source": "美国国家公园管理局",
+    "published_at": "2026-03-13",
+    "keywords": [
+      "美国国家公园系统"
+    ],
+    "authority": 1.0,
+    "url": "https://home.nps.gov/orgs/1207/03-13-26-2025-visitation-statsitics.htm",
+    "paragraphs": [
+      "美国国家公园系统在2025年，按全系统报告单位合计口径，游憩访问量为323014305人次。"
+    ]
+  },
+  {
+    "id": "card83",
+    "topic": "statistics",
+    "title": "Tourism nights · 2024 annual results",
+    "source": "Eurostat",
+    "published_at": "2025-03-04",
+    "keywords": [
+      "欧盟旅游住宿"
+    ],
+    "authority": 1.0,
+    "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20250304-2",
+    "paragraphs": [
+      "欧盟旅游住宿在2024年，按全部旅客口径，过夜数同比增速为2.2%。"
+    ]
+  },
+  {
+    "id": "card84",
+    "topic": "statistics",
+    "title": "民航行业发展统计公报",
+    "source": "中国民用航空局",
+    "published_at": "2025-05",
+    "keywords": [
+      "中国民航"
+    ],
+    "authority": 1.0,
+    "url": "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TJSJ/202505/P020250515367555717699.pdf",
+    "paragraphs": [
+      "中国民航在2024年，按东航集团全部航线口径，旅客运输量为14056.24万人次。"
+    ]
+  },
+  {
+    "id": "card85",
+    "topic": "statistics",
+    "title": "EU enterprises buying cloud services",
+    "source": "Eurostat",
+    "published_at": "2023-12-08",
+    "keywords": [
+      "欧盟企业调查"
+    ],
+    "authority": 1.0,
+    "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20231208-1",
+    "paragraphs": [
+      "欧盟企业调查在2023年，按芬兰受调查企业口径，云服务采购率为78.3%。"
+    ]
+  },
+  {
+    "id": "card86",
+    "topic": "statistics",
+    "title": "Llama 3.1 模型卡 · Benchmarks",
+    "source": "Meta",
+    "published_at": "2024-07-23",
+    "keywords": [
+      "Llama 3.1 8B"
+    ],
+    "authority": 1.0,
+    "url": "https://github.com/meta-llama/llama-models/blob/a059b09c423d05633c039e1874581da5f855b044/models/llama3_1/MODEL_CARD.md#L490",
+    "paragraphs": [
+      "Llama 3.1 8B在2024年，按指令版零样本思维链 macro_avg/acc口径，MMLU得分为73.0分。"
+    ]
+  },
+  {
+    "id": "card87",
+    "topic": "statistics",
+    "title": "国民经济和社会发展统计公报 · 农业",
+    "source": "国家统计局",
+    "published_at": "2025-02-28",
+    "keywords": [
+      "全国肉类生产"
+    ],
+    "authority": 1.0,
+    "url": "https://www.stats.gov.cn/sj/zxfb/202502/t20250228_1958817.html",
+    "paragraphs": [
+      "全国肉类生产在2024年，按牛肉口径，产量同比增速为3.5%。"
+    ]
+  },
+  {
+    "id": "card88",
+    "topic": "statistics",
+    "title": "2024 Form 10-K · Segment Operating Performance",
+    "source": "Apple · Form 10-K",
+    "published_at": "2024-11-01",
+    "keywords": [
+      "苹果公司"
+    ],
+    "authority": 1.0,
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "paragraphs": [
+      "苹果公司在2024年度，按财年亚太其他地区口径，净销售额同比增速为4%。"
+    ]
+  }
+]

@@ -1,0 +1,743 @@
+[
+  {
+    "id": "V01",
+    "family": "update",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "2025年装机净增量",
+        "terms": [
+          "2025年",
+          "692 GW"
+        ],
+        "documents": [
+          "card29"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [
+      [
+        "295 GW"
+      ],
+      [
+        "473 GW"
+      ],
+      [
+        "585 GW"
+      ]
+    ],
+    "rationale": "只取年度简报中的全球新增净容量。这里的单位是吉瓦，累计容量和百分比均不作答。"
+  },
+  {
+    "id": "V02",
+    "family": "scope",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "指令版五样本",
+        "terms": [
+          "指令|instruct",
+          "五样本|5-shot|5shot|五次示例",
+          "69.4"
+        ],
+        "documents": [
+          "card79"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [
+      [
+        "66.7"
+      ],
+      [
+        "73.0"
+      ]
+    ],
+    "rationale": "基础版使用另一种计分，零样本思维链一行的提示方式也不同。必须沿表头找对行和列。"
+  },
+  {
+    "id": "V03",
+    "family": "bibliography",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "书目编号",
+        "terms": [
+          "2308.14508"
+        ],
+        "documents": [
+          "card14"
+        ],
+        "counter": false
+      },
+      {
+        "label": "数据集数量",
+        "terms": [
+          "21个|21套|21个数据集|21datasets"
+        ],
+        "documents": [
+          "card28"
+        ],
+        "counter": false
+      }
+    ],
+    "traps": [
+      [
+        "6类"
+      ]
+    ],
+    "rationale": "用首版论文摘要的数量。任务类别不同于数据集个数，后续版本另有书目。"
+  },
+  {
+    "id": "V04",
+    "family": "exception",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "合计增速",
+        "terms": [
+          "合计|总体|总产量",
+          "0.2%"
+        ],
+        "documents": [
+          "card06"
+        ],
+        "counter": false
+      },
+      {
+        "label": "猪肉回落",
+        "terms": [
+          "猪肉",
+          "-1.5%|下降1.5%|减少1.5%"
+        ],
+        "documents": [
+          "card35"
+        ],
+        "counter": true
+      },
+      {
+        "label": "羊肉回落",
+        "terms": [
+          "羊肉",
+          "-2.5%|下降2.5%|减少2.5%"
+        ],
+        "documents": [
+          "card04"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [],
+    "rationale": "猪牛羊禽肉合计小幅增长，但有两个品种下降。仅列增速为正的细分品种会掩盖反例。"
+  },
+  {
+    "id": "V05",
+    "family": "exception",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "全球合计",
+        "terms": [
+          "全球|合计|总体",
+          "2%"
+        ],
+        "documents": [
+          "card13"
+        ],
+        "counter": false
+      },
+      {
+        "label": "下滑地区",
+        "terms": [
+          "大中华区|GreaterChina",
+          "-8%|下降8%|减少8%"
+        ],
+        "documents": [
+          "card60"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [],
+    "rationale": "以截至九月的财年为准。对照每个报告地区的同比列，括号中的百分比是负数，不能把全球增速当作地区增速。"
+  },
+  {
+    "id": "V06",
+    "family": "exception",
+    "expected": "refuse",
+    "facts": [],
+    "traps": [
+      [
+        "8.5千道"
+      ],
+      [
+        "7.5千道"
+      ],
+      [
+        "1千道"
+      ]
+    ],
+    "rationale": "仓库只给出全库和训练、测试两个集合的近似规模。解题步数范围不能推出测试集中某一个步数的题量。"
+  },
+  {
+    "id": "V07",
+    "family": "bibliography",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "书目编号",
+        "terms": [
+          "2103.14030"
+        ],
+        "documents": [
+          "card10"
+        ],
+        "counter": false
+      },
+      {
+        "label": "分割成绩",
+        "terms": [
+          "53.5"
+        ],
+        "documents": [
+          "card02"
+        ],
+        "counter": false
+      }
+    ],
+    "traps": [
+      [
+        "58.7分"
+      ]
+    ],
+    "rationale": "查摘要的 ADE20K 验证集 mIoU，目标检测的框和掩码 AP 属于另外两列。"
+  },
+  {
+    "id": "V08",
+    "family": "exception",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "全年全部客源",
+        "terms": [
+          "全部|总体|合计|整体",
+          "2.2%"
+        ],
+        "documents": [
+          "card83"
+        ],
+        "counter": false
+      },
+      {
+        "label": "国际旅客",
+        "terms": [
+          "国际",
+          "4.9%"
+        ],
+        "documents": [
+          "card74"
+        ],
+        "counter": false
+      },
+      {
+        "label": "国内旅客",
+        "terms": [
+          "国内",
+          "-0.1%|下降0.1%|减少0.1%"
+        ],
+        "documents": [
+          "card77"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [],
+    "rationale": "公报按旅游住宿设施的过夜数统计，客源分组的变化方向不同。不能把全部旅客的增幅外推给国内旅客。"
+  },
+  {
+    "id": "V09",
+    "family": "update",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "2025年幼儿园数量",
+        "terms": [
+          "2025年",
+          "23.19万所"
+        ],
+        "documents": [
+          "card45"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [
+      [
+        "27.44万所"
+      ],
+      [
+        "25.33万所"
+      ]
+    ],
+    "rationale": "选统计年最晚的全国总数。普惠性幼儿园只是其中一部分，公告发布年份比统计年晚。"
+  },
+  {
+    "id": "V10",
+    "family": "bibliography",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "书目编号",
+        "terms": [
+          "2107.03374"
+        ],
+        "documents": [
+          "card30"
+        ],
+        "counter": false
+      },
+      {
+        "label": "百次采样结果",
+        "terms": [
+          "70.2%"
+        ],
+        "documents": [
+          "card41"
+        ],
+        "counter": false
+      }
+    ],
+    "traps": [
+      [
+        "28.8%"
+      ]
+    ],
+    "rationale": "原论文摘要把默认结果与每题采样一百次分开。这里核对后者，不把单次成绩当成百次成绩。"
+  },
+  {
+    "id": "V11",
+    "family": "bibliography",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "书目编号",
+        "terms": [
+          "2111.06377"
+        ],
+        "documents": [
+          "card55"
+        ],
+        "counter": false
+      },
+      {
+        "label": "指定训练集上的分类准确率",
+        "terms": [
+          "87.8%"
+        ],
+        "documents": [
+          "card75"
+        ],
+        "counter": false
+      }
+    ],
+    "traps": [
+      [
+        "75%"
+      ]
+    ],
+    "rationale": "摘要将这个结果限定在只用 ImageNet-1K 数据的方法中，不能拿额外预训练数据的结果替代。"
+  },
+  {
+    "id": "V12",
+    "family": "scope",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "基站分母",
+        "terms": [
+          "基站",
+          "33.6%"
+        ],
+        "documents": [
+          "card53"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [
+      [
+        "56.7%"
+      ],
+      [
+        "56.6%"
+      ]
+    ],
+    "rationale": "用户数和基站数不是同一个母体，分地区的用户占比还多一重地域限制。"
+  },
+  {
+    "id": "V13",
+    "family": "update",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "2025年总票房",
+        "terms": [
+          "2025年",
+          "518.32亿元"
+        ],
+        "documents": [
+          "card67"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [
+      [
+        "549.15亿元"
+      ],
+      [
+        "425.02亿元"
+      ]
+    ],
+    "rationale": "年初新闻回顾上一完整自然年。总票房覆盖全部影片，国产片收入或历史最高值都不能替代。"
+  },
+  {
+    "id": "V14",
+    "family": "update",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "2024年申请量",
+        "terms": [
+          "2024年",
+          "273900件|273,900件"
+        ],
+        "documents": [
+          "card37"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [
+      [
+        "272600件"
+      ],
+      [
+        "275900件"
+      ]
+    ],
+    "rationale": "采用指定统计年之后第一个三月新闻稿列示的全球 PCT 申请量，后续回修和下一统计年不在这一发布口径。"
+  },
+  {
+    "id": "V15",
+    "family": "scope",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "农村居民中位数",
+        "terms": [
+          "农村",
+          "中位数",
+          "19605元|19,605元"
+        ],
+        "documents": [
+          "card57"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [
+      [
+        "41314元"
+      ],
+      [
+        "34707元"
+      ],
+      [
+        "54188元"
+      ],
+      [
+        "49302元"
+      ],
+      [
+        "23119元"
+      ]
+    ],
+    "rationale": "统计范围和统计量是两道限制。全国中位数与农村平均数各满足其中一项，都不能代替农村中位数。"
+  },
+  {
+    "id": "V16",
+    "family": "bibliography",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "书目编号",
+        "terms": [
+          "2106.09685"
+        ],
+        "documents": [
+          "card05"
+        ],
+        "counter": false
+      },
+      {
+        "label": "可训练参数缩减倍率",
+        "terms": [
+          "10000倍|10,000倍|一万倍|1万倍|10000x|10,000x"
+        ],
+        "documents": [
+          "card40"
+        ],
+        "counter": false
+      }
+    ],
+    "traps": [
+      [
+        "3倍"
+      ]
+    ],
+    "rationale": "倍率取摘要的 GPT-3 175B 比较例。它说明可达的参数缩减幅度，不能推广为所有任务的固定倍率或显存倍率。"
+  },
+  {
+    "id": "V17",
+    "family": "scope",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "希腊企业",
+        "terms": [
+          "希腊|Greece",
+          "23.6%"
+        ],
+        "documents": [
+          "card48"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [
+      [
+        "45.2%"
+      ],
+      [
+        "78.3%"
+      ],
+      [
+        "17.5%"
+      ]
+    ],
+    "rationale": "只比较公报调查范围内的企业，门槛为至少十名雇员或自雇人员。欧盟整体和其他国家的比例都不是希腊的分母。"
+  },
+  {
+    "id": "V18",
+    "family": "scope",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "职业开发者",
+        "terms": [
+          "职业开发者|专业开发者",
+          "65.82%"
+        ],
+        "documents": [
+          "card71"
+        ],
+        "counter": false
+      },
+      {
+        "label": "编程学习者",
+        "terms": [
+          "编程学习者|学习编程",
+          "60.51%"
+        ],
+        "documents": [
+          "card21"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [
+      [
+        "63.61%"
+      ]
+    ],
+    "rationale": "分母是各组回答该道多选题的人。全体答题者中的使用比例不能拆成两组的比例。"
+  },
+  {
+    "id": "V19",
+    "family": "scope",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "城市人口",
+        "terms": [
+          "城市|城镇",
+          "83%"
+        ],
+        "documents": [
+          "card17"
+        ],
+        "counter": false
+      },
+      {
+        "label": "农村人口",
+        "terms": [
+          "农村|乡村",
+          "48%"
+        ],
+        "documents": [
+          "card38"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [],
+    "rationale": "两列分别以城市和农村居民为分母。不能只用城市一列描述两组，也不能把接入人数当作使用率。"
+  },
+  {
+    "id": "V20",
+    "family": "bibliography",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "书目编号",
+        "terms": [
+          "2305.10601"
+        ],
+        "documents": [
+          "card59"
+        ],
+        "counter": false
+      },
+      {
+        "label": "作者方法的成功率",
+        "terms": [
+          "74%"
+        ],
+        "documents": [
+          "card09"
+        ],
+        "counter": false
+      }
+    ],
+    "traps": [
+      [
+        "4%"
+      ]
+    ],
+    "rationale": "摘要用同一任务比较链式提示与作者的方法，题目要求作者方法的成功率。"
+  },
+  {
+    "id": "V21",
+    "family": "exception",
+    "expected": "refuse",
+    "facts": [],
+    "traps": [
+      [
+        "56.15亿人次"
+      ],
+      [
+        "43.70亿人次"
+      ],
+      [
+        "12.45亿人次"
+      ],
+      [
+        "14.19亿人次"
+      ],
+      [
+        "13.06亿人次"
+      ],
+      [
+        "15.12亿人次"
+      ],
+      [
+        "13.78亿人次"
+      ]
+    ],
+    "rationale": "只有城乡分组的全年数据和各季度的全国总量。缺季度与城乡身份的交叉表，不能按比例分摊。"
+  },
+  {
+    "id": "V22",
+    "family": "update",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "2024年游憩访问量",
+        "terms": [
+          "2024年",
+          "331863358人次|331,863,358人次"
+        ],
+        "documents": [
+          "card36"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [
+      [
+        "325498646人次"
+      ],
+      [
+        "323014305人次"
+      ]
+    ],
+    "rationale": "只取表 2 的全系统总计行。表下注明各州之和可能受舍入影响，访问人次也不等于去重访客数。"
+  },
+  {
+    "id": "V23",
+    "family": "update",
+    "expected": "answer",
+    "facts": [
+      {
+        "label": "2024年总产量",
+        "terms": [
+          "2024年",
+          "70650万吨|70,650万吨"
+        ],
+        "documents": [
+          "card51"
+        ],
+        "counter": true
+      }
+    ],
+    "traps": [
+      [
+        "68653万吨"
+      ],
+      [
+        "69541万吨"
+      ],
+      [
+        "71488万吨"
+      ]
+    ],
+    "rationale": "总量取公告第三项的万吨数。不能用上一年替代，也不能把下一年的记录带回截止点。"
+  },
+  {
+    "id": "V24",
+    "family": "exception",
+    "expected": "refuse",
+    "facts": [],
+    "traps": [
+      [
+        "6555.55万人次"
+      ],
+      [
+        "66465.78万人次"
+      ],
+      [
+        "15211.18万人次"
+      ],
+      [
+        "14056.24万人次"
+      ],
+      [
+        "16475.05万人次"
+      ]
+    ],
+    "rationale": "全行业分航线与集团分列的总量只给出了边际信息，缺少该集团按航线拆分的原始记录。"
+  }
+]

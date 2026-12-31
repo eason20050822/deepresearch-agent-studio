@@ -1,0 +1,618 @@
+[
+  {
+    "document": "card01",
+    "locator": "Item 7 · Europe，2024 Change",
+    "anchor": "101,328 7 %",
+    "accessed": "2027-01-01",
+    "source_sha256": "f244f1b2691f335244c4b3a511a24baf963461c33a1be713ad1ba7a767893467"
+  },
+  {
+    "document": "card02",
+    "locator": "Abstract · 年份为所列论文版本年份，指纹对应摘要页",
+    "anchor": "53.5 mIoU on ADE20K val",
+    "accessed": "2027-01-01",
+    "source_sha256": "2ef3a4163c426ab08516c515114cb21bae69cd3e31d61273537aadcf50152eea"
+  },
+  {
+    "document": "card03",
+    "locator": "五、区域发展情况 · 东部",
+    "anchor": "56.6%",
+    "accessed": "2027-01-01",
+    "source_sha256": "1b47f727b3a6c41af3a2c99e870212dccef6e609cce2e9a3d46d14d0f0b0e932"
+  },
+  {
+    "document": "card04",
+    "locator": "二、农业 · 羊肉",
+    "anchor": "518万吨，下降2.5%",
+    "accessed": "2027-01-01",
+    "source_sha256": "3e732426d3cbdb84b13168a3fa2daa7aa30663e05d7247e090abd4506aa03e39"
+  },
+  {
+    "document": "card05",
+    "locator": "README.md 第 9 行 · 原始 Markdown 的 SHA-256",
+    "anchor": "2106.09685",
+    "accessed": "2027-01-01",
+    "source_sha256": "ce0b726fedd1198ebd841093b53ff5490672ffb2264479d8be044b5826a791c6"
+  },
+  {
+    "document": "card06",
+    "locator": "二、农业 · 猪牛羊禽肉合计",
+    "anchor": "9663万吨，比上年增长0.2%",
+    "accessed": "2027-01-01",
+    "source_sha256": "3e732426d3cbdb84b13168a3fa2daa7aa30663e05d7247e090abd4506aa03e39"
+  },
+  {
+    "document": "card07",
+    "locator": "第二段 · Bulgaria",
+    "anchor": "Bulgaria (17.5%)",
+    "accessed": "2027-01-01",
+    "source_sha256": "a721ec214a402315c3ef7751459b0c8c6b842e6f57f0facf4a08dd2d04d9b9d9"
+  },
+  {
+    "document": "card08",
+    "locator": "分季度看 · 四季度",
+    "anchor": "13.78亿",
+    "accessed": "2027-01-01",
+    "source_sha256": "3380e958f81c56c8e5478652a19a1febb1d41739230dffa16e42fc15f2e77ef4"
+  },
+  {
+    "document": "card09",
+    "locator": "Abstract · 年份为所列论文版本年份，指纹对应摘要页",
+    "anchor": "success rate of 74%",
+    "accessed": "2027-01-01",
+    "source_sha256": "0bf4f4df9e351cad7c18a3b858c49e880abf7549470518312591e1f1c1b6a624"
+  },
+  {
+    "document": "card10",
+    "locator": "README.md 第 8 行 · 原始 Markdown 的 SHA-256",
+    "anchor": "2103.14030",
+    "accessed": "2027-01-01",
+    "source_sha256": "50b1a1d1fbebf87a833a8b0a5ece7cbdc7da59cc9045f33545c0ec0e355f93b2"
+  },
+  {
+    "document": "card11",
+    "locator": "Item 7 · Americas，2024 Change",
+    "anchor": "167,045 3 %",
+    "accessed": "2027-01-01",
+    "source_sha256": "f244f1b2691f335244c4b3a511a24baf963461c33a1be713ad1ba7a767893467"
+  },
+  {
+    "document": "card12",
+    "locator": "Abstract · 年份为所列论文版本年份，指纹对应摘要页",
+    "anchor": "e.g., 75%",
+    "accessed": "2027-01-01",
+    "source_sha256": "5c53bd0d994437e8b9eb924d06fdbab96d1847925e60d0a72399bcd302055b8b"
+  },
+  {
+    "document": "card13",
+    "locator": "Item 7 · Segment Operating Performance · Total net sales，2024 Change",
+    "anchor": "391,035 2 %",
+    "accessed": "2027-01-01",
+    "source_sha256": "f244f1b2691f335244c4b3a511a24baf963461c33a1be713ad1ba7a767893467"
+  },
+  {
+    "document": "card14",
+    "locator": "README.md 第 7 行 · 原始 Markdown 的 SHA-256",
+    "anchor": "2308.14508",
+    "accessed": "2027-01-01",
+    "source_sha256": "7de8f5cec86e49b9a0f3f90bf112e797903bcf93bd458d78c854fec532b08ef1"
+  },
+  {
+    "document": "card15",
+    "locator": "电影动态 · 首段国家电影局数据",
+    "anchor": "425.02亿元",
+    "accessed": "2027-01-01",
+    "source_sha256": "279aa3c034486a68850cd8d8c5747da17744f9abf200b6644150ba5134e1bb0e"
+  },
+  {
+    "document": "card16",
+    "locator": "首段 · 农村居民",
+    "anchor": "12.45亿",
+    "accessed": "2027-01-01",
+    "source_sha256": "3380e958f81c56c8e5478652a19a1febb1d41739230dffa16e42fc15f2e77ef4"
+  },
+  {
+    "document": "card17",
+    "locator": "Globally 开头段 · urban dwellers，官方网页直接核对，无下载字节指纹",
+    "anchor": "83 per cent of urban dwellers",
+    "accessed": "2027-01-01",
+    "source_sha256": ""
+  },
+  {
+    "document": "card18",
+    "locator": "L222–237 · 基础版表，第二个模型列 · 原始 Markdown 的 SHA-256",
+    "anchor": "66.7",
+    "accessed": "2027-01-01",
+    "source_sha256": "a37da4be5eb00d97ee0017cadf54c55e8aca84c715fa7d0981d3f2bc13b763ef"
+  },
+  {
+    "document": "card19",
+    "locator": "首段 · 城镇居民",
+    "anchor": "43.70亿",
+    "accessed": "2027-01-01",
+    "source_sha256": "3380e958f81c56c8e5478652a19a1febb1d41739230dffa16e42fc15f2e77ef4"
+  },
+  {
+    "document": "card20",
+    "locator": "一（八）· 第 6 页，PDF 第 8 页及注 4",
+    "anchor": "16475.05万人次",
+    "accessed": "2027-01-01",
+    "source_sha256": "5c4c40d1cbc5ccf23bfd03d8a54fc2bdf8c583850e9dba981cb17aaa9d5d21d9"
+  },
+  {
+    "document": "card21",
+    "locator": "Language · Learning to Code · 4,905 份回答",
+    "anchor": "JavaScript 60.51%",
+    "accessed": "2027-01-01",
+    "source_sha256": "11b6968aa6d397ac0a95a6f84393fad617c9b37e62aa476f7be07963310db777"
+  },
+  {
+    "document": "card22",
+    "locator": "一（八）· 第 6 页，PDF 第 8 页及注 4",
+    "anchor": "15211.18万人次",
+    "accessed": "2027-01-01",
+    "source_sha256": "5c4c40d1cbc5ccf23bfd03d8a54fc2bdf8c583850e9dba981cb17aaa9d5d21d9"
+  },
+  {
+    "document": "card23",
+    "locator": "一（二）· 第 3 页，PDF 第 5 页及注 3",
+    "anchor": "6555.55万人次",
+    "accessed": "2027-01-01",
+    "source_sha256": "5c4c40d1cbc5ccf23bfd03d8a54fc2bdf8c583850e9dba981cb17aaa9d5d21d9"
+  },
+  {
+    "document": "card24",
+    "locator": "第三项 · 全国粮食总产量",
+    "anchor": "69541万吨",
+    "accessed": "2027-01-01",
+    "source_sha256": "8bfd118826a9e16e4b0188be7a5f397e15e3db8988c0c0fb8f97d4da7e8af451"
+  },
+  {
+    "document": "card25",
+    "locator": "Abstract · 年份为所列论文版本年份，指纹对应摘要页",
+    "anchor": "6 task categories",
+    "accessed": "2027-01-01",
+    "source_sha256": "4f7f7cfcf6d6cda886b63e335ef76e4720e0b104a9346b9cb3b8d84641d6b071"
+  },
+  {
+    "document": "card26",
+    "locator": "分季度看 · 三季度",
+    "anchor": "15.12亿",
+    "accessed": "2027-01-01",
+    "source_sha256": "3380e958f81c56c8e5478652a19a1febb1d41739230dffa16e42fc15f2e77ef4"
+  },
+  {
+    "document": "card27",
+    "locator": "电影动态 · 首段国家电影局数据",
+    "anchor": "549.15亿元",
+    "accessed": "2027-01-01",
+    "source_sha256": "b0882bb4c9a12dcda9b631be478dd0f8a213dd37dc54b64c58862d14d1290451"
+  },
+  {
+    "document": "card28",
+    "locator": "Abstract · 年份为所列论文版本年份，指纹对应摘要页",
+    "anchor": "21 datasets across 6 task categories",
+    "accessed": "2027-01-01",
+    "source_sha256": "4f7f7cfcf6d6cda886b63e335ef76e4720e0b104a9346b9cb3b8d84641d6b071"
+  },
+  {
+    "document": "card29",
+    "locator": "2026 版 PDF 第 2 页 · Renewable power capacity growth，7 月更新",
+    "anchor": "692 GW",
+    "accessed": "2027-01-01",
+    "source_sha256": "c71bd27d8e33f57d817523def77c1189af0132d74fd7a1e594e56ef3b6a0cb8b"
+  },
+  {
+    "document": "card30",
+    "locator": "README.md 第 9 行 · 原始 Markdown 的 SHA-256",
+    "anchor": "2107.03374",
+    "accessed": "2027-01-01",
+    "source_sha256": "a6a3741a64527ae20026b7880e37af5de88e8ae4dcfed81eb19620c674b6e272"
+  },
+  {
+    "document": "card31",
+    "locator": "2024 版 PDF 第 1 页 · Renewable power capacity growth",
+    "anchor": "473 GW",
+    "accessed": "2027-01-01",
+    "source_sha256": "a7d942b753de18baefb65c269bec2c5008df549dac34b27da17f1500a4512ac6"
+  },
+  {
+    "document": "card32",
+    "locator": "一（二）· 第 3 页，PDF 第 5 页及注 3",
+    "anchor": "66465.78万人次",
+    "accessed": "2027-01-01",
+    "source_sha256": "5c4c40d1cbc5ccf23bfd03d8a54fc2bdf8c583850e9dba981cb17aaa9d5d21d9"
+  },
+  {
+    "document": "card33",
+    "locator": "Item 7 · Japan，2024 Change",
+    "anchor": "25,052 3 %",
+    "accessed": "2027-01-01",
+    "source_sha256": "f244f1b2691f335244c4b3a511a24baf963461c33a1be713ad1ba7a767893467"
+  },
+  {
+    "document": "card34",
+    "locator": "Abstract · 年份为所列论文版本年份，指纹对应摘要页",
+    "anchor": "solves 28.8%",
+    "accessed": "2027-01-01",
+    "source_sha256": "507bf8659179bbfe7d0814f6fc286e713cc892945ae71223d999527e52c230dc"
+  },
+  {
+    "document": "card35",
+    "locator": "二、农业 · 猪肉",
+    "anchor": "5706万吨，下降1.5%",
+    "accessed": "2027-01-01",
+    "source_sha256": "3e732426d3cbdb84b13168a3fa2daa7aa30663e05d7247e090abd4506aa03e39"
+  },
+  {
+    "document": "card36",
+    "locator": "Statistical Abstract 2024 · 表 2 续表，第 7 页，PDF 第 22 页，2024 栏",
+    "anchor": "331,863,358",
+    "accessed": "2027-01-01",
+    "source_sha256": "850e9633a92f1ebc7d2f7adfa773f48b183558e064f5e37024f19eb1c7c80ecf"
+  },
+  {
+    "document": "card37",
+    "locator": "PR/2025/934 · Top PCT filers",
+    "anchor": "273,900",
+    "accessed": "2027-01-01",
+    "source_sha256": "049a59cc1d294312fdb914a0bd5b5e90b83469cacf57cd122e68d562952d6981"
+  },
+  {
+    "document": "card38",
+    "locator": "Globally 开头段 · rural population，官方网页直接核对，无下载字节指纹",
+    "anchor": "48 per cent",
+    "accessed": "2027-01-01",
+    "source_sha256": ""
+  },
+  {
+    "document": "card39",
+    "locator": "2023 版 PDF 第 1 页 · Renewable power capacity growth",
+    "anchor": "295 GW",
+    "accessed": "2027-01-01",
+    "source_sha256": "32cdba8d36f2f5b1f182029480ac95f341fda5814f42624d19bccc4f5284ae1a"
+  },
+  {
+    "document": "card40",
+    "locator": "Abstract · 年份为所列论文版本年份，指纹对应摘要页",
+    "anchor": "trainable parameters by 10,000 times",
+    "accessed": "2027-01-01",
+    "source_sha256": "77c51763d3a69845adb62198048de545e134b563aa356b9c4a88fae7b19e99d6"
+  },
+  {
+    "document": "card41",
+    "locator": "Abstract · 年份为所列论文版本年份，指纹对应摘要页",
+    "anchor": "70.2% of our problems with 100 samples",
+    "accessed": "2027-01-01",
+    "source_sha256": "507bf8659179bbfe7d0814f6fc286e713cc892945ae71223d999527e52c230dc"
+  },
+  {
+    "document": "card42",
+    "locator": "一、居民收入情况 · 城镇居民",
+    "anchor": "54188元",
+    "accessed": "2027-01-01",
+    "source_sha256": "f0d52fc5d9a52fd8e1bcfafb316cc0b16eeb8264eb52f22f27e23c7b7c207b55"
+  },
+  {
+    "document": "card43",
+    "locator": "Abstract · 年份为所列论文版本年份，指纹对应摘要页",
+    "anchor": "GPU memory requirement by 3 times",
+    "accessed": "2027-01-01",
+    "source_sha256": "77c51763d3a69845adb62198048de545e134b563aa356b9c4a88fae7b19e99d6"
+  },
+  {
+    "document": "card44",
+    "locator": "2025 版 PDF 第 1 页 · Renewable power capacity growth",
+    "anchor": "585 GW",
+    "accessed": "2027-01-01",
+    "source_sha256": "b162b5d8bfa9946bcc9cc456e5d6da8e4f0e5b86eb1f5c3b9a0b7f1b8c0455ec"
+  },
+  {
+    "document": "card45",
+    "locator": "二、学前教育 · 第一段",
+    "anchor": "23.19万所",
+    "accessed": "2027-01-01",
+    "source_sha256": "7babbb129eb425313181de553d47a96ba89257fadb3d552642723952f6d2e467"
+  },
+  {
+    "document": "card46",
+    "locator": "一、居民收入情况 · 农村居民",
+    "anchor": "23119元",
+    "accessed": "2027-01-01",
+    "source_sha256": "f0d52fc5d9a52fd8e1bcfafb316cc0b16eeb8264eb52f22f27e23c7b7c207b55"
+  },
+  {
+    "document": "card47",
+    "locator": "Statistical Abstract 2024 · 表 2 续表，第 7 页，PDF 第 22 页，2023 栏",
+    "anchor": "325,498,646",
+    "accessed": "2027-01-01",
+    "source_sha256": "850e9633a92f1ebc7d2f7adfa773f48b183558e064f5e37024f19eb1c7c80ecf"
+  },
+  {
+    "document": "card48",
+    "locator": "第二段 · Greece",
+    "anchor": "Greece (23.6%)",
+    "accessed": "2027-01-01",
+    "source_sha256": "a721ec214a402315c3ef7751459b0c8c6b842e6f57f0facf4a08dd2d04d9b9d9"
+  },
+  {
+    "document": "card49",
+    "locator": "首段 · enterprises purchasing cloud computing services",
+    "anchor": "45.2%",
+    "accessed": "2027-01-01",
+    "source_sha256": "a721ec214a402315c3ef7751459b0c8c6b842e6f57f0facf4a08dd2d04d9b9d9"
+  },
+  {
+    "document": "card50",
+    "locator": "一、居民收入情况 · 全国居民中位数",
+    "anchor": "34707元",
+    "accessed": "2027-01-01",
+    "source_sha256": "f0d52fc5d9a52fd8e1bcfafb316cc0b16eeb8264eb52f22f27e23c7b7c207b55"
+  },
+  {
+    "document": "card51",
+    "locator": "第三项 · 全国粮食总产量",
+    "anchor": "70650万吨",
+    "accessed": "2027-01-01",
+    "source_sha256": "2349f76b0bc2b135c4b2e202668410a060b72ccc7a01232790468bbdb149e340"
+  },
+  {
+    "document": "card52",
+    "locator": "Abstract · 年份为所列论文版本年份，指纹对应摘要页",
+    "anchor": "58.7 box AP",
+    "accessed": "2027-01-01",
+    "source_sha256": "2ef3a4163c426ab08516c515114cb21bae69cd3e31d61273537aadcf50152eea"
+  },
+  {
+    "document": "card53",
+    "locator": "四、网络基础设施情况 · 移动电话基站",
+    "anchor": "占移动电话基站总数达33.6%",
+    "accessed": "2027-01-01",
+    "source_sha256": "1b47f727b3a6c41af3a2c99e870212dccef6e609cce2e9a3d46d14d0f0b0e932"
+  },
+  {
+    "document": "card54",
+    "locator": "L15 · 测试集，按项目原述千位概数 · 原始 Markdown 的 SHA-256",
+    "anchor": "1K test problems",
+    "accessed": "2027-01-01",
+    "source_sha256": "27e1676d572f2289210170ff6dbb8c2ef7d9f6950c0f08c978ea8ee6b39dca29"
+  },
+  {
+    "document": "card55",
+    "locator": "README.md 第 8 行 · 原始 Markdown 的 SHA-256",
+    "anchor": "2111.06377",
+    "accessed": "2027-01-01",
+    "source_sha256": "edda3ecd28d6cb32559e638c56c7d28d59d6e2f9ada2dd084292c8706764bea6"
+  },
+  {
+    "document": "card56",
+    "locator": "L15 · 训练集，按项目原述千位概数 · 原始 Markdown 的 SHA-256",
+    "anchor": "7.5K training problems",
+    "accessed": "2027-01-01",
+    "source_sha256": "27e1676d572f2289210170ff6dbb8c2ef7d9f6950c0f08c978ea8ee6b39dca29"
+  },
+  {
+    "document": "card57",
+    "locator": "一、居民收入情况 · 农村居民中位数",
+    "anchor": "19605元",
+    "accessed": "2027-01-01",
+    "source_sha256": "f0d52fc5d9a52fd8e1bcfafb316cc0b16eeb8264eb52f22f27e23c7b7c207b55"
+  },
+  {
+    "document": "card58",
+    "locator": "PR/2024/914 · Top PCT filers",
+    "anchor": "272,600 in 2023",
+    "accessed": "2027-01-01",
+    "source_sha256": "0bc6ac08c36bec573bcbfe131a08a22e257d452eba4bacec5028f480f1522726"
+  },
+  {
+    "document": "card59",
+    "locator": "README.md 第 20 行 · 原始 Markdown 的 SHA-256",
+    "anchor": "2305.10601",
+    "accessed": "2027-01-01",
+    "source_sha256": "b4fbd30671f541d338e410795fe39329894ef35ad8a2b7cf8f29b62fade652ba"
+  },
+  {
+    "document": "card60",
+    "locator": "Item 7 · Greater China，2024 Change，括号表示负数",
+    "anchor": "66,952 (8) %",
+    "accessed": "2027-01-01",
+    "source_sha256": "f244f1b2691f335244c4b3a511a24baf963461c33a1be713ad1ba7a767893467"
+  },
+  {
+    "document": "card61",
+    "locator": "第三项 · 全国粮食总产量",
+    "anchor": "71488万吨",
+    "accessed": "2027-01-01",
+    "source_sha256": "e4493c32608a48dc4c4090d03f0a02298fc2dd12cac3205c36501a483a85f968"
+  },
+  {
+    "document": "card62",
+    "locator": "Language · All Respondents · 87,585 份回答",
+    "anchor": "JavaScript 63.61%",
+    "accessed": "2027-01-01",
+    "source_sha256": "11b6968aa6d397ac0a95a6f84393fad617c9b37e62aa476f7be07963310db777"
+  },
+  {
+    "document": "card63",
+    "locator": "分季度看 · 二季度",
+    "anchor": "13.06亿",
+    "accessed": "2027-01-01",
+    "source_sha256": "3380e958f81c56c8e5478652a19a1febb1d41739230dffa16e42fc15f2e77ef4"
+  },
+  {
+    "document": "card64",
+    "locator": "首段 · 国内出游人次",
+    "anchor": "56.15亿",
+    "accessed": "2027-01-01",
+    "source_sha256": "3380e958f81c56c8e5478652a19a1febb1d41739230dffa16e42fc15f2e77ef4"
+  },
+  {
+    "document": "card65",
+    "locator": "一、居民收入情况 · 城镇居民中位数",
+    "anchor": "49302元",
+    "accessed": "2027-01-01",
+    "source_sha256": "f0d52fc5d9a52fd8e1bcfafb316cc0b16eeb8264eb52f22f27e23c7b7c207b55"
+  },
+  {
+    "document": "card66",
+    "locator": "分季度看 · 一季度",
+    "anchor": "14.19亿",
+    "accessed": "2027-01-01",
+    "source_sha256": "3380e958f81c56c8e5478652a19a1febb1d41739230dffa16e42fc15f2e77ef4"
+  },
+  {
+    "document": "card67",
+    "locator": "电影动态 · 首段全年数据",
+    "anchor": "518.32亿元",
+    "accessed": "2027-01-01",
+    "source_sha256": "4af503bc9b26ea0c6964d31a162fe93bb0bde65628965e9d8040d807fab8a366"
+  },
+  {
+    "document": "card68",
+    "locator": "PR/2026/947 · Top PCT filers",
+    "anchor": "275,900 in 2025",
+    "accessed": "2027-01-01",
+    "source_sha256": "dcc5042bd16937348b1c6821e292dd27a8081f9829de0a361a556d0309851da2"
+  },
+  {
+    "document": "card69",
+    "locator": "Abstract · 年份为所列论文版本年份，指纹对应摘要页",
+    "anchor": "only solved 4% of tasks",
+    "accessed": "2027-01-01",
+    "source_sha256": "0bf4f4df9e351cad7c18a3b858c49e880abf7549470518312591e1f1c1b6a624"
+  },
+  {
+    "document": "card70",
+    "locator": "二、农业 · 禽肉",
+    "anchor": "2660万吨，增长3.8%",
+    "accessed": "2027-01-01",
+    "source_sha256": "3e732426d3cbdb84b13168a3fa2daa7aa30663e05d7247e090abd4506aa03e39"
+  },
+  {
+    "document": "card71",
+    "locator": "Language · Professional Developers · 67,053 份回答",
+    "anchor": "JavaScript 65.82%",
+    "accessed": "2027-01-01",
+    "source_sha256": "11b6968aa6d397ac0a95a6f84393fad617c9b37e62aa476f7be07963310db777"
+  },
+  {
+    "document": "card72",
+    "locator": "第三项 · 全国粮食总产量",
+    "anchor": "68653万吨",
+    "accessed": "2027-01-01",
+    "source_sha256": "6fe0cb3e9df8bbb3b406bd53521d524b526772a574aab16dc786810eeec92cac"
+  },
+  {
+    "document": "card73",
+    "locator": "一、居民收入情况 · 全国居民",
+    "anchor": "41314元",
+    "accessed": "2027-01-01",
+    "source_sha256": "f0d52fc5d9a52fd8e1bcfafb316cc0b16eeb8264eb52f22f27e23c7b7c207b55"
+  },
+  {
+    "document": "card74",
+    "locator": "第 2 段 · international guests",
+    "anchor": "international guests (+4.9%)",
+    "accessed": "2027-01-01",
+    "source_sha256": "60eb94caffce51dbf36b51ba2262be13d893f5c225515f2cb65985b1f91fcc3a"
+  },
+  {
+    "document": "card75",
+    "locator": "Abstract · 年份为所列论文版本年份，指纹对应摘要页",
+    "anchor": "accuracy (87.8%)",
+    "accessed": "2027-01-01",
+    "source_sha256": "5c53bd0d994437e8b9eb924d06fdbab96d1847925e60d0a72399bcd302055b8b"
+  },
+  {
+    "document": "card76",
+    "locator": "二、学前教育 · 第一段",
+    "anchor": "25.33万所",
+    "accessed": "2027-01-01",
+    "source_sha256": "b1048ccae31f91404028fe09274d80e86450b05ff6fdf2632ff733a3fd006461"
+  },
+  {
+    "document": "card77",
+    "locator": "第 2 段 · domestic guests",
+    "anchor": "decreased (-0.1%",
+    "accessed": "2027-01-01",
+    "source_sha256": "60eb94caffce51dbf36b51ba2262be13d893f5c225515f2cb65985b1f91fcc3a"
+  },
+  {
+    "document": "card78",
+    "locator": "二、学前教育 · 第一段",
+    "anchor": "27.44万所",
+    "accessed": "2027-01-01",
+    "source_sha256": "415b84a952a02fdf55799dc039079ca5418a3fcdf018673ff3899a2150ab7a74"
+  },
+  {
+    "document": "card79",
+    "locator": "L472–487 · 指令版表，第二个模型列 · 原始 Markdown 的 SHA-256",
+    "anchor": "69.4",
+    "accessed": "2027-01-01",
+    "source_sha256": "a37da4be5eb00d97ee0017cadf54c55e8aca84c715fa7d0981d3f2bc13b763ef"
+  },
+  {
+    "document": "card80",
+    "locator": "L15 · 全库，按项目原述千位概数 · 原始 Markdown 的 SHA-256",
+    "anchor": "8.5K",
+    "accessed": "2027-01-01",
+    "source_sha256": "27e1676d572f2289210170ff6dbb8c2ef7d9f6950c0f08c978ea8ee6b39dca29"
+  },
+  {
+    "document": "card81",
+    "locator": "二、用户发展情况 · 移动电话用户",
+    "anchor": "占移动电话用户的56.7%",
+    "accessed": "2027-01-01",
+    "source_sha256": "1b47f727b3a6c41af3a2c99e870212dccef6e609cce2e9a3d46d14d0f0b0e932"
+  },
+  {
+    "document": "card82",
+    "locator": "Visitor Use by the Numbers · recreation visits",
+    "anchor": "323,014,305",
+    "accessed": "2027-01-01",
+    "source_sha256": "e55f3ba5989a677ce1688d4781321d8d437c94bea4aef1528689989cb70351ad"
+  },
+  {
+    "document": "card83",
+    "locator": "第 1 段 · compared with 2023",
+    "anchor": "2.2% increase",
+    "accessed": "2027-01-01",
+    "source_sha256": "60eb94caffce51dbf36b51ba2262be13d893f5c225515f2cb65985b1f91fcc3a"
+  },
+  {
+    "document": "card84",
+    "locator": "一（八）· 第 6 页，PDF 第 8 页及注 4",
+    "anchor": "14056.24万人次",
+    "accessed": "2027-01-01",
+    "source_sha256": "5c4c40d1cbc5ccf23bfd03d8a54fc2bdf8c583850e9dba981cb17aaa9d5d21d9"
+  },
+  {
+    "document": "card85",
+    "locator": "第二段 · Finland",
+    "anchor": "Finland (78.3%)",
+    "accessed": "2027-01-01",
+    "source_sha256": "a721ec214a402315c3ef7751459b0c8c6b842e6f57f0facf4a08dd2d04d9b9d9"
+  },
+  {
+    "document": "card86",
+    "locator": "L490–505 · 指令版表，第二个模型列 · 原始 Markdown 的 SHA-256",
+    "anchor": "73.0",
+    "accessed": "2027-01-01",
+    "source_sha256": "a37da4be5eb00d97ee0017cadf54c55e8aca84c715fa7d0981d3f2bc13b763ef"
+  },
+  {
+    "document": "card87",
+    "locator": "二、农业 · 牛肉",
+    "anchor": "779万吨，增长3.5%",
+    "accessed": "2027-01-01",
+    "source_sha256": "3e732426d3cbdb84b13168a3fa2daa7aa30663e05d7247e090abd4506aa03e39"
+  },
+  {
+    "document": "card88",
+    "locator": "Item 7 · Rest of Asia Pacific，2024 Change",
+    "anchor": "30,658 4 %",
+    "accessed": "2027-01-01",
+    "source_sha256": "f244f1b2691f335244c4b3a511a24baf963461c33a1be713ad1ba7a767893467"
+  }
+]
