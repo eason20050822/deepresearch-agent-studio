@@ -177,6 +177,7 @@ export function TeachingAudit({tutorial, requested, local, example, download}: {
   const personal = local && custom && !example
   const selected = personal ? custom.result : variant
   const run = async (research: boolean) => {
+    const submittedFrom = location.hash
     setError('')
     setLoading(true)
     try {
@@ -185,7 +186,8 @@ export function TeachingAudit({tutorial, requested, local, example, download}: {
       const result = await api<AuditResult>(research ? '/claims/research' : '/claims/audit', data)
       if (!result.graph?.sentences?.length) throw new Error('未返回审校结果。')
       setCustom(prev => ({result, revision: (prev?.revision ?? 0) + 1}))
-      location.hash = labLink('demo')
+      // 等待本机返回期间，用户可能已经切换到配对结果或另一条声明。
+      if (location.hash === submittedFrom) location.hash = labLink('demo')
     } catch (e) {
       setError(e instanceof SyntaxError ? '请检查 JSON 格式。' :
         e instanceof Error && e.message.includes('422') ? '请核对每卡句式、问题、来源、角标和声明总数。' :

@@ -244,6 +244,35 @@ test('原始调用按需读取，可逐组查收发消息、选择调用并导�
   expect(requests).toBe(offline ? 0 : 1)
 })
 
+test('减少动态效果时从桌面切到窄屏，主导航逐帧贴合视口', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'})
+  await page.setViewportSize({width: 1440, height: 844})
+  await page.goto(labLink('V12', 'calls') + '&arm=C&call=1')
+  await expect(page.locator('.xp-call')).toBeVisible()
+  const overflow = await page.evaluateHandle(async () => {
+    await document.fonts.ready
+    const frames: number[][] = []
+    const measure = () => {
+      const width = document.documentElement.scrollWidth
+      if (width > window.innerWidth) frames.push([window.innerWidth, width])
+    }
+    window.addEventListener('resize', measure)
+    return {frames, finish: () => window.removeEventListener('resize', measure)}
+  })
+  for (const width of [360, 768, 320]) {
+    await page.setViewportSize({width, height: 844})
+    await fits(page, width)
+  }
+  expect(await overflow.evaluate(({frames, finish}) => {
+    finish()
+    return frames
+  })).toEqual([])
+  await overflow.dispose()
+  const navigation = page.getByRole('navigation', {name: '主导航'})
+  // 未指定 transition-property 的元素默认为 all，非零时长会把断点布局也变成动画。
+  expect(await navigation.evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s')
+})
+
 test('窄屏下长问题、图节点、置信区间和原始回包均留在屏内', async ({page}) => {
   const width = 320
   await page.setViewportSize({width, height: 760})
@@ -313,6 +342,33 @@ test('本机模式可修改材料，审校草稿和全流程均使用本机内�
   await page.reload()
   await expect(page.locator('.cg-lesson h2')).toContainText('虚构教学例')
   await expect(page.getByRole('button', {name: '导出本机审校结果'})).toHaveCount(0)
+})
+
+test('离开教学例后，迟到的本机审校结果不会改写当前地址 @live', async ({page}) => {
+  await page.goto('/?local=1' + labLink('demo'))
+  await page.getByText('用自己的证据卡在本机重算').click()
+  const endpoint = '**/api/claims/audit'
+  let release!: () => void
+  const gate = new Promise<void>(resolve => { release = resolve })
+  await page.route(endpoint, async route => {
+    const response = await route.fetch()
+    await gate
+    await route.fulfill({response})
+  }, {times: 1})
+  const submitted = page.waitForRequest(endpoint)
+  await page.getByRole('button', {name: '审校我的草稿'}).click()
+  await submitted
+  await page.getByRole('link', {name: '配对结果'}).click()
+  await expect(page.locator('.cg-matrix')).toBeVisible()
+  const current = page.url()
+  const returned = page.waitForResponse(endpoint)
+  release()
+  const reply = await returned
+  expect(reply.ok()).toBeTruthy()
+  await reply.finished()
+  await page.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))))
+  expect(page.url()).toBe(current)
+  await expect(page.locator('.cg-matrix')).toBeVisible()
 })
 
 test('D 初稿可同时与原观察、等次数重搜及独立直发结果对照', async ({page}) => {

@@ -75,8 +75,11 @@ async def test_public_assets_match_every_trial_and_call():
                 **({"graph": row["graph"]} if arm == "D" else {}),
             }
             for call in calls:
-                assert call["response"]["id"] not in ids
-                ids.add(call["response"]["id"])
+                response = call["response"]
+                assert response["id"] not in ids
+                ids.add(response["id"])
+                assert response["timings"]["cache_n"] == 0
+                assert response["usage"]["prompt_tokens_details"]["cached_tokens"] == 0
                 request = json.dumps(call["request"], ensure_ascii=False)
                 assert all(
                     name not in request
