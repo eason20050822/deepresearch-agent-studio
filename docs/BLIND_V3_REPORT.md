@@ -166,6 +166,8 @@
 - 拒答假阳性率在 A、B、C、D、S、R、B-A、C-A、D-A、C-B、D-B、D-C、D-S、D-R 的有效抽样数为 4,937/5,000。
 - 声明有据率在 A、B-A、C-A、D-A 的有效抽样数为 3,294/5,000。
 
+如果想知道换一批重抽样会不会改变端点，可对照[完整重抽样分布](BOOTSTRAP_AUDIT.md)。这是事后数值复核，主报告继续按预注册的 5,000 次抽样展示。
+
 </details>
 
 ## 分层准确率
@@ -315,6 +317,7 @@ python -m scripts.run_blind_v3 --validate
 python -m scripts.check_blind_isolation --check
 python -m scripts.run_blind_v3 --check --check-history
 python -m scripts.report_blind_v3 --check
+python -m scripts.audit_bootstrap --check
 python -m scripts.export_demo --check
 ```
 

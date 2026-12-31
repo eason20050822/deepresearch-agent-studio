@@ -49,6 +49,7 @@ jobs:
           python -m scripts.check_blind_isolation --check
           python -m scripts.run_blind_v3 --check --check-history
           python -m scripts.report_blind_v3 --check
+          python -m scripts.audit_bootstrap --check
           python -m scripts.export_demo --check
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

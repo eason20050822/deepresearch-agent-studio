@@ -596,6 +596,7 @@ python -m scripts.run_blind_v3 --validate
 python -m scripts.check_blind_isolation --check
 python -m scripts.run_blind_v3 --check --check-history
 python -m scripts.report_blind_v3 --check
+python -m scripts.audit_bootstrap --check
 python -m scripts.export_demo --check
 ```
 
@@ -704,6 +705,8 @@ def report() -> str:
 ### 有限样本与分母
 
 {robustness(s)}
+
+如果想知道换一批重抽样会不会改变端点，可对照[完整重抽样分布](BOOTSTRAP_AUDIT.md)。这是事后数值复核，主报告继续按预注册的 5,000 次抽样展示。
 
 </details>
 

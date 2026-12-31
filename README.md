@@ -91,7 +91,7 @@ python -m scripts.serve
 
 **不提供答案键也能复原吗？** 完整克隆后运行 `python -m scripts.check_blind_isolation --check`。执行进程从 Git 取冻结版后端，新题目录只有题面和语料。外层核对原始请求后才给出对应回包。全部 96 条路径可离线重建，含失败记录。[隔离回放脚本](scripts/check_blind_isolation.py)
 
-[配对结果与全部区间](docs/BLIND_V3_REPORT.md) · [逐题失败复盘](docs/REAL_LLM_REPORT.md) · [评分口径和限制](docs/V3_PROTOCOL.md) · [原始结果](backend/eval/blind_v3/results.json)
+[配对结果与全部区间](docs/BLIND_V3_REPORT.md) · [5,000 次抽样的误差有多大](docs/BOOTSTRAP_AUDIT.md) · [逐题失败复盘](docs/REAL_LLM_REPORT.md) · [评分口径和限制](docs/V3_PROTOCOL.md) · [原始结果](backend/eval/blind_v3/results.json)
 
 ## 从问题到证据
 
@@ -170,6 +170,7 @@ python -m scripts.run_blind_v3 --validate
 python -m scripts.check_blind_isolation --check
 python -m scripts.run_blind_v3 --check --check-history
 python -m scripts.report_blind_v3 --check
+python -m scripts.audit_bootstrap --check
 python -m scripts.export_demo --check
 cd frontend
 npm ci
