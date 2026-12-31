@@ -17,6 +17,7 @@ from backend.rag import HybridIndex
 from backend.storage import Repository
 
 if TYPE_CHECKING:
+    from backend.claims.falsifier import Hunt
     from backend.core.context import ContextWindow
     from backend.tools.registry import ToolRegistry
 
@@ -36,6 +37,8 @@ class Session:
     preference: str = ""
     failed_tasks: set[str] = field(default_factory=set)
     calculations: list[dict] = field(default_factory=list)
+    hunt: Hunt | None = None
+    claim_graph: dict | None = None
     _pending: dict[str, list[list[Hit]]] = field(default_factory=dict, init=False)
 
     def save(self) -> None:

@@ -17,6 +17,7 @@ from pydantic import Field, ValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from backend import __version__
+from backend.claims.manual import ResearchPacket, ReviewPacket, audit_packet, research_packet
 from backend.examples import EXAMPLES
 from backend.models import Contract, Plan, RunRequest
 from backend.service import RunManager
@@ -94,6 +95,17 @@ def create_app(
     @app.get("/api/examples")
     async def examples():
         return [{"id": key, "title": title, "question": q} for key, title, q in EXAMPLES]
+
+    @app.post("/api/claims/audit")
+    async def audit(body: ReviewPacket):
+        return await audit_packet(body)
+
+    @app.post("/api/claims/research")
+    async def research_cards(body: ResearchPacket):
+        try:
+            return await research_packet(body)
+        except ValueError:
+            raise HTTPException(422, "请检查证据卡，减少一次提交的声明数。") from None
 
     @app.post("/api/runs", status_code=202)
     async def submit(body: RunRequest):

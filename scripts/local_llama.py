@@ -41,6 +41,25 @@ SETTINGS = [
 ]
 
 
+def choose_device(devices: list[str], requested: str) -> tuple[str, str]:
+    """系统可能重排 Vulkan 编号。auto 只在找到独显时使用，避免误把核显耗时当独显。"""
+    entries = {
+        line.strip().split(":", 1)[0]: line.strip().split(" (")[0]
+        for line in devices
+        if ":" in line
+    }
+    if requested == "none":
+        return "none", "CPU"
+    if requested == "auto":
+        for name, label in entries.items():
+            if name.startswith("Vulkan") and "NVIDIA" in label:
+                return name, label
+        raise ValueError("未发现 NVIDIA Vulkan 设备，请显式指定 --device")
+    if requested not in entries:
+        raise ValueError("未找到请求的计算设备")
+    return requested, entries[requested]
+
+
 def sha256(path: Path) -> str:
     checksum = hashlib.sha256()
     with path.open("rb") as stream:
@@ -120,11 +139,7 @@ def server(binary: Path, weights: Path, device: str, record: dict) -> Iterator[h
         return (result.stdout + result.stderr).strip()
 
     devices = info("--list-devices").splitlines()
-    label = next(
-        (s.strip().split(" (")[0] for s in devices if s.strip().startswith(device + ":")), None
-    )
-    if device != "none" and not label:
-        raise ValueError("未找到请求的计算设备")
+    device, label = choose_device(devices, device)
     options = [*SETTINGS, "--device", device, "--gpu-layers", "0" if device == "none" else "99"]
     record["model"] = {"alias": MODEL, "sha256": actual, "bytes": weights.stat().st_size}
     metadata = record["server"] = {

@@ -143,10 +143,13 @@ class ResearchEngine:
                         seen.add(claim.chunk_id)
 
     async def _review(self, session: Session) -> Review:
+        return await self._review_with(session, self.critic)
+
+    async def _review_with(self, session: Session, critic: CriticAgent) -> Review:
         self._advance(session, State.CRITIC_REVIEW)
         inputs = {"claims": [c.model_dump() for c in session.claims]}
         with session.trace.span("核查证据与冲突", "Critic", inputs) as span:
-            review = await self.critic.review(session)
+            review = await critic.review(session)
             session.run.review = review
             span.finish(output=review.model_dump(), status="ok" if review.passed else "review")
         session.trace.emit("review", passed=review.passed, **review.model_dump())

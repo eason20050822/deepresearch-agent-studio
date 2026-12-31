@@ -13,6 +13,7 @@
 *.db-*
 *.log
 .local/
+/.gpu_infer.lock
 var/
 .venv/
 __pycache__/
